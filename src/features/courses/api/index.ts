@@ -1,0 +1,1 @@
+export { coursesQueries } from './coursesQueries'

@@ -1,0 +1,1 @@
+export { permissionsQueries } from './permissionsQueries'

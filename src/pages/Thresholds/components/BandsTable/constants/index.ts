@@ -1,0 +1,1 @@
+export { COLS } from './columns'

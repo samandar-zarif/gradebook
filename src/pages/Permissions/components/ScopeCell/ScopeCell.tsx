@@ -1,0 +1,89 @@
+import { useState, type KeyboardEvent } from 'react'
+import { ChevronDown, Lock } from 'lucide-react'
+import { cn } from '@/shared/lib/cn'
+import type { Action, Scope, TenantRole } from '@/shared/types'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
+import { RANK, SCOPES } from '../../constants'
+
+export function ScopeCell({
+  action,
+  role,
+  value,
+  ceiling,
+  changed,
+  onChange,
+}: {
+  action: Action
+  role: TenantRole
+  value: Scope
+  ceiling: Scope
+  changed: boolean
+  onChange: (s: Scope) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const scope = SCOPES.find((s) => s.id === value)!
+  const locked = ceiling === 'none'
+
+  if (locked) {
+    return (
+      <div
+        title="The platform ceiling doesn't allow this action for this role"
+        className="hatch flex h-[30px] flex-1 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-medium text-zinc-400"
+      >
+        <Lock className="size-3" strokeWidth={2.4} />
+        {scope.label}
+      </div>
+    )
+  }
+
+  const pick = (e: KeyboardEvent) => {
+    const i = Number(e.key)
+    if (e.key.length === 1 && i >= 0 && i <= 3 && RANK[SCOPES[i].id] <= RANK[ceiling]) {
+      e.preventDefault()
+      onChange(SCOPES[i].id)
+      setOpen(false)
+    }
+  }
+
+  return (
+    <DropdownMenu open={open} onOpenChange={setOpen}>
+      <DropdownMenuTrigger
+        className={cn(
+          'relative flex h-[30px] min-w-0 flex-1 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-medium shadow-[inset_0_0_0_1px_rgba(0,0,0,.03)] outline-none',
+          'focus-visible:shadow-[0_0_0_3px_rgba(91,61,245,.18)] data-[state=open]:shadow-[0_0_0_3px_rgba(91,61,245,.18)]',
+          scope.cell,
+          changed && 'shadow-[inset_0_0_0_1.5px_#f59e0b]',
+          changed && 'data-[state=open]:shadow-[inset_0_0_0_1.5px_#f59e0b,0_0_0_3px_rgba(91,61,245,.18)]',
+        )}
+      >
+        <span className="flex-1 truncate text-left">{scope.label}</span>
+        <ChevronDown className="size-3 opacity-60" strokeWidth={2.2} />
+        {changed && <span className="absolute -top-[3px] -right-[3px] size-2 rounded-full border-2 border-white bg-amber-500" />}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-[250px]" sideOffset={6} onKeyDown={pick}>
+        <DropdownMenuLabel className="px-2 pt-1.5 pb-1 text-[11px] font-medium text-zinc-400">
+          {action} · {role.name}
+        </DropdownMenuLabel>
+        {SCOPES.map((s, i) => {
+          const above = RANK[s.id] > RANK[ceiling]
+          return (
+            <DropdownMenuItem
+              key={s.id}
+              disabled={above}
+              onSelect={() => onChange(s.id)}
+              className={cn('items-start gap-2 px-2 py-1.5 text-[13px]', s.id === value && 'bg-zinc-100')}
+            >
+              <span className="w-3.5 shrink-0 leading-[18px]">{s.id === value ? '✓' : ''}</span>
+              <span className={cn('mt-[3px] size-3 shrink-0 rounded-[3px]', s.swatch)} />
+              <span className="flex flex-1 flex-col gap-px">
+                <span>{s.label}</span>
+                <span className="text-[11.5px] text-zinc-400">{above ? 'Above the platform ceiling' : s.desc}</span>
+              </span>
+              <span className="font-mono text-[10.5px] leading-[18px] text-zinc-400">{i}</span>
+            </DropdownMenuItem>
+          )
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}

@@ -1,0 +1,1 @@
+export { ClosedBanner } from './ClosedBanner'

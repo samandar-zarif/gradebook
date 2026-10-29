@@ -1,0 +1,1 @@
+export { PasteBadge } from './PasteBadge'

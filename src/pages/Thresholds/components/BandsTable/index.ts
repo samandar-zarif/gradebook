@@ -1,0 +1,1 @@
+export { BandsTable } from './BandsTable'
