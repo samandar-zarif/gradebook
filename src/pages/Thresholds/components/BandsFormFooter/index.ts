@@ -1,1 +1,0 @@
-export { BandsFormFooter } from './BandsFormFooter'

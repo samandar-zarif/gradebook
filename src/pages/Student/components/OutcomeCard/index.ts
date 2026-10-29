@@ -1,1 +1,0 @@
-export { OutcomeCard } from './OutcomeCard'

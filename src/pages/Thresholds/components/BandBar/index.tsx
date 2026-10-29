@@ -129,3 +129,4 @@ export function BandBar({ bands, issues, histogram, readOnly, onMoveEdge }: TPro
   )
 }
 
+export type { TEdge } from './utils'

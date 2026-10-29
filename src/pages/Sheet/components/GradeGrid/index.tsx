@@ -199,3 +199,5 @@ export function GradeGrid(props: TGradeGridProps) {
     </div>
   )
 }
+
+export type { TCellMode, TGradeGridHandle, TSelectionStats } from './types'

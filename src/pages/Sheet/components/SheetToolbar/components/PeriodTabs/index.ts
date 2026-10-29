@@ -1,1 +1,0 @@
-export { PeriodTabs } from './PeriodTabs'
