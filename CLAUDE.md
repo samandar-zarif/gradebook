@@ -6,10 +6,10 @@ react-structure: enforce (v2)
 
 ### Project deviations
 
-- `paths.ts` lives in `src/shared/constants/`, not `app/routes/`: pages and shared components link to routes, and they can't import from `app`. (2026-10)
+- `PATHS` lives in `src/shared/constants/`, not `app/routes/`: pages and shared components link to routes, and they can't import from `app`. (2026-10)
 - Grades and thresholds are one feature, `features/grading`: period outcomes need the bands, and the close-month dialog needs the outcome counts, so two features would import each other. (2026-10)
 - Mock backend in `src/shared/api/mock/` until supabase-js is wired. Features call `mockApi.x()` from `@/shared/api` inside their `api/` query factories. Swap those bodies for Supabase calls wrapped in `unwrap()`. (2026-10)
-- Data model types live in `src/shared/types/models.ts` (the mock needs them). They become `Tables<'x'>` aliases once `database.types.ts` is generated. `gradeKey` and `weightedTotal` sit in `src/shared/utils` for the same reason. (2026-10)
+- Data model types live in `src/shared/types/index.ts` (the mock needs them). They become `Tables<'x'>` aliases once `database.types.ts` is generated. `gradeKey` and `weightedTotal` sit in `src/shared/utils` for the same reason. (2026-10)
 - The "view as" role switcher is the auth stand-in: `src/shared/auth` (`RoleProvider`, `useRole`). (2026-10)
 - No i18next yet: English strings inline, error messages in `src/shared/api/errorMessage.ts` (future `errors.<code>`). (2026-10)
 - No Redux and no ThemeProvider: there's no browser-only cross-page state and no dark mode yet. `theme.css` holds the tokens. (2026-10)
