@@ -1,15 +1,6 @@
 import { cn } from '@/shared/lib/cn'
 import { PRESENCE } from '../../constants'
-import type { TSelectionStats } from '../GradeGrid'
-
-type TProps = {
-  isOpen: boolean
-  savingCount: number
-  failedCount: number
-  shownRows: number
-  totalRows: number
-  stats: TSelectionStats
-}
+import type { TProps } from './types'
 
 export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, totalRows, stats }: TProps) {
   const status = savingCount

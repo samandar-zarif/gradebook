@@ -4,7 +4,7 @@ import { useCourses } from '@/features/courses'
 import { CloseMonthDialog, useClosePeriod, usePeriodSummary } from '@/features/grading'
 import { useCan } from '@/features/permissions'
 import { useRole } from '@/shared/auth'
-import type { TLesson, TPeriod, TSheetData, TThresholdBand } from '@/shared/types'
+import type { TLesson, TPeriod } from '@/shared/types'
 import { useGradeSaving, usePresence, useSheetFilters, useSlashFocus } from '../../hooks'
 import { exportCsv } from '../../utils'
 import { ClosedBanner } from '../ClosedBanner'
@@ -13,8 +13,9 @@ import { SaveFailureToast } from '../SaveFailureToast'
 import { SheetHeader } from '../SheetHeader'
 import { SheetStatusBar } from '../SheetStatusBar'
 import { SheetToolbar } from '../SheetToolbar'
+import type { TProps } from './types'
 
-export function SheetView({ sheet, bands }: { sheet: TSheetData; bands: TThresholdBand[] }) {
+export function SheetView({ sheet, bands }: TProps) {
   const { role } = useRole()
   const [params, setParams] = useSearchParams()
   const courseId = sheet.course.id

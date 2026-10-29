@@ -1,10 +1,8 @@
 import { CirclePlus } from 'lucide-react'
 import { BAND_META, BAND_ORDER } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { TBandKind } from '@/shared/types'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
-
-type TProps = { outcomes: TBandKind[]; onChange: (update: (o: TBandKind[]) => TBandKind[]) => void }
+import type { TProps } from './types'
 
 export function OutcomeFilter({ outcomes, onChange }: TProps) {
   return (

@@ -3,6 +3,7 @@ import { useBands, useSheet } from '@/features/grading'
 import { canAccessCourse, useRole } from '@/shared/auth'
 import { paths } from '@/shared/constants'
 import { SheetSkeleton, SheetView } from './components'
+import type { TSheetLoaderProps } from './types'
 
 export default function Sheet() {
   const { courseId = '' } = useParams()
@@ -11,7 +12,7 @@ export default function Sheet() {
   return <SheetLoader key={courseId} courseId={courseId} />
 }
 
-function SheetLoader({ courseId }: { courseId: string }) {
+function SheetLoader({ courseId }: TSheetLoaderProps) {
   const sheet = useSheet(courseId)
   const bands = useBands(courseId)
   if (sheet.isError) return <div className="p-8 text-zinc-500">Couldn't load this course.</div>

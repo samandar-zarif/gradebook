@@ -3,8 +3,7 @@ import { mockApi } from '@/shared/api'
 import type { TGradeChange, TSheetData } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
 import { COURSES_KEY, gradingQueries } from '../../api'
-
-type TRollback = { key: string; prev: number | null; next: number | null }[]
+import type { TRollback } from './types'
 
 export const saveGradesKey = (courseId: string) => ['saveGrades', courseId] as const
 

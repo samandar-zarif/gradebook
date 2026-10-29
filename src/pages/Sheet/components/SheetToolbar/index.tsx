@@ -1,26 +1,7 @@
-import type { RefObject } from 'react'
 import { Search } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
-import type { TBandKind, TPeriod } from '@/shared/types'
 import { OutcomeFilter, PasteButton, PeriodTabs } from './components'
-
-type TProps = {
-  periods: TPeriod[]
-  period: TPeriod
-  onPeriod: (p: TPeriod) => void
-  searchRef: RefObject<HTMLInputElement | null>
-  search: string
-  onSearch: (s: string) => void
-  studentCount: number
-  outcomes: TBandKind[]
-  onOutcomes: (update: (o: TBandKind[]) => TBandKind[]) => void
-  isOpen: boolean
-  missingOnly: boolean
-  missingCount: number
-  onToggleMissing: () => void
-  canEdit: boolean
-  onPaste: (text: string) => void
-}
+import type { TProps } from './types'
 
 export function SheetToolbar({
   periods,

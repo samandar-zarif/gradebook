@@ -17,7 +17,7 @@ import { useCan } from '@/features/permissions'
 import { useRole } from '@/shared/auth'
 import { courseSheetPath } from '@/shared/constants'
 import { useSaveShortcut } from '@/shared/hooks'
-import type { TSheetData, TThresholdBand } from '@/shared/types'
+import type { TThresholdBand } from '@/shared/types'
 import { countInBand, fixFor, histogram as histogramOf } from '../../utils'
 import { BandBar, type TEdge } from '../BandBar'
 import { BandIssueAlert } from '../BandIssueAlert'
@@ -25,8 +25,9 @@ import { BandsFormFooter } from '../BandsFormFooter'
 import { BandsTable } from '../BandsTable'
 import { MonthPanel } from '../MonthPanel'
 import { ThresholdsHeader } from '../ThresholdsHeader'
+import type { TProps } from './types'
 
-export function ThresholdsView({ sheet, saved }: { sheet: TSheetData; saved: TThresholdBand[] }) {
+export function ThresholdsView({ sheet, saved }: TProps) {
   const { role } = useRole()
   const navigate = useNavigate()
   const { data: courses = [] } = useCourses(role.assignedCourses)

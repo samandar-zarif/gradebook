@@ -1,8 +1,8 @@
 import { Gift } from 'lucide-react'
 import { BAND_META } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { TPeriod, TThresholdBand } from '@/shared/types'
 import { ProgressToNext } from '../ProgressToNext'
+import type { TProps } from './types'
 
 export function OutcomeCard({
   band,
@@ -10,13 +10,7 @@ export function OutcomeCard({
   period,
   score,
   closed,
-}: {
-  band: TThresholdBand
-  next?: TThresholdBand
-  period: TPeriod
-  score: number
-  closed: boolean
-}) {
+}: TProps) {
   const meta = BAND_META[band.kind]
   return (
     <div className="px-5 pt-5">

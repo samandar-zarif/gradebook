@@ -1,27 +1,10 @@
-import type { FieldErrors, UseFormReturn } from 'react-hook-form'
 import { ChevronDown, Ellipsis } from 'lucide-react'
-import { BAND_META, BAND_ORDER, type TBandsForm } from '@/features/grading'
+import { BAND_META, BAND_ORDER } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { TThresholdBand } from '@/shared/types'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 import { COLS } from '../../constants'
-
-const input =
-  'h-[26px] w-full rounded-[5px] border px-2 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200 disabled:bg-transparent disabled:text-zinc-500'
-const bad = 'border-red-600 text-red-700 shadow-[0_0_0_3px_rgba(220,38,38,.15)]'
-
-type TProps = {
-  index: number
-  band: TThresholdBand
-  form: UseFormReturn<TBandsForm>
-  error?: FieldErrors<TThresholdBand>
-  issueMin: boolean
-  issueMax: boolean
-  count: number
-  canEdit: boolean
-  canRemove: boolean
-  onRemove: () => void
-}
+import { INPUT_CLASS, INVALID_CLASS } from './constants'
+import type { TProps } from './types'
 
 export function BandRow({ index: i, band: b, form, error: err, issueMin, issueMax, count, canEdit, canRemove, onRemove }: TProps) {
   return (
@@ -45,7 +28,7 @@ export function BandRow({ index: i, band: b, form, error: err, issueMin, issueMa
           disabled={!canEdit}
           title={err?.min?.message}
           {...form.register(`bands.${i}.min`, { valueAsNumber: true })}
-          className={cn(input, 'text-right', (issueMin || err?.min) && bad)}
+          className={cn(INPUT_CLASS, 'text-right', (issueMin || err?.min) && INVALID_CLASS)}
         />
       </div>
       <div className="px-1">
@@ -54,7 +37,7 @@ export function BandRow({ index: i, band: b, form, error: err, issueMin, issueMa
           disabled={!canEdit}
           title={err?.max?.message}
           {...form.register(`bands.${i}.max`, { valueAsNumber: true })}
-          className={cn(input, 'text-right', (issueMax || err?.max) && bad)}
+          className={cn(INPUT_CLASS, 'text-right', (issueMax || err?.max) && INVALID_CLASS)}
         />
       </div>
       <div className="px-1">
@@ -62,7 +45,7 @@ export function BandRow({ index: i, band: b, form, error: err, issueMin, issueMa
           disabled={!canEdit}
           placeholder="—"
           {...form.register(`bands.${i}.label`)}
-          className={cn(input, 'placeholder:text-zinc-400', err?.label && bad)}
+          className={cn(INPUT_CLASS, 'placeholder:text-zinc-400', err?.label && INVALID_CLASS)}
         />
       </div>
       <span className="pr-1.5 text-right">{count}</span>

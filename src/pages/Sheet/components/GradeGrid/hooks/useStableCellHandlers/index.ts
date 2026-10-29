@@ -1,10 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
-
-type TCellHandlers = {
-  down: (r: number, c: number, shift: boolean) => void
-  enter: (r: number, c: number) => void
-  dbl: (r: number, c: number) => void
-}
+import type { TCellHandlers } from './types'
 
 /** Stable handlers for memoised rows: they call the latest closures through a ref. */
 export function useStableCellHandlers(handlers: TCellHandlers) {

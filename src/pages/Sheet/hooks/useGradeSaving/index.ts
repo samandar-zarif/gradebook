@@ -4,8 +4,7 @@ import { saveGradesKey, useSaveGrades } from '@/features/grading'
 import { errorMessage } from '@/shared/api'
 import type { TGradeChange, TPeriod, TSheetData } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
-
-export type TSaveFailure = { changes: TGradeChange[]; title: string; detail: string }
+import type { TSaveFailure } from './types'
 
 /** Saving / failed cells, the rollback card, and a 50-step undo stack for one open period. */
 export function useGradeSaving(sheet: TSheetData, period: TPeriod, canEdit: boolean) {
@@ -71,3 +70,5 @@ export function useGradeSaving(sheet: TSheetData, period: TPeriod, canEdit: bool
 
   return { saving, failed, failure, dismissFailure: () => setFailure(null), retry, commit, undo }
 }
+
+export type { TSaveFailure } from './types'

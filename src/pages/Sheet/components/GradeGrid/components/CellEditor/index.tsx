@@ -1,12 +1,4 @@
-import type { TBox, TEditing, TPos } from '../../types'
-
-type TProps = {
-  editing: TEditing
-  box: TBox
-  onDraft: (draft: string) => void
-  onCommit: (move?: TPos) => void
-  onCancel: () => void
-}
+import type { TProps } from './types'
 
 /** In-place score input. Enter/Tab commit and move (Shift reverses); Escape cancels. */
 export function CellEditor({ editing, box, onDraft, onCommit, onCancel }: TProps) {

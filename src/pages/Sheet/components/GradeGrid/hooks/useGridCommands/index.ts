@@ -1,21 +1,8 @@
-import { useCallback, type Dispatch, type SetStateAction } from 'react'
-import type { TGradeChange, TGradeMap, TLesson } from '@/shared/types'
+import { useCallback } from 'react'
+import type { TGradeChange } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
-import type { TCellMode, TPasted, TRange, TSel, TSheetRow } from '../../types'
 import { parseScore, parseTsv, toTsv } from '../../utils'
-
-type TArgs = {
-  rows: TSheetRow[]
-  lessons: TLesson[]
-  grades: TGradeMap
-  modeOf: (lesson: TLesson) => TCellMode
-  range: TRange
-  maxR: number
-  maxC: number
-  onCommit: (changes: TGradeChange[]) => void
-  setSel: Dispatch<SetStateAction<TSel>>
-  setPasted: Dispatch<SetStateAction<TPasted | null>>
-}
+import type { TArgs } from './types'
 
 /** Cell reads plus the range commands: clear, paste (TSV from Excel/Sheets) and copy. */
 export function useGridCommands({ rows, lessons, grades, modeOf, range, maxR, maxC, onCommit, setSel, setPasted }: TArgs) {

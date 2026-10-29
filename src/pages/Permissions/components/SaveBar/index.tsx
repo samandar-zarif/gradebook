@@ -1,13 +1,5 @@
 import { Button } from '@/shared/ui/button'
-
-type TProps = {
-  changeCount: number
-  summary: string
-  saved: boolean
-  pending: boolean
-  onDiscard: () => void
-  onSave: () => void
-}
+import type { TProps } from './types'
 
 export function SaveBar({ changeCount, summary, saved, pending, onDiscard, onSave }: TProps) {
   return (

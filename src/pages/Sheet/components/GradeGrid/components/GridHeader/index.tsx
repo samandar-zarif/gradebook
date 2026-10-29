@@ -1,20 +1,6 @@
-import type { VirtualItem } from '@tanstack/react-virtual'
 import { cn } from '@/shared/lib/cn'
-import type { TLesson } from '@/shared/types'
 import { HEAD_H, NAME_W, OUTCOME_W, TOTAL_W } from '../../constants'
-import type { TCellMode } from '../../types'
-
-type TProps = {
-  lessons: TLesson[]
-  vColItems: VirtualItem[]
-  leftPad: number
-  rightPad: number
-  colWidth: number
-  modeOf: (lesson: TLesson) => TCellMode
-  activeCol: number
-  totalSub: string
-  outcomeSub: string
-}
+import type { TProps } from './types'
 
 export function GridHeader({ lessons, vColItems, leftPad, rightPad, colWidth, modeOf, activeCol, totalSub, outcomeSub }: TProps) {
   return (

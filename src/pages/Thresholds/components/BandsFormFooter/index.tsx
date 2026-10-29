@@ -1,12 +1,5 @@
 import { Button } from '@/shared/ui/button'
-
-type TProps = {
-  problemCount: number
-  pending: boolean
-  dirty: boolean
-  saved: boolean
-  onDiscard: () => void
-}
+import type { TProps } from './types'
 
 export function BandsFormFooter({ problemCount, pending, dirty, saved, onDiscard }: TProps) {
   const status = problemCount

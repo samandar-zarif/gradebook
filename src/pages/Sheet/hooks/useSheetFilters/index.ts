@@ -1,17 +1,8 @@
 import { useMemo, useState } from 'react'
-import { getCoreRowModel, getFilteredRowModel, useReactTable, type ColumnDef, type ColumnFiltersState } from '@tanstack/react-table'
+import { getCoreRowModel, getFilteredRowModel, useReactTable, type ColumnFiltersState } from '@tanstack/react-table'
 import type { TBandKind } from '@/shared/types'
 import type { TSummaryRow } from '../../types'
-
-const columns: ColumnDef<TSummaryRow>[] = [
-  { id: 'student', accessorFn: (r) => r.student.name, filterFn: 'includesString' },
-  {
-    id: 'outcome',
-    accessorFn: (r) => r.outcome?.kind,
-    filterFn: (row, id, kinds: TBandKind[]) => kinds.includes(row.getValue(id)),
-  },
-  { id: 'missing', accessorFn: (r) => r.missing, filterFn: 'equals' },
-]
+import { COLUMNS } from './constants'
 
 /** Search, outcome and missing-grade filters, applied through TanStack Table column filters. */
 export function useSheetFilters(rows: TSummaryRow[]) {
@@ -28,7 +19,7 @@ export function useSheetFilters(rows: TSummaryRow[]) {
   )
   const table = useReactTable({
     data: rows,
-    columns,
+    columns: COLUMNS,
     state: { columnFilters },
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),

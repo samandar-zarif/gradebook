@@ -1,7 +1,5 @@
 import { HEAD_H, NAME_W, ROW_H } from '../../constants'
-import type { TBox, TPasted } from '../../types'
-
-type TProps = { pasted: TPasted; box: TBox; colWidth: number; onUndo: () => void }
+import type { TProps } from './types'
 
 /** Dashed outline around the pasted block, with a count and an Undo button. */
 export function PasteBadge({ pasted, box, colWidth, onUndo }: TProps) {

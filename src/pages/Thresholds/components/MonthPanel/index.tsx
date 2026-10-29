@@ -1,19 +1,7 @@
-import type { ReactNode } from 'react'
 import { Lock } from 'lucide-react'
-import { BAND_META, BAND_ORDER, type TOutcomeCounts } from '@/features/grading'
-import type { TPeriod } from '@/shared/types'
+import { BAND_META, BAND_ORDER } from '@/features/grading'
 import { Button } from '@/shared/ui/button'
-
-type TProps = {
-  period: TPeriod
-  gradedCount: number
-  lessonCount: number
-  studentCount: number
-  missingStudents: number
-  counts: TOutcomeCounts
-  canClose: boolean
-  onClose: () => void
-}
+import type { TProps, TStatProps } from './types'
 
 export function MonthPanel({ period, gradedCount, lessonCount, studentCount, missingStudents, counts, canClose, onClose }: TProps) {
   const totalSegments = Object.values(counts).reduce((a, b) => a + b, 0) || 1
@@ -72,7 +60,7 @@ export function MonthPanel({ period, gradedCount, lessonCount, studentCount, mis
   )
 }
 
-function Stat({ label, value }: { label: string; value: ReactNode }) {
+function Stat({ label, value }: TStatProps) {
   return (
     <div className="flex justify-between">
       <span className="text-zinc-500">{label}</span>

@@ -1,13 +1,11 @@
 import { Breadcrumbs, PageTitle } from '@/shared/components'
 import { Lock, Plus } from 'lucide-react'
-
 import { Button } from '@/shared/ui/button'
 import { Link } from 'react-router-dom'
 import { courseSheetPath } from '@/shared/constants'
 import { useCourses } from '@/features/courses'
 import { useRole } from '@/shared/auth'
-
-const COLS = 'grid-cols-[minmax(0,2.4fr)_90px_80px_130px_120px_90px_150px]'
+import { COLS } from './constants'
 
 const Courses = () => {
   const { role } = useRole()

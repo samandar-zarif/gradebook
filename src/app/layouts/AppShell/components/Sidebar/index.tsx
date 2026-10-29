@@ -1,38 +1,11 @@
 import { NavLink, useParams } from 'react-router-dom'
-import {
-  BookOpen,
-  Building2,
-  ChevronsUpDown,
-  CreditCard,
-  History,
-  Shield,
-  SlidersHorizontal,
-  Table2,
-  Users,
-  type LucideIcon,
-} from 'lucide-react'
+import { ChevronsUpDown } from 'lucide-react'
 import { useCourses } from '@/features/courses'
-import { useRole, type TNavKey } from '@/shared/auth'
-import { courseSheetPath, courseThresholdsPath, paths } from '@/shared/constants'
+import { useRole } from '@/shared/auth'
+import { courseSheetPath } from '@/shared/constants'
 import { cn } from '@/shared/lib/cn'
-
-const NAV: Record<TNavKey, { label: string; icon: LucideIcon; to: (courseId: string) => string }> = {
-  courses: { label: 'Course list', icon: BookOpen, to: () => paths.courses },
-  sheet: { label: 'Sheet', icon: Table2, to: courseSheetPath },
-  thresholds: { label: 'Thresholds', icon: SlidersHorizontal, to: courseThresholdsPath },
-  audit: { label: 'Audit log', icon: History, to: () => paths.audit },
-  members: { label: 'Members', icon: Users, to: () => paths.members },
-  permissions: { label: 'Permissions', icon: Shield, to: () => paths.permissions },
-  billing: { label: 'Billing', icon: CreditCard, to: () => paths.billing },
-  tenants: { label: 'Tenants', icon: Building2, to: () => paths.tenants },
-  plans: { label: 'Plans', icon: CreditCard, to: () => paths.plans },
-}
-
-const itemClass = ({ isActive }: { isActive: boolean }) =>
-  cn(
-    'flex h-[30px] items-center gap-2.5 rounded-md px-2 font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900',
-    isActive && 'bg-[#ececef] font-semibold text-zinc-900 hover:bg-[#ececef]',
-  )
+import { NAV } from './constants'
+import { itemClass } from './utils'
 
 export function Sidebar() {
   const { role } = useRole()

@@ -1,22 +1,17 @@
 import { Lock } from 'lucide-react'
 import { BAND_META, bandFor, lessonsOf } from '@/features/grading'
-import type { TPeriod, TSheetData, TThresholdBand } from '@/shared/types'
 import { weightedTotal } from '@/shared/utils'
 import { STUDENT_ID } from '../../constants'
 import { LessonRow } from '../LessonRow'
 import { OutcomeCard } from '../OutcomeCard'
+import type { TProps } from './types'
 
 export function PeriodView({
   sheet,
   bands,
   period,
   grade,
-}: {
-  sheet: TSheetData
-  bands: TThresholdBand[]
-  period: TPeriod
-  grade: (lessonId: string) => number | null
-}) {
+}: TProps) {
   const lessons = lessonsOf(sheet, period)
   const total = weightedTotal(STUDENT_ID, lessons, sheet.grades) ?? 0
   const score = Math.round(total)

@@ -1,9 +1,9 @@
 import { useState, type KeyboardEvent } from 'react'
 import { ChevronDown, Lock } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
-import type { TAction, TScope, TTenantRole } from '@/shared/types'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 import { RANK, SCOPES } from '../../constants'
+import type { TProps } from './types'
 
 export function ScopeCell({
   action,
@@ -12,14 +12,7 @@ export function ScopeCell({
   ceiling,
   changed,
   onChange,
-}: {
-  action: TAction
-  role: TTenantRole
-  value: TScope
-  ceiling: TScope
-  changed: boolean
-  onChange: (s: TScope) => void
-}) {
+}: TProps) {
   const [open, setOpen] = useState(false)
   const scope = SCOPES.find((s) => s.id === value)!
   const locked = ceiling === 'none'

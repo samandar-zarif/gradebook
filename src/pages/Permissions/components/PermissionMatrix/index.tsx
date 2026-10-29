@@ -3,12 +3,13 @@ import { useSavePermissions } from '@/features/permissions'
 import { PageTitle } from '@/shared/components'
 import { useSaveShortcut } from '@/shared/hooks'
 import { cn } from '@/shared/lib/cn'
-import type { TAction, TPermissionMatrix, TScope, TTenantRole } from '@/shared/types'
+import type { TAction, TScope, TTenantRole } from '@/shared/types'
 import { ACTION_GROUPS, MATRIX_GRID, SCOPES } from '../../constants'
 import { SaveBar } from '../SaveBar'
 import { ScopeCell } from '../ScopeCell'
+import type { TProps } from './types'
 
-export function PermissionMatrix({ roles, matrix, ceilings }: { roles: TTenantRole[]; matrix: TPermissionMatrix; ceilings: TPermissionMatrix }) {
+export function PermissionMatrix({ roles, matrix, ceilings }: TProps) {
   const [draft, setDraft] = useState(matrix)
   const save = useSavePermissions()
 

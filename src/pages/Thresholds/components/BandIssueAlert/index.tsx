@@ -1,14 +1,7 @@
 import { CircleAlert } from 'lucide-react'
-import { formatRange, type TBandIssue } from '@/features/grading'
-import { describeIssue, type TBandFix } from '../../utils'
-
-type TProps = {
-  issues: TBandIssue[]
-  rows: { total: number | null }[]
-  fix?: TBandFix
-  canEdit: boolean
-  onFix: (fix: TBandFix) => void
-}
+import { formatRange } from '@/features/grading'
+import { describeIssue } from '../../utils'
+import type { TProps } from './types'
 
 export function BandIssueAlert({ issues, rows, fix, canEdit, onFix }: TProps) {
   const issue = issues[0]

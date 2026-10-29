@@ -1,8 +1,8 @@
 import { Button } from '@/shared/ui/button'
-import type { TSaveFailure } from '../../hooks'
+import type { TProps } from './types'
 
 /** Local error UI for grade saves (useSaveGrades is `silent`, so no global toast). */
-export function SaveFailureToast({ failure, onRetry, onDismiss }: { failure: TSaveFailure; onRetry: () => void; onDismiss: () => void }) {
+export function SaveFailureToast({ failure, onRetry, onDismiss }: TProps) {
   return (
     <div className="fixed right-4 bottom-11 z-30 flex w-[340px] items-start gap-2.5 rounded-lg border border-[#fecaca] bg-white px-3 py-2.5 text-[13px] shadow-[0_12px_30px_-10px_rgba(24,24,27,.3)]">
       <span className="mt-px grid size-[18px] shrink-0 place-items-center rounded-full bg-red-600 text-[11px] font-bold text-white">!</span>

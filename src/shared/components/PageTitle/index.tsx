@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
+import type { TProps } from './types'
 
-export function PageTitle({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
+export function PageTitle({ title, subtitle, actions }: TProps) {
   return (
     <div className="flex items-end gap-3">
       <div className="flex flex-1 flex-col gap-1">

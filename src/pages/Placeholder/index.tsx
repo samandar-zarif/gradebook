@@ -1,8 +1,9 @@
 import { Breadcrumbs } from '@/shared/components'
 import { useRole } from '@/shared/auth'
+import type { TProps } from './types'
 
 /** Routes that exist in the nav but are built in later phases. */
-export default function Placeholder({ title, phase }: { title: string; phase: string }) {
+export default function Placeholder({ title, phase }: TProps) {
   const { role } = useRole()
   return (
     <>
