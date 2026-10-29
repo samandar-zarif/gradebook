@@ -1,5 +1,5 @@
 import { mockApi } from '@/shared/api'
-import { paths } from '@/shared/constants'
+import { PATHS } from '@/shared/constants'
 import type { TRoleKey } from '@/shared/types'
 
 // Demo-only "view as" switch. In the real app the role comes from the signed-in
@@ -27,7 +27,7 @@ export const ROLES: Record<TRoleKey, TRoleInfo> = {
     user: { name: 'Platform admin', initials: 'PA', subtitle: 'Gradebook staff' },
     nav: ['tenants', 'plans', 'audit'],
     canCreateCourse: false,
-    home: paths.tenants,
+    home: PATHS.tenants,
   },
   head: {
     key: 'head',
@@ -35,7 +35,7 @@ export const ROLES: Record<TRoleKey, TRoleInfo> = {
     user: { name: 'Dilnoza Karimova', initials: 'DK', subtitle: 'Head teacher' },
     nav: ['courses', 'sheet', 'thresholds', 'audit', 'members', 'permissions', 'billing'],
     canCreateCourse: true,
-    home: paths.courses,
+    home: PATHS.courses,
   },
   ta: {
     key: 'ta',
@@ -44,7 +44,7 @@ export const ROLES: Record<TRoleKey, TRoleInfo> = {
     nav: ['courses', 'sheet', 'thresholds', 'audit', 'members'],
     assignedCourses: mockApi.TA_ASSIGNED_COURSES,
     canCreateCourse: false,
-    home: paths.courses,
+    home: PATHS.courses,
   },
   student: {
     key: 'student',
@@ -53,7 +53,7 @@ export const ROLES: Record<TRoleKey, TRoleInfo> = {
     nav: [],
     assignedCourses: ['c7'],
     canCreateCourse: false,
-    home: paths.me,
+    home: PATHS.me,
   },
 }
 

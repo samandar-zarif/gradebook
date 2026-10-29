@@ -1,1 +1,1 @@
-export { courseSheetPath, courseThresholdsPath, paths } from './paths'
+export { courseSheetPath, courseThresholdsPath, PATHS } from './paths'

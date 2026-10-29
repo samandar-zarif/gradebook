@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Lock } from 'lucide-react'
-import { paths } from '@/shared/constants'
+import { PATHS } from '@/shared/constants'
 import type { TProps } from './types'
 
 export function ClosedBanner({ period }: TProps) {
@@ -12,7 +12,7 @@ export function ClosedBanner({ period }: TProps) {
       <span className="text-[12.5px] text-[#92400e]">
         Closed {period.closedAt} by {period.closedBy}
       </span>
-      <Link to={paths.audit} className="font-medium underline underline-offset-3">
+      <Link to={PATHS.audit} className="font-medium underline underline-offset-3">
         View audit log
       </Link>
     </div>

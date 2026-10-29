@@ -1,7 +1,7 @@
 import { generatePath } from 'react-router-dom'
 
 // All app URLs. Lives in shared (not app/routes) because pages and shared components link to them.
-export const paths = {
+export const PATHS = {
   home: '/',
   me: '/me',
   courses: '/courses',
@@ -17,5 +17,5 @@ export const paths = {
   plans: '/admin/plans',
 } as const
 
-export const courseSheetPath = (courseId: string) => generatePath(paths.courseSheet, { courseId })
-export const courseThresholdsPath = (courseId: string) => generatePath(paths.courseThresholds, { courseId })
+export const courseSheetPath = (courseId: string) => generatePath(PATHS.courseSheet, { courseId })
+export const courseThresholdsPath = (courseId: string) => generatePath(PATHS.courseThresholds, { courseId })

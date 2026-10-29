@@ -1,7 +1,7 @@
 import { Navigate } from 'react-router-dom'
 import { useCourses } from '@/features/courses'
 import { useRole } from '@/shared/auth'
-import { courseSheetPath, courseThresholdsPath, paths } from '@/shared/constants'
+import { courseSheetPath, courseThresholdsPath, PATHS } from '@/shared/constants'
 
 const TO = { sheet: courseSheetPath, thresholds: courseThresholdsPath }
 
@@ -10,5 +10,5 @@ export function FirstCourse({ page }: { page: 'sheet' | 'thresholds' }) {
   const { role } = useRole()
   const { data } = useCourses(role.assignedCourses)
   if (!data) return null
-  return <Navigate to={data[0] ? TO[page](data[0].id) : paths.courses} replace />
+  return <Navigate to={data[0] ? TO[page](data[0].id) : PATHS.courses} replace />
 }

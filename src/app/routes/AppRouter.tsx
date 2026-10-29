@@ -2,7 +2,7 @@ import { lazy, type ReactNode } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AppShell } from '@/app/layouts'
 import type { TNavKey } from '@/shared/auth'
-import { paths } from '@/shared/constants'
+import { PATHS } from '@/shared/constants'
 import { FirstCourse } from './FirstCourse'
 import { PageSuspense } from './PageSuspense'
 import { RedirectHome } from './RedirectHome'
@@ -25,7 +25,7 @@ const guarded = (nav: TNavKey, page: ReactNode) => (
 
 const router = createBrowserRouter([
   {
-    path: paths.me,
+    path: PATHS.me,
     errorElement: <RouteError />,
     element: (
       <RequireStudent>
@@ -40,17 +40,17 @@ const router = createBrowserRouter([
     errorElement: <RouteError />,
     children: [
       { index: true, element: <RedirectHome /> },
-      { path: paths.courses, element: guarded('courses', <Courses />) },
-      { path: paths.courseSheet, element: guarded('sheet', <Sheet />) },
-      { path: paths.courseThresholds, element: guarded('thresholds', <Thresholds />) },
-      { path: paths.sheet, element: guarded('sheet', <FirstCourse page="sheet" />) },
-      { path: paths.thresholds, element: guarded('thresholds', <FirstCourse page="thresholds" />) },
-      { path: paths.permissions, element: guarded('permissions', <Permissions />) },
-      { path: paths.audit, element: guarded('audit', <Placeholder title="Audit log" phase="Phase 5 (grade history)" />) },
-      { path: paths.members, element: guarded('members', <Placeholder title="Members" phase="Phase 3 (invites and TA assignment)" />) },
-      { path: paths.billing, element: guarded('billing', <Placeholder title="Billing" phase="Phase 7 (Stripe)" />) },
-      { path: paths.tenants, element: guarded('tenants', <Placeholder title="Tenants" phase="Phase 6 (ceiling editor)" />) },
-      { path: paths.plans, element: guarded('plans', <Placeholder title="Plans" phase="Phase 7 (Stripe)" />) },
+      { path: PATHS.courses, element: guarded('courses', <Courses />) },
+      { path: PATHS.courseSheet, element: guarded('sheet', <Sheet />) },
+      { path: PATHS.courseThresholds, element: guarded('thresholds', <Thresholds />) },
+      { path: PATHS.sheet, element: guarded('sheet', <FirstCourse page="sheet" />) },
+      { path: PATHS.thresholds, element: guarded('thresholds', <FirstCourse page="thresholds" />) },
+      { path: PATHS.permissions, element: guarded('permissions', <Permissions />) },
+      { path: PATHS.audit, element: guarded('audit', <Placeholder title="Audit log" phase="Phase 5 (grade history)" />) },
+      { path: PATHS.members, element: guarded('members', <Placeholder title="Members" phase="Phase 3 (invites and TA assignment)" />) },
+      { path: PATHS.billing, element: guarded('billing', <Placeholder title="Billing" phase="Phase 7 (Stripe)" />) },
+      { path: PATHS.tenants, element: guarded('tenants', <Placeholder title="Tenants" phase="Phase 6 (ceiling editor)" />) },
+      { path: PATHS.plans, element: guarded('plans', <Placeholder title="Plans" phase="Phase 7 (Stripe)" />) },
       { path: '*', element: <RedirectHome /> },
     ],
   },

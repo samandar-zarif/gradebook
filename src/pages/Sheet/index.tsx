@@ -1,14 +1,14 @@
 import { Navigate, useParams } from 'react-router-dom'
 import { useBands, useSheet } from '@/features/grading'
 import { canAccessCourse, useRole } from '@/shared/auth'
-import { paths } from '@/shared/constants'
+import { PATHS } from '@/shared/constants'
 import { SheetSkeleton, SheetView } from './components'
 import type { TSheetLoaderProps } from './types'
 
 export default function Sheet() {
   const { courseId = '' } = useParams()
   const { role } = useRole()
-  if (!canAccessCourse(role, courseId)) return <Navigate to={paths.courses} replace />
+  if (!canAccessCourse(role, courseId)) return <Navigate to={PATHS.courses} replace />
   return <SheetLoader key={courseId} courseId={courseId} />
 }
 
