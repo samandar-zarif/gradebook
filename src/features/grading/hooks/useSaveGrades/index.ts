@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { mockApi } from '@/shared/api'
 import type { TGradeChange, TSheetData } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
-import { COURSES_KEY, gradingQueries } from '../api'
+import { COURSES_KEY, gradingQueries } from '../../api'
 
 type TRollback = { key: string; prev: number | null; next: number | null }[]
 

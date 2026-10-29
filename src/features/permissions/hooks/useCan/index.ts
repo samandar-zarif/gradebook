@@ -1,6 +1,6 @@
 import { useRole } from '@/shared/auth'
 import type { TAction } from '@/shared/types'
-import { usePermissions } from './usePermissions'
+import { usePermissions } from '../usePermissions'
 
 /**
  * UI mirror of has_permission(): true when the viewer's role has any scope for the action.

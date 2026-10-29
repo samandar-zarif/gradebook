@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { mockApi } from '@/shared/api'
 import type { TThresholdBand } from '@/shared/types'
-import { gradingQueries } from '../api'
+import { gradingQueries } from '../../api'
 
 export function useSaveBands(courseId: string) {
   const qc = useQueryClient()

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { getCoreRowModel, getFilteredRowModel, useReactTable, type ColumnDef, type ColumnFiltersState } from '@tanstack/react-table'
 import type { TBandKind } from '@/shared/types'
-import type { TSummaryRow } from '../types'
+import type { TSummaryRow } from '../../types'
 
 const columns: ColumnDef<TSummaryRow>[] = [
   { id: 'student', accessorFn: (r) => r.student.name, filterFn: 'includesString' },

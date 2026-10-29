@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { TSheetData } from '@/shared/types'
-import type { TPeriodSummary } from '../types'
+import type { TPeriodSummary } from '../../types'
 
 /** Simulated Realtime presence: Madina moves around the top of the open month. */
 export function usePresence(sheet: TSheetData, summary: TPeriodSummary, isOpen: boolean) {

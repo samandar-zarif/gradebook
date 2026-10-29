@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import type { TPeriod, TSheetData, TThresholdBand } from '@/shared/types'
 import { gradeKey, weightedTotal } from '@/shared/utils'
-import type { TOutcomeCounts } from '../types'
-import { bandFor, gradedLessonIds, lessonsOf } from '../utils'
+import type { TOutcomeCounts } from '../../types'
+import { bandFor, gradedLessonIds, lessonsOf } from '../../utils'
 
 /** Per-student weighted totals and outcomes for one period, plus summary counts. */
 export function usePeriodSummary(sheet: TSheetData | undefined, period: TPeriod | undefined, bands: TThresholdBand[] | undefined) {

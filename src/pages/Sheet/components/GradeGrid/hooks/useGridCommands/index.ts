@@ -1,8 +1,8 @@
 import { useCallback, type Dispatch, type SetStateAction } from 'react'
 import type { TGradeChange, TGradeMap, TLesson } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
-import type { TCellMode, TPasted, TRange, TSel, TSheetRow } from '../types'
-import { parseScore, parseTsv, toTsv } from '../utils'
+import type { TCellMode, TPasted, TRange, TSel, TSheetRow } from '../../types'
+import { parseScore, parseTsv, toTsv } from '../../utils'
 
 type TArgs = {
   rows: TSheetRow[]

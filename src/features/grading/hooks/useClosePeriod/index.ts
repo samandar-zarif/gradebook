@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { mockApi } from '@/shared/api'
-import { COURSES_KEY, gradingQueries } from '../api'
+import { COURSES_KEY, gradingQueries } from '../../api'
 
 export function useClosePeriod(courseId: string) {
   const qc = useQueryClient()

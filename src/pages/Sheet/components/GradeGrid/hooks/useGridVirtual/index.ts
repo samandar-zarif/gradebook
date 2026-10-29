@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, type RefObject } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { HEAD_H, NAME_W, OUTCOME_W, ROW_H, TOTAL_W } from '../constants'
+import { HEAD_H, NAME_W, OUTCOME_W, ROW_H, TOTAL_W } from '../../constants'
 
 /** Row and column virtualizers, plus the spacer widths around the rendered columns. */
 export function useGridVirtual(scrollRef: RefObject<HTMLDivElement | null>, rowCount: number, colCount: number, colWidth: number, initialCol: number) {

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type { TRange, TSelectionStats } from '../types'
+import type { TRange, TSelectionStats } from '../../types'
 
 /** Count, sum and average of the selected cells, reported for the status bar. */
 export function useSelectionStats(
