@@ -1,7 +1,7 @@
-import { toAppError, type AppErrorCode } from './appError'
+import { toAppError, type TAppErrorCode } from './appError'
 
 // English only until i18n lands; these become t('errors.<code>').
-const MESSAGES: Record<AppErrorCode, string> = {
+const MESSAGES: Record<TAppErrorCode, string> = {
   conflict: 'Someone else changed this first. Reload and try again.',
   inUse: "It's still in use, so it can't be removed.",
   forbidden: "You don't have permission to do that.",

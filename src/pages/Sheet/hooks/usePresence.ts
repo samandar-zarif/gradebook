@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { SheetData } from '@/shared/types'
-import type { PeriodSummary } from '../types'
+import type { TSheetData } from '@/shared/types'
+import type { TPeriodSummary } from '../types'
 
 /** Simulated Realtime presence: Madina moves around the top of the open month. */
-export function usePresence(sheet: SheetData, summary: PeriodSummary, isOpen: boolean) {
+export function usePresence(sheet: TSheetData, summary: TPeriodSummary, isOpen: boolean) {
   const editableLessons = useMemo(() => summary.lessons.filter((l) => summary.graded.has(l.id)), [summary])
   const [presenceAt, setPresenceAt] = useState({ r: 13, c: 6 })
   useEffect(() => {

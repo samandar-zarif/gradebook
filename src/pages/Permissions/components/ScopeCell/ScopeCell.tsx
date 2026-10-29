@@ -1,7 +1,7 @@
 import { useState, type KeyboardEvent } from 'react'
 import { ChevronDown, Lock } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
-import type { Action, Scope, TenantRole } from '@/shared/types'
+import type { TAction, TScope, TTenantRole } from '@/shared/types'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 import { RANK, SCOPES } from '../../constants'
 
@@ -13,12 +13,12 @@ export function ScopeCell({
   changed,
   onChange,
 }: {
-  action: Action
-  role: TenantRole
-  value: Scope
-  ceiling: Scope
+  action: TAction
+  role: TTenantRole
+  value: TScope
+  ceiling: TScope
   changed: boolean
-  onChange: (s: Scope) => void
+  onChange: (s: TScope) => void
 }) {
   const [open, setOpen] = useState(false)
   const scope = SCOPES.find((s) => s.id === value)!

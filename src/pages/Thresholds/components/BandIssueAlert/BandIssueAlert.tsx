@@ -1,16 +1,16 @@
 import { CircleAlert } from 'lucide-react'
-import { formatRange, type BandIssue } from '@/features/grading'
-import { describeIssue, type BandFix } from '../../utils'
+import { formatRange, type TBandIssue } from '@/features/grading'
+import { describeIssue, type TBandFix } from '../../utils'
 
-type Props = {
-  issues: BandIssue[]
+type TProps = {
+  issues: TBandIssue[]
   rows: { total: number | null }[]
-  fix?: BandFix
+  fix?: TBandFix
   canEdit: boolean
-  onFix: (fix: BandFix) => void
+  onFix: (fix: TBandFix) => void
 }
 
-export function BandIssueAlert({ issues, rows, fix, canEdit, onFix }: Props) {
+export function BandIssueAlert({ issues, rows, fix, canEdit, onFix }: TProps) {
   const issue = issues[0]
   return (
     <div className="mx-5 mt-4 flex items-center gap-2.5 rounded-lg border border-[#fecaca] bg-[#fef2f2] px-3 py-2.5">

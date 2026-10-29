@@ -1,8 +1,8 @@
-import type { PermissionMatrix } from '@/shared/types'
+import type { TPermissionMatrix } from '@/shared/types'
 import { sleep } from './db'
 import { CEILINGS, DEFAULT_MATRIX, TENANT_ROLES } from './seedPermissions'
 
-let matrix: PermissionMatrix = structuredClone(DEFAULT_MATRIX)
+let matrix: TPermissionMatrix = structuredClone(DEFAULT_MATRIX)
 
 // select from roles, role_permissions, permission_ceilings
 export async function fetchPermissions() {
@@ -11,7 +11,7 @@ export async function fetchPermissions() {
 }
 
 // rpc('set_role_permissions', …) — the DB re-checks every scope against the ceiling
-export async function savePermissions(next: PermissionMatrix): Promise<void> {
+export async function savePermissions(next: TPermissionMatrix): Promise<void> {
   await sleep(450, 750)
   matrix = structuredClone(next)
 }

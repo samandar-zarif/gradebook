@@ -1,7 +1,7 @@
 import { CalendarMinus2 } from 'lucide-react'
-import type { Period } from '@/shared/types'
+import type { TPeriod } from '@/shared/types'
 
-export function EmptyMonth({ period, fallback, onFallback }: { period: Period; fallback?: Period; onFallback: (id: string) => void }) {
+export function EmptyMonth({ period, fallback, onFallback }: { period: TPeriod; fallback?: TPeriod; onFallback: (id: string) => void }) {
   return (
     <div className="flex flex-col items-center gap-3.5 px-10 pt-20 pb-20 text-center">
       <div className="grid size-[120px] place-items-center rounded-full border-2 border-dashed border-zinc-300 bg-white">

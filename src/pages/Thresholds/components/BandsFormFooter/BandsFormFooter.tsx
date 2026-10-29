@@ -1,6 +1,6 @@
 import { Button } from '@/shared/ui/button'
 
-type Props = {
+type TProps = {
   problemCount: number
   pending: boolean
   dirty: boolean
@@ -8,7 +8,7 @@ type Props = {
   onDiscard: () => void
 }
 
-export function BandsFormFooter({ problemCount, pending, dirty, saved, onDiscard }: Props) {
+export function BandsFormFooter({ problemCount, pending, dirty, saved, onDiscard }: TProps) {
   const status = problemCount
     ? `Fix ${problemCount} problem${problemCount === 1 ? '' : 's'} to save`
     : pending

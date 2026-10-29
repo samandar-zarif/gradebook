@@ -1,1 +1,1 @@
-export type { PeriodSummary, SummaryRow } from './summaryRow'
+export type { TPeriodSummary, TSummaryRow } from './summaryRow'

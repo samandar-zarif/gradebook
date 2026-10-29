@@ -1,19 +1,19 @@
-import type { ThresholdBand } from '@/shared/types'
+import type { TThresholdBand } from '@/shared/types'
 
 export const SCALE = 101 // integer scores 0…100
 export const pct = (v: number) => `${(v / SCALE) * 100}%`
-const valid = (b: ThresholdBand) => Number.isFinite(b.min) && Number.isFinite(b.max) && b.min <= b.max
+const valid = (b: TThresholdBand) => Number.isFinite(b.min) && Number.isFinite(b.max) && b.min <= b.max
 
-type Run = { from: number; to: number; owners: number[] }
+type TRun = { from: number; to: number; owners: number[] }
 
 /** Split 0–100 into runs of scores covered by the same set of bands. */
-export function runsOf(bands: ThresholdBand[]): Run[] {
+export function runsOf(bands: TThresholdBand[]): TRun[] {
   const owners: number[][] = Array.from({ length: SCALE }, () => [])
   bands.forEach((b, i) => {
     if (!valid(b)) return
     for (let s = Math.max(0, b.min); s <= Math.min(100, b.max); s++) owners[s].push(i)
   })
-  const runs: Run[] = []
+  const runs: TRun[] = []
   owners.forEach((o, s) => {
     const last = runs[runs.length - 1]
     if (last && last.owners.join() === o.join()) last.to = s
@@ -22,11 +22,11 @@ export function runsOf(bands: ThresholdBand[]): Run[] {
   return runs
 }
 
-export type Edge = { at: number; lower?: number; upper?: number }
+export type TEdge = { at: number; lower?: number; upper?: number }
 
 /** Draggable boundaries. Adjacent bands share one handle; a lone edge means a gap or overlap. */
-export function edgesOf(bands: ThresholdBand[]): Edge[] {
-  const map = new Map<number, Edge>()
+export function edgesOf(bands: TThresholdBand[]): TEdge[] {
+  const map = new Map<number, TEdge>()
   const get = (at: number) => map.get(at) ?? (map.set(at, { at }), map.get(at)!)
   bands.forEach((b, i) => {
     if (!valid(b)) return

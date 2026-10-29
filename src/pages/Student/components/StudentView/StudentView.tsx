@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { useRole } from '@/shared/auth'
 import { cn } from '@/shared/lib/cn'
-import type { SheetData, ThresholdBand } from '@/shared/types'
+import type { TSheetData, TThresholdBand } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
 import { lessonsOf } from '@/features/grading'
 import { STUDENT_ID } from '../../constants'
@@ -10,7 +10,7 @@ import { greeting } from '../../utils'
 import { EmptyMonth } from '../EmptyMonth'
 import { PeriodView } from '../PeriodView'
 
-export function StudentView({ sheet, bands }: { sheet: SheetData; bands: ThresholdBand[] }) {
+export function StudentView({ sheet, bands }: { sheet: TSheetData; bands: TThresholdBand[] }) {
   const { role } = useRole()
   const firstName = role.user.name.split(' ')[0]
   const [periodId, setPeriodId] = useState(() => (sheet.periods.find((p) => p.status === 'open') ?? sheet.periods[0]).id)

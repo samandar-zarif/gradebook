@@ -1,22 +1,22 @@
 import type { VirtualItem } from '@tanstack/react-virtual'
 import { cn } from '@/shared/lib/cn'
-import type { Lesson } from '@/shared/types'
+import type { TLesson } from '@/shared/types'
 import { HEAD_H, NAME_W, OUTCOME_W, TOTAL_W } from '../../constants'
-import type { CellMode } from '../../types'
+import type { TCellMode } from '../../types'
 
-type Props = {
-  lessons: Lesson[]
+type TProps = {
+  lessons: TLesson[]
   vColItems: VirtualItem[]
   leftPad: number
   rightPad: number
   colWidth: number
-  modeOf: (lesson: Lesson) => CellMode
+  modeOf: (lesson: TLesson) => TCellMode
   activeCol: number
   totalSub: string
   outcomeSub: string
 }
 
-export function GridHeader({ lessons, vColItems, leftPad, rightPad, colWidth, modeOf, activeCol, totalSub, outcomeSub }: Props) {
+export function GridHeader({ lessons, vColItems, leftPad, rightPad, colWidth, modeOf, activeCol, totalSub, outcomeSub }: TProps) {
   return (
     <div className="sticky top-0 z-20 flex border-b bg-surface" style={{ height: HEAD_H }}>
       <div

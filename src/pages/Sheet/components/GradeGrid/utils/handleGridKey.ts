@@ -1,14 +1,14 @@
 import type { KeyboardEvent } from 'react'
-import type { Pos } from '../types'
+import type { TPos } from '../types'
 import { keyMoves } from './keyMoves'
 
-type Ctx = {
-  active: Pos
+type TCtx = {
+  active: TPos
   maxR: number
   maxC: number
   /** Rows per PageUp / PageDown. */
   page: number
-  select: (focus: Pos, extend?: boolean) => void
+  select: (focus: TPos, extend?: boolean) => void
   selectAll: () => void
   undo: () => void
   startEdit: (draft?: string) => void
@@ -16,7 +16,7 @@ type Ctx = {
 }
 
 /** Spreadsheet keys on the grid (not while a cell editor is open). */
-export function handleGridKey(e: KeyboardEvent, { active, maxR, maxC, page, select, selectAll, undo, startEdit, clearRange }: Ctx) {
+export function handleGridKey(e: KeyboardEvent, { active, maxR, maxC, page, select, selectAll, undo, startEdit, clearRange }: TCtx) {
   const mod = e.metaKey || e.ctrlKey
   const move = keyMoves(active, mod, maxR, maxC, page)[e.key]
   if (move) {

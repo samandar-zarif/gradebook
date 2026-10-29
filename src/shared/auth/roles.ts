@@ -1,26 +1,26 @@
 import { mockApi } from '@/shared/api'
 import { paths } from '@/shared/constants'
-import type { RoleKey } from '@/shared/types'
+import type { TRoleKey } from '@/shared/types'
 
 // Demo-only "view as" switch. In the real app the role comes from the signed-in
 // profile, and what each role may read or write is enforced by RLS, not by this file.
 
-export type NavKey =
+export type TNavKey =
   | 'courses' | 'sheet' | 'thresholds' | 'audit' | 'members' | 'permissions' | 'billing'
   | 'tenants' | 'plans'
 
-export type RoleInfo = {
-  key: RoleKey
+export type TRoleInfo = {
+  key: TRoleKey
   label: string
   user: { name: string; initials: string; subtitle: string }
-  nav: NavKey[]
+  nav: TNavKey[]
   /** undefined = every course in the tenant */
   assignedCourses?: string[]
   canCreateCourse: boolean
   home: string
 }
 
-export const ROLES: Record<RoleKey, RoleInfo> = {
+export const ROLES: Record<TRoleKey, TRoleInfo> = {
   admin: {
     key: 'admin',
     label: 'Platform admin',
@@ -57,8 +57,8 @@ export const ROLES: Record<RoleKey, RoleInfo> = {
   },
 }
 
-export const ROLE_ORDER: RoleKey[] = ['admin', 'head', 'ta', 'student']
+export const ROLE_ORDER: TRoleKey[] = ['admin', 'head', 'ta', 'student']
 
-export function canAccessCourse(role: RoleInfo, courseId: string) {
+export function canAccessCourse(role: TRoleInfo, courseId: string) {
   return !role.assignedCourses || role.assignedCourses.includes(courseId)
 }

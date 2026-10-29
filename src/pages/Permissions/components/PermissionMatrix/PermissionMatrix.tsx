@@ -3,12 +3,12 @@ import { useSavePermissions } from '@/features/permissions'
 import { PageTitle } from '@/shared/components'
 import { useSaveShortcut } from '@/shared/hooks'
 import { cn } from '@/shared/lib/cn'
-import type { Action, PermissionMatrix as Matrix, Scope, TenantRole } from '@/shared/types'
+import type { TAction, TPermissionMatrix, TScope, TTenantRole } from '@/shared/types'
 import { ACTION_GROUPS, MATRIX_GRID, SCOPES } from '../../constants'
 import { SaveBar } from '../SaveBar'
 import { ScopeCell } from '../ScopeCell'
 
-export function PermissionMatrix({ roles, matrix, ceilings }: { roles: TenantRole[]; matrix: Matrix; ceilings: Matrix }) {
+export function PermissionMatrix({ roles, matrix, ceilings }: { roles: TTenantRole[]; matrix: TPermissionMatrix; ceilings: TPermissionMatrix }) {
   const [draft, setDraft] = useState(matrix)
   const save = useSavePermissions()
 
@@ -29,7 +29,7 @@ export function PermissionMatrix({ roles, matrix, ceilings }: { roles: TenantRol
     .filter(Boolean)
     .join(' · ')
 
-  const set = (role: TenantRole['id'], action: Action, scope: Scope) =>
+  const set = (role: TTenantRole['id'], action: TAction, scope: TScope) =>
     setDraft((d) => ({ ...d, [role]: { ...d[role], [action]: scope } }))
 
   const doSave = () => {

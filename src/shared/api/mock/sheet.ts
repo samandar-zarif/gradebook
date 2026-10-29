@@ -1,5 +1,5 @@
 import { AppError } from '../appError'
-import type { GradeChange, SheetData } from '@/shared/types'
+import type { TGradeChange, TSheetData } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
 import { db, sleep } from './db'
 
@@ -7,7 +7,7 @@ import { db, sleep } from './db'
 export const SAVE_FAILURE_RATE = 0.08
 
 // select courses, periods, lessons, enrollments, grades for one course
-export async function fetchSheet(courseId: string): Promise<SheetData> {
+export async function fetchSheet(courseId: string): Promise<TSheetData> {
   await sleep(250, 450)
   const c = db[courseId]
   if (!c) throw new AppError('notFound')
@@ -21,7 +21,7 @@ export async function fetchSheet(courseId: string): Promise<SheetData> {
 }
 
 // rpc('save_grades', { changes }) — one round trip for any number of cells
-export async function saveGrades(courseId: string, changes: GradeChange[]): Promise<void> {
+export async function saveGrades(courseId: string, changes: TGradeChange[]): Promise<void> {
   await sleep(450, 900)
   const c = db[courseId]
   for (const ch of changes) {

@@ -9,14 +9,14 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu'
 import { ROLE_ORDER, ROLES, useRole } from '@/shared/auth'
-import type { RoleKey } from '@/shared/types'
+import type { TRoleKey } from '@/shared/types'
 
 export function DemoBar() {
   const { role, setRole } = useRole()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
 
-  const switchTo = (key: RoleKey) => {
+  const switchTo = (key: TRoleKey) => {
     setRole(key)
     setOpen(false)
     navigate(ROLES[key].home)

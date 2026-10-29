@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { mockApi } from '@/shared/api'
-import type { GradeChange, SheetData } from '@/shared/types'
+import type { TGradeChange, TSheetData } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
 import { COURSES_KEY, gradingQueries } from '../api'
 
-type Rollback = { key: string; prev: number | null; next: number | null }[]
+type TRollback = { key: string; prev: number | null; next: number | null }[]
 
 export const saveGradesKey = (courseId: string) => ['saveGrades', courseId] as const
 
@@ -16,7 +16,7 @@ export const saveGradesKey = (courseId: string) => ['saveGrades', courseId] as c
 export function useSaveGrades(courseId: string) {
   const qc = useQueryClient()
   const { queryKey } = gradingQueries.sheet(courseId)
-  const patch = (fn: (grades: SheetData['grades']) => void) =>
+  const patch = (fn: (grades: TSheetData['grades']) => void) =>
     qc.setQueryData(queryKey, (old) => {
       if (!old) return old
       const grades = new Map(old.grades)
@@ -26,9 +26,9 @@ export function useSaveGrades(courseId: string) {
 
   return useMutation({
     mutationKey: saveGradesKey(courseId),
-    mutationFn: (changes: GradeChange[]) => mockApi.saveGrades(courseId, changes),
+    mutationFn: (changes: TGradeChange[]) => mockApi.saveGrades(courseId, changes),
     meta: { silent: true },
-    onMutate: async (changes): Promise<Rollback> => {
+    onMutate: async (changes): Promise<TRollback> => {
       await qc.cancelQueries({ queryKey })
       const current = qc.getQueryData(queryKey)
       const rollback = changes.map((c) => {

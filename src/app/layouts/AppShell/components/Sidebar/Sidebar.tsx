@@ -12,11 +12,11 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useCourses } from '@/features/courses'
-import { useRole, type NavKey } from '@/shared/auth'
+import { useRole, type TNavKey } from '@/shared/auth'
 import { courseSheetPath, courseThresholdsPath, paths } from '@/shared/constants'
 import { cn } from '@/shared/lib/cn'
 
-const NAV: Record<NavKey, { label: string; icon: LucideIcon; to: (courseId: string) => string }> = {
+const NAV: Record<TNavKey, { label: string; icon: LucideIcon; to: (courseId: string) => string }> = {
   courses: { label: 'Course list', icon: BookOpen, to: () => paths.courses },
   sheet: { label: 'Sheet', icon: Table2, to: courseSheetPath },
   thresholds: { label: 'Thresholds', icon: SlidersHorizontal, to: courseThresholdsPath },

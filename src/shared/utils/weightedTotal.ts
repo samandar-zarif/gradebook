@@ -1,8 +1,8 @@
-import type { GradeMap, Lesson } from '@/shared/types'
+import type { TGradeMap, TLesson } from '@/shared/types'
 import { gradeKey } from './gradeKey'
 
 /** Weighted average of graded lessons, rounded to one decimal. null when nothing is graded. */
-export function weightedTotal(studentId: string, lessons: Lesson[], grades: GradeMap): number | null {
+export function weightedTotal(studentId: string, lessons: TLesson[], grades: TGradeMap): number | null {
   let sum = 0
   let weights = 0
   for (const l of lessons) {

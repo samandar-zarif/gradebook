@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
-import type { Range, SelectionStats } from '../types'
+import type { TRange, TSelectionStats } from '../types'
 
 /** Count, sum and average of the selected cells, reported for the status bar. */
 export function useSelectionStats(
-  range: Range,
+  range: TRange,
   valueAt: (r: number, c: number) => number | null,
   rowCount: number,
   colCount: number,
-  onStats: (stats: SelectionStats) => void,
+  onStats: (stats: TSelectionStats) => void,
 ) {
   useEffect(() => {
     if (!rowCount || !colCount) return onStats({ count: 0, filled: 0, sum: 0, avg: null })

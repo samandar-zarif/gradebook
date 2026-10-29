@@ -1,9 +1,9 @@
 import { BAND_META } from '@/features/grading'
-import type { Period, SheetData } from '@/shared/types'
+import type { TPeriod, TSheetData } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
-import type { PeriodSummary } from '../types'
+import type { TPeriodSummary } from '../types'
 
-export function exportCsv(sheet: SheetData, summary: PeriodSummary, period: Period) {
+export function exportCsv(sheet: TSheetData, summary: TPeriodSummary, period: TPeriod) {
   const ls = summary.lessons
   const head = ['Student', ...ls.map((l) => `L${l.number}`), 'Total', 'Outcome']
   const body = summary.rows.map((r) => [

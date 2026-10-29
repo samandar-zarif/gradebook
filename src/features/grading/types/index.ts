@@ -1,1 +1,1 @@
-export type { OutcomeCounts } from './outcomeCounts'
+export type { TOutcomeCounts } from './outcomeCounts'

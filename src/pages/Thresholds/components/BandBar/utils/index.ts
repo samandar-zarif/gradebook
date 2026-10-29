@@ -1,1 +1,1 @@
-export { edgesOf, pct, runsOf, SCALE, type Edge } from './geometry'
+export { edgesOf, pct, runsOf, SCALE, type TEdge } from './geometry'

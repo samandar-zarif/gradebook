@@ -1,4 +1,4 @@
-import type { Course } from '@/shared/types'
+import type { TCourse } from '@/shared/types'
 import { weightedTotal } from '@/shared/utils'
 import { db, sleep } from './db'
 
@@ -10,7 +10,7 @@ function octTotals(courseId: string) {
 }
 
 // select * from courses (RLS narrows TAs to course_staff rows)
-export async function fetchCourses(assignedOnly?: string[]): Promise<Course[]> {
+export async function fetchCourses(assignedOnly?: string[]): Promise<TCourse[]> {
   await sleep(150, 300)
   return Object.values(db)
     .filter((c) => !assignedOnly || assignedOnly.includes(c.course.id))

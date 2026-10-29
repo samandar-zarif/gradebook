@@ -1,27 +1,27 @@
 import { memo } from 'react'
 import { BAND_META } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { GradeMap, Lesson } from '@/shared/types'
+import type { TGradeMap, TLesson } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
 import { NAME_W, OUTCOME_W, ROW_H, TOTAL_W } from '../../constants'
-import type { CellMode, Range, SheetRow } from '../../types'
+import type { TCellMode, TRange, TSheetRow } from '../../types'
 
-type RowProps = {
+type TRowProps = {
   top: number
   rowIndex: number
-  row: SheetRow
-  lessons: Lesson[]
+  row: TSheetRow
+  lessons: TLesson[]
   vCols: number[]
   leftPad: number
   rightPad: number
   colWidth: number
-  grades: GradeMap
-  modeOf: (l: Lesson) => CellMode
+  grades: TGradeMap
+  modeOf: (l: TLesson) => TCellMode
   gradedLessons: Set<string>
   saving: Set<string>
   failed: Set<string>
   activeRow: boolean
-  range: Range | null
+  range: TRange | null
   onCellDown: (r: number, c: number, shift: boolean) => void
   onCellEnter: (r: number, c: number) => void
   onCellDouble: (r: number, c: number) => void
@@ -46,7 +46,7 @@ export const GridRow = memo(function GridRow({
   onCellDown,
   onCellEnter,
   onCellDouble,
-}: RowProps) {
+}: TRowProps) {
   const multi = range && (range.r0 !== range.r1 || range.c0 !== range.c1)
   const meta = row.outcome ? BAND_META[row.outcome.kind] : undefined
   return (

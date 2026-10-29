@@ -1,7 +1,7 @@
 import { Gift } from 'lucide-react'
 import { BAND_META } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { Period, ThresholdBand } from '@/shared/types'
+import type { TPeriod, TThresholdBand } from '@/shared/types'
 import { ProgressToNext } from '../ProgressToNext'
 
 export function OutcomeCard({
@@ -11,9 +11,9 @@ export function OutcomeCard({
   score,
   closed,
 }: {
-  band: ThresholdBand
-  next?: ThresholdBand
-  period: Period
+  band: TThresholdBand
+  next?: TThresholdBand
+  period: TPeriod
   score: number
   closed: boolean
 }) {

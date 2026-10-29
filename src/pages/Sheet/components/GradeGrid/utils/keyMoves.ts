@@ -1,7 +1,7 @@
-import type { Pos } from '../types'
+import type { TPos } from '../types'
 
 /** Where each navigation key moves the active cell (⌘/Ctrl jumps to the edge). */
-export function keyMoves(active: Pos, mod: boolean, maxR: number, maxC: number, page: number): Record<string, Pos> {
+export function keyMoves(active: TPos, mod: boolean, maxR: number, maxC: number, page: number): Record<string, TPos> {
   return {
     ArrowUp: { r: mod ? 0 : active.r - 1, c: active.c },
     ArrowDown: { r: mod ? maxR : active.r + 1, c: active.c },

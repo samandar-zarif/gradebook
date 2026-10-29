@@ -1,3 +1,3 @@
-import type { BandKind } from '@/shared/types'
+import type { TBandKind } from '@/shared/types'
 
-export type OutcomeCounts = Record<BandKind | 'uncovered', number>
+export type TOutcomeCounts = Record<TBandKind | 'uncovered', number>

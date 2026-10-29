@@ -27,4 +27,4 @@ export const bandsFormSchema = z
     }
   })
 
-export type BandsForm = z.infer<typeof bandsFormSchema>
+export type TBandsForm = z.infer<typeof bandsFormSchema>

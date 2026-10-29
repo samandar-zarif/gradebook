@@ -1,7 +1,7 @@
 import { lazy, type ReactNode } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AppShell } from '@/app/layouts'
-import type { NavKey } from '@/shared/auth'
+import type { TNavKey } from '@/shared/auth'
 import { paths } from '@/shared/constants'
 import { FirstCourse } from './FirstCourse'
 import { PageSuspense } from './PageSuspense'
@@ -17,7 +17,7 @@ const Permissions = lazy(() => import('@/pages/Permissions'))
 const Student = lazy(() => import('@/pages/Student'))
 const Placeholder = lazy(() => import('@/pages/Placeholder'))
 
-const guarded = (nav: NavKey, page: ReactNode) => (
+const guarded = (nav: TNavKey, page: ReactNode) => (
   <RequireNav nav={nav}>
     <PageSuspense>{page}</PageSuspense>
   </RequireNav>

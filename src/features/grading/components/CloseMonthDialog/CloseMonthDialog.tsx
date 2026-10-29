@@ -7,16 +7,16 @@ import {
   AlertDialogTitle,
 } from '@/shared/ui/alert-dialog'
 import { Button } from '@/shared/ui/button'
-import type { Course, Period } from '@/shared/types'
+import type { TCourse, TPeriod } from '@/shared/types'
 import { cn } from '@/shared/lib/cn'
-import type { OutcomeCounts } from '../../types'
+import type { TOutcomeCounts } from '../../types'
 
-type Props = {
+type TProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  course: Course
-  period: Period
-  counts: OutcomeCounts
+  course: TCourse
+  period: TPeriod
+  counts: TOutcomeCounts
   missingStudents: number
   pending: boolean
   onConfirm: () => void
@@ -30,7 +30,7 @@ const TILES = [
   { key: 'penalty', label: 'Penalty', box: 'bg-[#fef2f2] border-[#fecaca]', label_: 'text-[#b91c1c]', value: 'text-[#7f1d1d]' },
 ] as const
 
-export function CloseMonthDialog({ open, onOpenChange, course, period, counts, missingStudents, pending, onConfirm, onOpenSheet }: Props) {
+export function CloseMonthDialog({ open, onOpenChange, course, period, counts, missingStudents, pending, onConfirm, onOpenSheet }: TProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="w-[520px] max-w-[calc(100vw-32px)] gap-0 overflow-hidden rounded-xl p-0 text-[13px] data-[size=default]:sm:max-w-[520px]">

@@ -1,21 +1,21 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronDown, Lock } from 'lucide-react'
 import { courseSheetPath, paths } from '@/shared/constants'
-import type { Course, SheetData } from '@/shared/types'
+import type { TCourse, TSheetData } from '@/shared/types'
 import { Button } from '@/shared/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 import { PRESENCE } from '../../constants'
 
-type Props = {
-  sheet: SheetData
-  courses: Course[]
+type TProps = {
+  sheet: TSheetData
+  courses: TCourse[]
   isOpen: boolean
   canClose: boolean
   onExport: () => void
   onCloseMonth: () => void
 }
 
-export function SheetHeader({ sheet, courses, isOpen, canClose, onExport, onCloseMonth }: Props) {
+export function SheetHeader({ sheet, courses, isOpen, canClose, onExport, onCloseMonth }: TProps) {
   const navigate = useNavigate()
   return (
     <div className="flex h-14 shrink-0 items-center gap-3.5 border-b border-line pr-4 pl-5">

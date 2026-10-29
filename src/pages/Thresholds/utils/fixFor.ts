@@ -1,10 +1,10 @@
-import { BAND_META, type BandIssue } from '@/features/grading'
-import type { ThresholdBand } from '@/shared/types'
+import { BAND_META, type TBandIssue } from '@/features/grading'
+import type { TThresholdBand } from '@/shared/types'
 
-export type BandFix = { index: number; key: 'min' | 'max'; value: number; label: string }
+export type TBandFix = { index: number; key: 'min' | 'max'; value: number; label: string }
 
 /** One-click fix for the first problem: stretch the band below a gap, or trim the band before an overlap. */
-export function fixFor(issue: BandIssue | undefined, bands: ThresholdBand[]): BandFix | undefined {
+export function fixFor(issue: TBandIssue | undefined, bands: TThresholdBand[]): TBandFix | undefined {
   if (!issue) return undefined
   if (issue.type === 'gap') {
     const below = bands.findIndex((b) => b.max === issue.from - 1)

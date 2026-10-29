@@ -1,15 +1,15 @@
-import type { Box, Editing, Pos } from '../../types'
+import type { TBox, TEditing, TPos } from '../../types'
 
-type Props = {
-  editing: Editing
-  box: Box
+type TProps = {
+  editing: TEditing
+  box: TBox
   onDraft: (draft: string) => void
-  onCommit: (move?: Pos) => void
+  onCommit: (move?: TPos) => void
   onCancel: () => void
 }
 
 /** In-place score input. Enter/Tab commit and move (Shift reverses); Escape cancels. */
-export function CellEditor({ editing, box, onDraft, onCommit, onCancel }: Props) {
+export function CellEditor({ editing, box, onDraft, onCommit, onCancel }: TProps) {
   return (
     <input
       autoFocus

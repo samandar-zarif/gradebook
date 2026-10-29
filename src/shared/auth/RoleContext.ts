@@ -1,7 +1,7 @@
 import { createContext } from 'react'
-import type { RoleKey } from '@/shared/types'
-import type { RoleInfo } from './roles'
+import type { TRoleKey } from '@/shared/types'
+import type { TRoleInfo } from './roles'
 
-export type RoleContextValue = { role: RoleInfo; setRole: (r: RoleKey) => void }
+export type TRoleContextValue = { role: TRoleInfo; setRole: (r: TRoleKey) => void }
 
-export const RoleContext = createContext<RoleContextValue | null>(null)
+export const RoleContext = createContext<TRoleContextValue | null>(null)

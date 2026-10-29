@@ -1,8 +1,8 @@
 import type { FieldErrors, UseFormReturn } from 'react-hook-form'
 import { ChevronDown, Ellipsis } from 'lucide-react'
-import { BAND_META, BAND_ORDER, type BandsForm } from '@/features/grading'
+import { BAND_META, BAND_ORDER, type TBandsForm } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { ThresholdBand } from '@/shared/types'
+import type { TThresholdBand } from '@/shared/types'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 import { COLS } from '../../constants'
 
@@ -10,11 +10,11 @@ const input =
   'h-[26px] w-full rounded-[5px] border px-2 outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200 disabled:bg-transparent disabled:text-zinc-500'
 const bad = 'border-red-600 text-red-700 shadow-[0_0_0_3px_rgba(220,38,38,.15)]'
 
-type Props = {
+type TProps = {
   index: number
-  band: ThresholdBand
-  form: UseFormReturn<BandsForm>
-  error?: FieldErrors<ThresholdBand>
+  band: TThresholdBand
+  form: UseFormReturn<TBandsForm>
+  error?: FieldErrors<TThresholdBand>
   issueMin: boolean
   issueMax: boolean
   count: number
@@ -23,7 +23,7 @@ type Props = {
   onRemove: () => void
 }
 
-export function BandRow({ index: i, band: b, form, error: err, issueMin, issueMax, count, canEdit, canRemove, onRemove }: Props) {
+export function BandRow({ index: i, band: b, form, error: err, issueMin, issueMax, count, canEdit, canRemove, onRemove }: TProps) {
   return (
     <div className={cn(COLS, 'h-9 items-center border-b border-line-soft px-1.5')}>
       <div className="px-1">

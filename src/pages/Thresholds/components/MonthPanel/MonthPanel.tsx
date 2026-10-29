@@ -1,21 +1,21 @@
 import type { ReactNode } from 'react'
 import { Lock } from 'lucide-react'
-import { BAND_META, BAND_ORDER, type OutcomeCounts } from '@/features/grading'
-import type { Period } from '@/shared/types'
+import { BAND_META, BAND_ORDER, type TOutcomeCounts } from '@/features/grading'
+import type { TPeriod } from '@/shared/types'
 import { Button } from '@/shared/ui/button'
 
-type Props = {
-  period: Period
+type TProps = {
+  period: TPeriod
   gradedCount: number
   lessonCount: number
   studentCount: number
   missingStudents: number
-  counts: OutcomeCounts
+  counts: TOutcomeCounts
   canClose: boolean
   onClose: () => void
 }
 
-export function MonthPanel({ period, gradedCount, lessonCount, studentCount, missingStudents, counts, canClose, onClose }: Props) {
+export function MonthPanel({ period, gradedCount, lessonCount, studentCount, missingStudents, counts, canClose, onClose }: TProps) {
   const totalSegments = Object.values(counts).reduce((a, b) => a + b, 0) || 1
   const open = period.status === 'open'
   return (

@@ -1,19 +1,19 @@
 import type { RefObject } from 'react'
 import { Search } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
-import type { BandKind, Period } from '@/shared/types'
+import type { TBandKind, TPeriod } from '@/shared/types'
 import { OutcomeFilter, PasteButton, PeriodTabs } from './components'
 
-type Props = {
-  periods: Period[]
-  period: Period
-  onPeriod: (p: Period) => void
+type TProps = {
+  periods: TPeriod[]
+  period: TPeriod
+  onPeriod: (p: TPeriod) => void
   searchRef: RefObject<HTMLInputElement | null>
   search: string
   onSearch: (s: string) => void
   studentCount: number
-  outcomes: BandKind[]
-  onOutcomes: (update: (o: BandKind[]) => BandKind[]) => void
+  outcomes: TBandKind[]
+  onOutcomes: (update: (o: TBandKind[]) => TBandKind[]) => void
   isOpen: boolean
   missingOnly: boolean
   missingCount: number
@@ -38,7 +38,7 @@ export function SheetToolbar({
   onToggleMissing,
   canEdit,
   onPaste,
-}: Props) {
+}: TProps) {
   return (
     <div className="relative z-20 flex h-11 shrink-0 items-center gap-2 overflow-x-auto border-b pr-4 pl-5">
       <PeriodTabs periods={periods} period={period} onSelect={onPeriod} />

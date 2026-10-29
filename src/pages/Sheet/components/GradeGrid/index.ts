@@ -1,2 +1,2 @@
 export { GradeGrid } from './GradeGrid'
-export type { CellMode, GradeGridHandle, SelectionStats } from './types'
+export type { TCellMode, TGradeGridHandle, TSelectionStats } from './types'

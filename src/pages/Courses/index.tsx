@@ -1,1 +1,1 @@
-export { Courses as default } from './Courses'
+export { default } from './Courses'

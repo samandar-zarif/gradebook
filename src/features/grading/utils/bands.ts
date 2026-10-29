@@ -1,12 +1,12 @@
-import type { ThresholdBand } from '@/shared/types'
+import type { TThresholdBand } from '@/shared/types'
 
-export function bandFor(total: number | null, bands: ThresholdBand[]): ThresholdBand | undefined {
+export function bandFor(total: number | null, bands: TThresholdBand[]): TThresholdBand | undefined {
   if (total == null) return undefined
   const t = Math.round(total)
   return bands.find((b) => t >= b.min && t <= b.max)
 }
 
-export type BandIssue =
+export type TBandIssue =
   | { type: 'gap'; from: number; to: number }
   | { type: 'overlap'; from: number; to: number; a: number; b: number }
 
@@ -14,8 +14,8 @@ export type BandIssue =
  * Bands must cover 0–100 exactly once (integer scores).
  * Returns gaps and overlaps; indices in overlaps refer to the input array.
  */
-export function findBandIssues(bands: ThresholdBand[]): BandIssue[] {
-  const issues: BandIssue[] = []
+export function findBandIssues(bands: TThresholdBand[]): TBandIssue[] {
+  const issues: TBandIssue[] = []
   const sorted = bands
     .map((b, i) => ({ ...b, i }))
     .filter((b) => Number.isFinite(b.min) && Number.isFinite(b.max) && b.min <= b.max)

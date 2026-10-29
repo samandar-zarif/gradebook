@@ -1,6 +1,6 @@
-import { formatRange, type BandIssue } from '@/features/grading'
+import { formatRange, type TBandIssue } from '@/features/grading'
 
-export function describeIssue(issue: BandIssue, rows: { total: number | null }[]) {
+export function describeIssue(issue: TBandIssue, rows: { total: number | null }[]) {
   const n = rows.filter((r) => r.total != null && Math.round(r.total) >= issue.from && Math.round(r.total) <= issue.to).length
   const who = n === 0 ? 'No students currently sit there.' : `${n} student${n === 1 ? ' currently sits' : 's currently sit'} there.`
   return issue.type === 'gap'

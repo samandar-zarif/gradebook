@@ -11,15 +11,15 @@ import {
 import { ActiveCell, CellEditor, GridHeader, GridRow, PasteBadge, PresenceCursor } from './components'
 import { ROW_H } from './constants'
 import { useGridCommands, useGridVirtual, useSelectionStats, useStableCellHandlers } from './hooks'
-import type { Editing, GradeGridProps, Pasted, Pos, Sel } from './types'
+import type { TEditing, TGradeGridProps, TPasted, TPos, TSel } from './types'
 import { boxOf, handleGridKey, parseScore, rangeOf } from './utils'
 
-export function GradeGrid(props: GradeGridProps) {
+export function GradeGrid(props: TGradeGridProps) {
   const { rows, lessons, grades, colWidth, modeOf, gradedLessons, saving, failed, presence, initialCol = 0, onCommit, onUndo, onStats, ref } = props
   const scrollRef = useRef<HTMLDivElement>(null)
-  const [sel, setSel] = useState<Sel>({ anchor: { r: 0, c: initialCol }, focus: { r: 0, c: initialCol } })
-  const [editing, setEditing] = useState<Editing | null>(null)
-  const [pasted, setPasted] = useState<Pasted | null>(null)
+  const [sel, setSel] = useState<TSel>({ anchor: { r: 0, c: initialCol }, focus: { r: 0, c: initialCol } })
+  const [editing, setEditing] = useState<TEditing | null>(null)
+  const [pasted, setPasted] = useState<TPasted | null>(null)
   const dragging = useRef(false)
   const { rowV, colV, vRows, vColItems, vCols, leftPad, rightPad } = useGridVirtual(scrollRef, rows.length, lessons.length, colWidth, initialCol)
 
@@ -27,7 +27,7 @@ export function GradeGrid(props: GradeGridProps) {
   const maxR = rows.length - 1
   const maxC = lessons.length - 1
   const clampPos = useCallback(
-    (p: Pos): Pos => ({ r: Math.max(0, Math.min(maxR, p.r)), c: Math.max(0, Math.min(maxC, p.c)) }),
+    (p: TPos): TPos => ({ r: Math.max(0, Math.min(maxR, p.r)), c: Math.max(0, Math.min(maxC, p.c)) }),
     [maxR, maxC],
   )
   const safeSel = useMemo(() => ({ anchor: clampPos(sel.anchor), focus: clampPos(sel.focus) }), [sel, clampPos])
@@ -39,7 +39,7 @@ export function GradeGrid(props: GradeGridProps) {
   })
   useSelectionStats(range, valueAt, rows.length, lessons.length, onStats)
 
-  const select = (focus: Pos, extend = false) => {
+  const select = (focus: TPos, extend = false) => {
     const f = clampPos(focus)
     setSel((s) => (extend ? { anchor: s.anchor, focus: f } : { anchor: f, focus: f }))
     rowV.scrollToIndex(f.r, { align: 'auto' })
@@ -53,7 +53,7 @@ export function GradeGrid(props: GradeGridProps) {
     setEditing({ ...active, draft: draft ?? (v == null ? '' : String(v)) })
   }
 
-  const commitEdit = (move?: Pos) => {
+  const commitEdit = (move?: TPos) => {
     if (editing) {
       const v = parseScore(editing.draft)
       if (v !== undefined && v !== valueAt(editing.r, editing.c)) {

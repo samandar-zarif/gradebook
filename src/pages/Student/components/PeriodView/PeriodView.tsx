@@ -1,6 +1,6 @@
 import { Lock } from 'lucide-react'
 import { BAND_META, bandFor, lessonsOf } from '@/features/grading'
-import type { Period, SheetData, ThresholdBand } from '@/shared/types'
+import type { TPeriod, TSheetData, TThresholdBand } from '@/shared/types'
 import { weightedTotal } from '@/shared/utils'
 import { STUDENT_ID } from '../../constants'
 import { LessonRow } from '../LessonRow'
@@ -12,9 +12,9 @@ export function PeriodView({
   period,
   grade,
 }: {
-  sheet: SheetData
-  bands: ThresholdBand[]
-  period: Period
+  sheet: TSheetData
+  bands: TThresholdBand[]
+  period: TPeriod
   grade: (lessonId: string) => number | null
 }) {
   const lessons = lessonsOf(sheet, period)

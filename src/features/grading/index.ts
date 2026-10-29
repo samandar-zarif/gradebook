@@ -9,6 +9,6 @@ export {
   useSaveGrades,
   useSheet,
 } from './hooks'
-export { bandSchema, bandsFormSchema, type BandsForm } from './schemas'
-export type { OutcomeCounts } from './types'
-export { bandFor, findBandIssues, formatRange, gradedLessonIds, lessonsOf, type BandIssue } from './utils'
+export { bandSchema, bandsFormSchema, type TBandsForm } from './schemas'
+export type { TOutcomeCounts } from './types'
+export { bandFor, findBandIssues, formatRange, gradedLessonIds, lessonsOf, type TBandIssue } from './utils'

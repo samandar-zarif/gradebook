@@ -1,24 +1,24 @@
 import type { FieldArrayWithId, UseFieldArrayReturn, UseFormReturn } from 'react-hook-form'
 import { Plus } from 'lucide-react'
-import type { BandIssue, BandsForm } from '@/features/grading'
+import type { TBandIssue, TBandsForm } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { ThresholdBand } from '@/shared/types'
+import type { TThresholdBand } from '@/shared/types'
 import { BandRow } from './components'
 import { COLS } from './constants'
 
-type Props = {
-  form: UseFormReturn<BandsForm>
-  fields: FieldArrayWithId<BandsForm, 'bands'>[]
-  bands: ThresholdBand[]
-  issues: BandIssue[]
+type TProps = {
+  form: UseFormReturn<TBandsForm>
+  fields: FieldArrayWithId<TBandsForm, 'bands'>[]
+  bands: TThresholdBand[]
+  issues: TBandIssue[]
   month: string
   canEdit: boolean
-  countFor: (band: ThresholdBand) => number
-  append: UseFieldArrayReturn<BandsForm, 'bands'>['append']
-  remove: UseFieldArrayReturn<BandsForm, 'bands'>['remove']
+  countFor: (band: TThresholdBand) => number
+  append: UseFieldArrayReturn<TBandsForm, 'bands'>['append']
+  remove: UseFieldArrayReturn<TBandsForm, 'bands'>['remove']
 }
 
-export function BandsTable({ form, fields, bands, issues, month, canEdit, countFor, append, remove }: Props) {
+export function BandsTable({ form, fields, bands, issues, month, canEdit, countFor, append, remove }: TProps) {
   const fieldErrors = form.formState.errors.bands
   return (
     <div className="mx-5 mt-4 overflow-x-auto rounded-lg border">

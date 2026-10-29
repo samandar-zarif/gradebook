@@ -1,6 +1,6 @@
-import type { Action } from '@/shared/types'
+import type { TAction } from '@/shared/types'
 
-export const ACTION_GROUPS: { name: string; rows: { action: Action; desc: string }[] }[] = [
+export const ACTION_GROUPS: { name: string; rows: { action: TAction; desc: string }[] }[] = [
   {
     name: 'GRADES',
     rows: [

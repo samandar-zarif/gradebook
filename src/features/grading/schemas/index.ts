@@ -1,1 +1,1 @@
-export { bandSchema, bandsFormSchema, type BandsForm } from './bandsFormSchema'
+export { bandSchema, bandsFormSchema, type TBandsForm } from './bandsFormSchema'

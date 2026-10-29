@@ -1,2 +1,2 @@
-export { bandFor, findBandIssues, formatRange, type BandIssue } from './bands'
+export { bandFor, findBandIssues, formatRange, type TBandIssue } from './bands'
 export { gradedLessonIds, lessonsOf } from './lessons'

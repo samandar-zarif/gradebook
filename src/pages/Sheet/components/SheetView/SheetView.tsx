@@ -4,17 +4,17 @@ import { useCourses } from '@/features/courses'
 import { CloseMonthDialog, useClosePeriod, usePeriodSummary } from '@/features/grading'
 import { useCan } from '@/features/permissions'
 import { useRole } from '@/shared/auth'
-import type { Lesson, Period, SheetData, ThresholdBand } from '@/shared/types'
+import type { TLesson, TPeriod, TSheetData, TThresholdBand } from '@/shared/types'
 import { useGradeSaving, usePresence, useSheetFilters, useSlashFocus } from '../../hooks'
 import { exportCsv } from '../../utils'
 import { ClosedBanner } from '../ClosedBanner'
-import { GradeGrid, type CellMode, type GradeGridHandle, type SelectionStats } from '../GradeGrid'
+import { GradeGrid, type TCellMode, type TGradeGridHandle, type TSelectionStats } from '../GradeGrid'
 import { SaveFailureToast } from '../SaveFailureToast'
 import { SheetHeader } from '../SheetHeader'
 import { SheetStatusBar } from '../SheetStatusBar'
 import { SheetToolbar } from '../SheetToolbar'
 
-export function SheetView({ sheet, bands }: { sheet: SheetData; bands: ThresholdBand[] }) {
+export function SheetView({ sheet, bands }: { sheet: TSheetData; bands: TThresholdBand[] }) {
   const { role } = useRole()
   const [params, setParams] = useSearchParams()
   const courseId = sheet.course.id
@@ -33,8 +33,8 @@ export function SheetView({ sheet, bands }: { sheet: SheetData; bands: Threshold
   const lessons = useMemo(() => (isOpen ? sheet.lessons : summary.lessons), [isOpen, sheet.lessons, summary.lessons])
   const periodById = useMemo(() => new Map(sheet.periods.map((p) => [p.id, p])), [sheet.periods])
   const modeOf = useCallback(
-    (l: Lesson): CellMode => {
-      const p = periodById.get(l.periodId) as Period
+    (l: TLesson): TCellMode => {
+      const p = periodById.get(l.periodId) as TPeriod
       if (p.status === 'not_started') return 'future'
       if (p.status === 'closed' || !canEdit) return 'locked'
       return 'edit'
@@ -49,8 +49,8 @@ export function SheetView({ sheet, bands }: { sheet: SheetData; bands: Threshold
   const presence = usePresence(sheet, summary, isOpen)
   const searchRef = useSlashFocus()
 
-  const [stats, setStats] = useState<SelectionStats>({ count: 0, filled: 0, sum: 0, avg: null })
-  const gridRef = useRef<GradeGridHandle>(null)
+  const [stats, setStats] = useState<TSelectionStats>({ count: 0, filled: 0, sum: 0, avg: null })
+  const gridRef = useRef<TGradeGridHandle>(null)
   const [closeOpen, setCloseOpen] = useState(false)
   const close = useClosePeriod(courseId)
 

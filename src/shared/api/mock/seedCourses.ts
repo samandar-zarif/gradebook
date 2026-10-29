@@ -1,4 +1,4 @@
-import type { Course, GradeMap, Lesson, Period, Student, ThresholdBand } from '@/shared/types'
+import type { TCourse, TGradeMap, TLesson, TPeriod, TStudent, TThresholdBand } from '@/shared/types'
 import { COHORT7_DATES, COHORT7_TITLES, DESIGN_NAMES, DESIGN_TARGETS, FIRST, LAST } from './seedNames'
 
 // Deterministic PRNG (Park–Miller), same one the design uses, so reloads look identical.
@@ -17,7 +17,7 @@ const initialsOf = (name: string) =>
     .map((p) => p[0])
     .join('')
 
-type CourseSpec = {
+type TCourseSpec = {
   id: string
   name: string
   color: string
@@ -29,7 +29,7 @@ type CourseSpec = {
   seed: number
 }
 
-const COURSE_SPECS: CourseSpec[] = [
+const COURSE_SPECS: TCourseSpec[] = [
   { id: 'c7', name: 'Frontend Bootcamp · Cohort 7', color: '#5b3df5', students: 312, split: [16, 12, 12], team: ['DK', 'JT', 'MY'], lastEdit: 'Madina · 2 min ago', seed: 7 },
   { id: 'py3', name: 'Python Basics · Cohort 3', color: '#9d8cf8', students: 48, split: [8, 8, 8], team: ['DK', 'MY', 'BR'], lastEdit: 'Bekzod · 1 h ago', seed: 13 },
   { id: 'ui', name: 'UI Design Sprint', color: '#cfc6fc', students: 25, split: [4, 4, 4], team: ['DK'], lastEdit: 'Dilnoza · Yesterday', seed: 21 },
@@ -40,8 +40,8 @@ const UNGRADED_OCT_TAIL = 1
 /** How many students have exactly one missing grade in October (shown as "Missing grades 7"). */
 const MISSING_STUDENTS = 7
 
-function buildStudents(spec: CourseSpec, rnd: () => number): Student[] {
-  const out: Student[] = []
+function buildStudents(spec: TCourseSpec, rnd: () => number): TStudent[] {
+  const out: TStudent[] = []
   const used = new Set<string>()
   for (let i = 0; i < spec.students; i++) {
     let name: string
@@ -57,8 +57,8 @@ function buildStudents(spec: CourseSpec, rnd: () => number): Student[] {
   return out
 }
 
-function buildLessons(spec: CourseSpec, periods: Period[]): Lesson[] {
-  const lessons: Lesson[] = []
+function buildLessons(spec: TCourseSpec, periods: TPeriod[]): TLesson[] {
+  const lessons: TLesson[] = []
   let n = 0
   spec.split.forEach((count, p) => {
     for (let k = 0; k < count; k++) {
@@ -78,7 +78,7 @@ function buildLessons(spec: CourseSpec, periods: Period[]): Lesson[] {
   return lessons
 }
 
-function buildPeriods(courseId: string): Period[] {
+function buildPeriods(courseId: string): TPeriod[] {
   return [
     { id: `${courseId}-sep`, courseId, month: 'Sep', label: 'September', status: 'closed', closedAt: 'Oct 1, 18:04', closedBy: 'Dilnoza Karimova' },
     { id: `${courseId}-oct`, courseId, month: 'Oct', label: 'October', status: 'open' },
@@ -92,8 +92,8 @@ function gaussian(rnd: () => number) {
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd())
 }
 
-function buildGrades(spec: CourseSpec, students: Student[], lessons: Lesson[], periods: Period[], rnd: () => number): GradeMap {
-  const grades: GradeMap = new Map()
+function buildGrades(spec: TCourseSpec, students: TStudent[], lessons: TLesson[], periods: TPeriod[], rnd: () => number): TGradeMap {
+  const grades: TGradeMap = new Map()
   const [sep, oct] = periods
   const octLessons = lessons.filter((l) => l.periodId === oct.id)
   const gradedOct = octLessons.slice(0, octLessons.length - UNGRADED_OCT_TAIL)
@@ -129,24 +129,24 @@ function buildGrades(spec: CourseSpec, students: Student[], lessons: Lesson[], p
   return grades
 }
 
-export type CourseDb = {
-  course: Course
-  periods: Period[]
-  lessons: Lesson[]
-  students: Student[]
-  grades: GradeMap
-  bands: ThresholdBand[]
+export type TCourseDb = {
+  course: TCourse
+  periods: TPeriod[]
+  lessons: TLesson[]
+  students: TStudent[]
+  grades: TGradeMap
+  bands: TThresholdBand[]
 }
 
-export const DEFAULT_BANDS: ThresholdBand[] = [
+export const DEFAULT_BANDS: TThresholdBand[] = [
   { kind: 'gift', min: 90, max: 100, label: 'Course merch + 1:1 mentoring session' },
   { kind: 'none', min: 70, max: 89, label: '' },
   { kind: 'warning', min: 50, max: 69, label: 'Warning' },
   { kind: 'penalty', min: 0, max: 49, label: 'Retake week' },
 ]
 
-export function seedCourses(): Record<string, CourseDb> {
-  const db: Record<string, CourseDb> = {}
+export function seedCourses(): Record<string, TCourseDb> {
+  const db: Record<string, TCourseDb> = {}
   for (const spec of COURSE_SPECS) {
     const rnd = prng(spec.seed)
     const periods = buildPeriods(spec.id)

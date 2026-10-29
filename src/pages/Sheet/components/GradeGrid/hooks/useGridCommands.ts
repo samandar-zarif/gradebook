@@ -1,24 +1,24 @@
 import { useCallback, type Dispatch, type SetStateAction } from 'react'
-import type { GradeChange, GradeMap, Lesson } from '@/shared/types'
+import type { TGradeChange, TGradeMap, TLesson } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
-import type { CellMode, Pasted, Range, Sel, SheetRow } from '../types'
+import type { TCellMode, TPasted, TRange, TSel, TSheetRow } from '../types'
 import { parseScore, parseTsv, toTsv } from '../utils'
 
-type Args = {
-  rows: SheetRow[]
-  lessons: Lesson[]
-  grades: GradeMap
-  modeOf: (lesson: Lesson) => CellMode
-  range: Range
+type TArgs = {
+  rows: TSheetRow[]
+  lessons: TLesson[]
+  grades: TGradeMap
+  modeOf: (lesson: TLesson) => TCellMode
+  range: TRange
   maxR: number
   maxC: number
-  onCommit: (changes: GradeChange[]) => void
-  setSel: Dispatch<SetStateAction<Sel>>
-  setPasted: Dispatch<SetStateAction<Pasted | null>>
+  onCommit: (changes: TGradeChange[]) => void
+  setSel: Dispatch<SetStateAction<TSel>>
+  setPasted: Dispatch<SetStateAction<TPasted | null>>
 }
 
 /** Cell reads plus the range commands: clear, paste (TSV from Excel/Sheets) and copy. */
-export function useGridCommands({ rows, lessons, grades, modeOf, range, maxR, maxC, onCommit, setSel, setPasted }: Args) {
+export function useGridCommands({ rows, lessons, grades, modeOf, range, maxR, maxC, onCommit, setSel, setPasted }: TArgs) {
   const editable = useCallback(
     (r: number, c: number) => !!rows[r] && !!lessons[c] && modeOf(lessons[c]) === 'edit',
     [rows, lessons, modeOf],
@@ -29,7 +29,7 @@ export function useGridCommands({ rows, lessons, grades, modeOf, range, maxR, ma
   )
 
   const clearRange = () => {
-    const changes: GradeChange[] = []
+    const changes: TGradeChange[] = []
     for (let r = range.r0; r <= range.r1; r++)
       for (let c = range.c0; c <= range.c1; c++)
         if (editable(r, c) && valueAt(r, c) != null)
@@ -44,7 +44,7 @@ export function useGridCommands({ rows, lessons, grades, modeOf, range, maxR, ma
     if (block.length === 1 && block[0].length === 1 && (range.r1 > range.r0 || range.c1 > range.c0)) {
       block = Array.from({ length: range.r1 - range.r0 + 1 }, () => Array(range.c1 - range.c0 + 1).fill(block[0][0]))
     }
-    const changes: GradeChange[] = []
+    const changes: TGradeChange[] = []
     let skipped = 0
     const r1 = Math.min(maxR, range.r0 + block.length - 1)
     const c1 = Math.min(maxC, range.c0 + Math.max(...block.map((b) => b.length)) - 1)

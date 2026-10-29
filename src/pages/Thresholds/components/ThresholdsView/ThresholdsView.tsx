@@ -11,22 +11,22 @@ import {
   useClosePeriod,
   usePeriodSummary,
   useSaveBands,
-  type BandsForm,
+  type TBandsForm,
 } from '@/features/grading'
 import { useCan } from '@/features/permissions'
 import { useRole } from '@/shared/auth'
 import { courseSheetPath } from '@/shared/constants'
 import { useSaveShortcut } from '@/shared/hooks'
-import type { SheetData, ThresholdBand } from '@/shared/types'
+import type { TSheetData, TThresholdBand } from '@/shared/types'
 import { countInBand, fixFor, histogram as histogramOf } from '../../utils'
-import { BandBar, type Edge } from '../BandBar'
+import { BandBar, type TEdge } from '../BandBar'
 import { BandIssueAlert } from '../BandIssueAlert'
 import { BandsFormFooter } from '../BandsFormFooter'
 import { BandsTable } from '../BandsTable'
 import { MonthPanel } from '../MonthPanel'
 import { ThresholdsHeader } from '../ThresholdsHeader'
 
-export function ThresholdsView({ sheet, saved }: { sheet: SheetData; saved: ThresholdBand[] }) {
+export function ThresholdsView({ sheet, saved }: { sheet: TSheetData; saved: TThresholdBand[] }) {
   const { role } = useRole()
   const navigate = useNavigate()
   const { data: courses = [] } = useCourses(role.assignedCourses)
@@ -35,13 +35,13 @@ export function ThresholdsView({ sheet, saved }: { sheet: SheetData; saved: Thre
   const courseId = sheet.course.id
   const period = sheet.periods.find((p) => p.status === 'open') ?? sheet.periods.filter((p) => p.status === 'closed').at(-1)!
 
-  const form = useForm<BandsForm>({
+  const form = useForm<TBandsForm>({
     resolver: zodResolver(bandsFormSchema),
     defaultValues: { bands: saved },
     mode: 'onChange',
   })
   const { fields, append, remove } = useFieldArray({ control: form.control, name: 'bands' })
-  const bands = useWatch({ control: form.control, name: 'bands' }) as ThresholdBand[]
+  const bands = useWatch({ control: form.control, name: 'bands' }) as TThresholdBand[]
   const issues = useMemo(() => findBandIssues(bands), [bands])
   const fieldErrors = form.formState.errors.bands
   const problemCount = issues.length + (Array.isArray(fieldErrors) ? fieldErrors.filter(Boolean).length : 0)
@@ -60,7 +60,7 @@ export function ThresholdsView({ sheet, saved }: { sheet: SheetData; saved: Thre
   const setNum = (i: number, key: 'min' | 'max', v: number) =>
     form.setValue(`bands.${i}.${key}`, v, { shouldDirty: true, shouldValidate: true })
 
-  const moveEdge = (edge: Edge, at: number) => {
+  const moveEdge = (edge: TEdge, at: number) => {
     const v = Math.max(1, Math.min(100, at))
     if (edge.lower != null) setNum(edge.lower, 'max', v - 1)
     if (edge.upper != null) setNum(edge.upper, 'min', v)

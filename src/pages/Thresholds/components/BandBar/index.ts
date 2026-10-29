@@ -1,2 +1,2 @@
 export { BandBar } from './BandBar'
-export type { Edge } from './utils'
+export type { TEdge } from './utils'

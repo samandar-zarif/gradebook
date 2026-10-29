@@ -1,17 +1,17 @@
 import { cn } from '@/shared/lib/cn'
 import { PRESENCE } from '../../constants'
-import type { SelectionStats } from '../GradeGrid'
+import type { TSelectionStats } from '../GradeGrid'
 
-type Props = {
+type TProps = {
   isOpen: boolean
   savingCount: number
   failedCount: number
   shownRows: number
   totalRows: number
-  stats: SelectionStats
+  stats: TSelectionStats
 }
 
-export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, totalRows, stats }: Props) {
+export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, totalRows, stats }: TProps) {
   const status = savingCount
     ? { text: `Saving ${savingCount} cell${savingCount === 1 ? '' : 's'}…`, cls: 'text-zinc-500', dot: 'bg-zinc-400 animate-pulse' }
     : failedCount

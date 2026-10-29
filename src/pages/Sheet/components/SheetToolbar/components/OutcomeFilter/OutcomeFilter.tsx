@@ -1,12 +1,12 @@
 import { CirclePlus } from 'lucide-react'
 import { BAND_META, BAND_ORDER } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { BandKind } from '@/shared/types'
+import type { TBandKind } from '@/shared/types'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 
-type Props = { outcomes: BandKind[]; onChange: (update: (o: BandKind[]) => BandKind[]) => void }
+type TProps = { outcomes: TBandKind[]; onChange: (update: (o: TBandKind[]) => TBandKind[]) => void }
 
-export function OutcomeFilter({ outcomes, onChange }: Props) {
+export function OutcomeFilter({ outcomes, onChange }: TProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger

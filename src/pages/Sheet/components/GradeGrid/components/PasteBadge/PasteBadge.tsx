@@ -1,10 +1,10 @@
 import { HEAD_H, NAME_W, ROW_H } from '../../constants'
-import type { Box, Pasted } from '../../types'
+import type { TBox, TPasted } from '../../types'
 
-type Props = { pasted: Pasted; box: Box; colWidth: number; onUndo: () => void }
+type TProps = { pasted: TPasted; box: TBox; colWidth: number; onUndo: () => void }
 
 /** Dashed outline around the pasted block, with a count and an Undo button. */
-export function PasteBadge({ pasted, box, colWidth, onUndo }: Props) {
+export function PasteBadge({ pasted, box, colWidth, onUndo }: TProps) {
   return (
     <>
       <div className="pointer-events-none absolute z-[5] border-[1.5px] border-dashed border-presence" style={box} />

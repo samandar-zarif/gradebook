@@ -1,25 +1,25 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
-import { BAND_META, formatRange, type BandIssue } from '@/features/grading'
+import { BAND_META, formatRange, type TBandIssue } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
-import type { ThresholdBand } from '@/shared/types'
-import { edgesOf, pct, runsOf, SCALE, type Edge } from './utils'
+import type { TThresholdBand } from '@/shared/types'
+import { edgesOf, pct, runsOf, SCALE, type TEdge } from './utils'
 
-type Props = {
-  bands: ThresholdBand[]
-  issues: BandIssue[]
+type TProps = {
+  bands: TThresholdBand[]
+  issues: TBandIssue[]
   histogram: { count: number; color: string }[]
   readOnly: boolean
-  onMoveEdge: (edge: Edge, at: number) => void
+  onMoveEdge: (edge: TEdge, at: number) => void
 }
 
-export function BandBar({ bands, issues, histogram, readOnly, onMoveEdge }: Props) {
+export function BandBar({ bands, issues, histogram, readOnly, onMoveEdge }: TProps) {
   const barRef = useRef<HTMLDivElement>(null)
   const runs = runsOf(bands)
   const edges = edgesOf(bands)
   const maxCount = Math.max(1, ...histogram.map((h) => h.count))
   const firstIssue = issues[0]
 
-  const startDrag = (edge: Edge) => (e: ReactPointerEvent) => {
+  const startDrag = (edge: TEdge) => (e: ReactPointerEvent) => {
     if (readOnly) return
     e.preventDefault()
     const el = barRef.current!
