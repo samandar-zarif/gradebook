@@ -1,7 +1,7 @@
-<!-- react-structure standard v1 — copied from ~/.claude/skills/react-structure/STANDARD.md.
+<!-- react-structure standard v2 — copied from ~/.claude/skills/react-structure/STANDARD.md.
      Do not edit this copy; record project deviations in CLAUDE.md. `/react-structure update` refreshes it. -->
 
-# Frontend architecture (react-structure v1)
+# Frontend architecture (react-structure v2)
 
 Stack defaults: React + TypeScript + Vite, React Query for server state, Supabase, Zod,
 Redux Toolkit only for browser-only state, i18next, Tailwind + shadcn.
@@ -33,8 +33,7 @@ src/
 │   ├── routes/               # AppRouter.tsx (lazy pages), paths.ts, guards (RequireAuth)
 │   └── layouts/<Name>/
 ├── pages/<PageName>/
-│   ├── index.tsx             # export { PageName as default } from './PageName';
-│   ├── PageName.tsx          # layout and composition only
+│   ├── index.tsx             # the page itself (layout + composition), `export default`
 │   └── components/ hooks/ store/ context/ schemas/ utils/ types/ constants/
 ├── features/<domain>/
 │   ├── index.ts              # the feature's public API
@@ -57,45 +56,82 @@ src/
     └── components/ hooks/ utils/ types/ constants/ schemas/
 ```
 
-Only create a subfolder when it has content. A small component is
-`Button/index.ts` + `Button/Button.tsx`.
+Only create a subfolder when it has content.
 
-## 3. Files, exports, barrels
+## 3. Units and collections
+
+Every page, layout, component and hook is a **unit folder whose index file is the unit itself**.
+Folders that group several things are **collections**; their index only re-exports.
+
+```
+components/                   # collection
+├── index.ts                  # export { Breadcrumbs } from './Breadcrumbs'
+└── Breadcrumbs/              # unit
+    ├── index.tsx             # the component, and nothing else
+    ├── types/index.ts        # export type TProps = { items: string[] }
+    ├── constants/index.ts    # export const MAX_ITEMS = 4
+    └── components/ hooks/ utils/ context/   # only if needed
+hooks/                        # collection
+├── index.ts                  # export { useSaveShortcut } from './useSaveShortcut'
+└── useSaveShortcut/          # unit
+    ├── index.ts              # the hook, and nothing else
+    ├── types/index.ts
+    └── constants/index.ts
+```
+
+- **Unit file** (`pages/*/index.tsx`, `components/*/index.tsx`, `layouts/*/index.tsx`,
+  `hooks/*/index.ts`) contains only the unit: no `type`/`interface`/`enum` declarations,
+  no inline parameter types (`({ a }: { a: string })`), no top-level constants.
+  Those go in the unit's own `types/index.ts` and `constants/index.ts`.
+  A unit folder holds no other loose files; helpers go in its `utils/`.
+- **Collection index** (`components/index.ts`, `hooks/index.ts`, `utils/index.ts`, a feature's
+  `index.ts`, `shared/<module>/index.ts`, `app/*/index.ts`) contains **only re-exports**.
+- **`types/`, `constants/`, `schemas/`** hold their content directly in `index.ts`. When one
+  grows past 200 lines, split it into sibling files and turn the index into re-exports.
+- **Shared modules** (`shared/api`, `auth`, `theme`, `store`, `permissions`, `config`, `i18n`,
+  `lib/<name>`) are plain files plus a re-export index, e.g. `shared/auth/AuthProvider.tsx`.
+- Collections contain only unit folders plus `index.ts`: never a loose `Foo.tsx` in
+  `components/` or `useX.ts` in `hooks/`.
+- Nest components at most 2 levels (`components/A/components/B`). Deeper: flatten or promote.
+- Context (in a unit or shared module): `XContext.ts` (createContext), `XProvider.tsx`, `useX.ts`
+  (throws outside the provider). Three files, so Fast Refresh keeps working.
+- Editor tip: so tabs don't all read `index.tsx`, add to VS Code settings:
+  `"workbench.editor.customLabels.patterns": { "**/index.{ts,tsx}": "${dirname}" }`.
+
+## 4. Files and exports
 
 - Max **200 lines** per file (blank lines and comments excluded; 400 for tests and stories).
-  Split before you hit it. Functions: aim for under 80 lines.
-- **Named exports only.** The single exception is `pages/<Page>/index.tsx`, which
+  Functions in `.ts` files: max 80 lines (warning). Components (`.tsx`) are limited by file
+  length only.
+- **Named exports only.** The single exception is a page's `index.tsx`, which
   default-exports the page so `React.lazy` can load it.
-- Every folder is consumed through its `index.ts`. Index files contain **only re-exports**
-  (`export { X } from './X'`): no logic, no imports, no JSX.
-- Never import past an index: `./hooks`, not `./hooks/useX`; `@/shared/api`, not
-  `@/shared/api/supabase`. Exceptions: `@/shared/lib/<name>`, `@/shared/ui/<file>`,
-  `@/shared/assets/...`, `@/shared/theme/theme.css`.
-- Components: each component is a folder, never a loose `.tsx` in `components/`.
-  It may contain its own `components/ hooks/ context/ constants/ types/ utils/`.
-  Nest at most 2 levels (`components/A/components/B`). Deeper means: flatten or promote.
-- Context: `XContext.ts` (createContext), `XProvider.tsx`, `useX.ts` (throws outside the
-  provider). Three files, so Fast Refresh keeps working.
+- Never import past an index: `./hooks`, not `./hooks/useX`; `./types`, not `./types/props`;
+  `@/shared/api`, not `@/shared/api/supabase`. Exceptions: `@/shared/lib/<name>`,
+  `@/shared/ui/<file>`, `@/shared/assets/...`, `@/shared/theme/theme.css`.
 
-## 4. Naming
+## 5. Naming
 
-| Thing | Convention | Example |
-|---|---|---|
-| Page, component, layout folders | PascalCase | `pages/Grades/`, `components/GradesTable/` |
-| Other folders | camelCase | `hooks/`, `schemas/`, `lib/toast/` |
-| `.tsx` files | PascalCase | `GradesTable.tsx` |
-| Hook files | `useX.ts` | `useGrades.ts` |
-| Context files | `XContext.ts` | `AuthContext.ts` |
-| Other `.ts` files | camelCase | `toAppError.ts`, `gradesQueries.ts` |
-| Query hooks / mutation hooks | `useX` / `useCreateX`, `useUpdateX` | `useUpdateGrade` |
+| Thing                               | Convention                          | Example                                    |
+| ----------------------------------- | ----------------------------------- | ------------------------------------------ |
+| Page, component, layout folders     | PascalCase                          | `pages/Grades/`, `components/GradesTable/` |
+| Hook folders                        | `useX`                              | `hooks/useSaveShortcut/`                   |
+| Other folders                       | camelCase                           | `types/`, `schemas/`, `lib/toast/`         |
+| Types and interfaces                | `T` + PascalCase                    | `TProps`, `TGrade`, `TRootState`           |
+| Constants                           | UPPER_SNAKE_CASE                    | `MAX_ITEMS`, `SCORE_STEP`                  |
+| `.tsx` files other than `index.tsx` | PascalCase                          | `AuthProvider.tsx`                         |
+| Context files                       | `XContext.ts`                       | `AuthContext.ts`                           |
+| Other `.ts` files                   | camelCase                           | `toAppError.ts`, `gradesQueries.ts`        |
+| Query hooks / mutation hooks        | `useX` / `useCreateX`, `useUpdateX` | `useUpdateGrade`                           |
 
-## 5. Data and errors
+Library-defined names keep their spelling (`LazyLoadedSlices`, `Register`, `ImportMetaEnv`).
+
+## 6. Data and errors
 
 - Server state: **React Query.** Each feature's `api/` exports a factory:
   `gradesQueries.list()` returns `queryOptions({ queryKey, queryFn })`, used by `useQuery`,
   prefetching and invalidation alike. One-page queries may live directly in that page's hooks.
 - Every `queryFn`/`mutationFn` wraps the Supabase result in `unwrap()`, which throws a typed
-  `AppError` with a safe code (`conflict`, `inUse`, `forbidden`, `notFound`, `sessionExpired`,
+  `AppError` (code type `TAppErrorCode`) with a safe code (`conflict`, `inUse`, `forbidden`, `notFound`, `sessionExpired`,
   `invalid`, `network`, `unknown`).
 - Errors are displayed in **one place**: the `QueryCache`/`MutationCache` `onError` in
   `shared/api/queryClient.ts` logs the raw error and toasts `t('errors.<code>')`.
@@ -106,7 +142,7 @@ Only create a subfolder when it has content. A small component is
 - Validate API responses and forms with the feature's Zod schemas. Types come from
   `z.infer`, or `Tables<'x'>` from the generated `database.types.ts`.
 
-## 6. Supabase
+## 7. Supabase
 
 - `supabase/` (repo root): migrations, RLS policies, pgTAP tests (`supabase test db`),
   seed, Edge Functions. Security lives here.
@@ -115,7 +151,7 @@ Only create a subfolder when it has content. A small component is
 - Never in the frontend: the service-role key, or permission checks relied on for security.
   `usePermission`/`<Can>` only hide UI; RLS enforces.
 
-## 7. State, theme, i18n, env
+## 8. State, theme, i18n, env
 
 - Redux only for browser-only state (filters, panels, multi-step forms). Page and feature
   slices live in their own `store/` folder and inject themselves with
@@ -125,18 +161,18 @@ Only create a subfolder when it has content. A small component is
 - i18n: namespaces per page or feature plus `common`. Error messages live under `errors.<code>`.
 - Env: only `shared/config/env.ts` reads `import.meta.env`, and validates it with Zod at startup.
 
-## 8. Routing
+## 9. Routing
 
 - `app/routes/paths.ts` holds all URL constants; never hard-code paths elsewhere.
 - Pages are lazy-loaded in `AppRouter.tsx`, each wrapped in `Suspense` and an error boundary.
 - Guards (`RequireAuth`, role checks) and layouts live in `app/`.
 
-## 9. Next.js variant
+## 10. Next.js variant
 
 `src/app/` is the App Router there. Rename this standard's `pages/` to `screens/`; route files
 in `app/**/page.tsx` are one-line imports of a screen. Everything else is unchanged.
 
-## 10. Tooling contract
+## 11. Tooling contract
 
 Scripts: `lint` (eslint src), `typecheck` (tsc --noEmit). Path alias `@/* → src/*` is defined
 in `tsconfig.json` only; Vite and Vitest read it via `vite-tsconfig-paths`.

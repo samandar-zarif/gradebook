@@ -1,6 +1,6 @@
 ## Structure
 
-react-structure: enforce (v1)
+react-structure: enforce (v2)
 
 @docs/ARCHITECTURE.md
 
