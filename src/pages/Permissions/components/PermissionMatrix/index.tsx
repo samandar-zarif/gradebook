@@ -7,9 +7,9 @@ import type { TAction, TScope, TTenantRole } from '@/shared/types'
 import { ACTION_GROUPS, MATRIX_GRID, SCOPES } from '../../constants'
 import { SaveBar } from '../SaveBar'
 import { ScopeCell } from '../ScopeCell'
-import type { TProps } from './types'
+import type { TPermissionMatrixProps } from './types'
 
-export function PermissionMatrix({ roles, matrix, ceilings }: TProps) {
+export function PermissionMatrix({ roles, matrix, ceilings }: TPermissionMatrixProps) {
   const [draft, setDraft] = useState(matrix)
   const save = useSavePermissions()
 

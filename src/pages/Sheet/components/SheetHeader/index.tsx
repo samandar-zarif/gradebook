@@ -4,9 +4,9 @@ import { courseSheetPath, PATHS } from '@/shared/constants'
 import { Button } from '@/shared/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 import { PRESENCE } from '../../constants'
-import type { TProps } from './types'
+import type { TSheetHeaderProps } from './types'
 
-export function SheetHeader({ sheet, courses, isOpen, canClose, onExport, onCloseMonth }: TProps) {
+export function SheetHeader({ sheet, courses, isOpen, canClose, onExport, onCloseMonth }: TSheetHeaderProps) {
   const navigate = useNavigate()
   return (
     <div className="flex h-14 shrink-0 items-center gap-3.5 border-b border-line pr-4 pl-5">

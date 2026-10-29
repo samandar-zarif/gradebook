@@ -1,8 +1,8 @@
 import { HEAD_H, NAME_W, ROW_H } from '../../constants'
-import type { TProps } from './types'
+import type { TPasteBadgeProps } from './types'
 
 /** Dashed outline around the pasted block, with a count and an Undo button. */
-export function PasteBadge({ pasted, box, colWidth, onUndo }: TProps) {
+export function PasteBadge({ pasted, box, colWidth, onUndo }: TPasteBadgeProps) {
   return (
     <>
       <div className="pointer-events-none absolute z-[5] border-[1.5px] border-dashed border-presence" style={box} />

@@ -1,9 +1,9 @@
 import { CircleAlert } from 'lucide-react'
 import { formatRange } from '@/features/grading'
 import { describeIssue } from '../../utils'
-import type { TProps } from './types'
+import type { TBandIssueAlertProps } from './types'
 
-export function BandIssueAlert({ issues, rows, fix, canEdit, onFix }: TProps) {
+export function BandIssueAlert({ issues, rows, fix, canEdit, onFix }: TBandIssueAlertProps) {
   const issue = issues[0]
   return (
     <div className="mx-5 mt-4 flex items-center gap-2.5 rounded-lg border border-[#fecaca] bg-[#fef2f2] px-3 py-2.5">

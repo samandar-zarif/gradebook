@@ -13,9 +13,9 @@ import { SaveFailureToast } from '../SaveFailureToast'
 import { SheetHeader } from '../SheetHeader'
 import { SheetStatusBar } from '../SheetStatusBar'
 import { SheetToolbar } from '../SheetToolbar'
-import type { TProps } from './types'
+import type { TSheetViewProps } from './types'
 
-export function SheetView({ sheet, bands }: TProps) {
+export function SheetView({ sheet, bands }: TSheetViewProps) {
   const { role } = useRole()
   const [params, setParams] = useSearchParams()
   const courseId = sheet.course.id

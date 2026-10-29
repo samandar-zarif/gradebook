@@ -2,10 +2,10 @@ import { useCallback } from 'react'
 import type { TGradeChange } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
 import { parseScore, parseTsv, toTsv } from '../../utils'
-import type { TArgs } from './types'
+import type { TGridCommandsArgs } from './types'
 
 /** Cell reads plus the range commands: clear, paste (TSV from Excel/Sheets) and copy. */
-export function useGridCommands({ rows, lessons, grades, modeOf, range, maxR, maxC, onCommit, setSel, setPasted }: TArgs) {
+export function useGridCommands({ rows, lessons, grades, modeOf, range, maxR, maxC, onCommit, setSel, setPasted }: TGridCommandsArgs) {
   const editable = useCallback(
     (r: number, c: number) => !!rows[r] && !!lessons[c] && modeOf(lessons[c]) === 'edit',
     [rows, lessons, modeOf],

@@ -2,7 +2,7 @@ import { Gift } from 'lucide-react'
 import { BAND_META } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
 import { ProgressToNext } from '../ProgressToNext'
-import type { TProps } from './types'
+import type { TOutcomeCardProps } from './types'
 
 export function OutcomeCard({
   band,
@@ -10,7 +10,7 @@ export function OutcomeCard({
   period,
   score,
   closed,
-}: TProps) {
+}: TOutcomeCardProps) {
   const meta = BAND_META[band.kind]
   return (
     <div className="px-5 pt-5">

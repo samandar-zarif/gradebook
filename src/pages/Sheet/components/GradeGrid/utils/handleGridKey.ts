@@ -2,7 +2,7 @@ import type { KeyboardEvent } from 'react'
 import type { TPos } from '../types'
 import { keyMoves } from './keyMoves'
 
-type TCtx = {
+type TGridKeyContext = {
   active: TPos
   maxR: number
   maxC: number
@@ -16,7 +16,7 @@ type TCtx = {
 }
 
 /** Spreadsheet keys on the grid (not while a cell editor is open). */
-export function handleGridKey(e: KeyboardEvent, { active, maxR, maxC, page, select, selectAll, undo, startEdit, clearRange }: TCtx) {
+export function handleGridKey(e: KeyboardEvent, { active, maxR, maxC, page, select, selectAll, undo, startEdit, clearRange }: TGridKeyContext) {
   const mod = e.metaKey || e.ctrlKey
   const move = keyMoves(active, mod, maxR, maxC, page)[e.key]
   if (move) {

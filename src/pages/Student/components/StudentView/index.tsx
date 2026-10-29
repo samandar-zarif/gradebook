@@ -8,9 +8,9 @@ import { STUDENT_ID } from '../../constants'
 import { greeting } from '../../utils'
 import { EmptyMonth } from '../EmptyMonth'
 import { PeriodView } from '../PeriodView'
-import type { TProps } from './types'
+import type { TStudentViewProps } from './types'
 
-export function StudentView({ sheet, bands }: TProps) {
+export function StudentView({ sheet, bands }: TStudentViewProps) {
   const { role } = useRole()
   const firstName = role.user.name.split(' ')[0]
   const [periodId, setPeriodId] = useState(() => (sheet.periods.find((p) => p.status === 'open') ?? sheet.periods[0]).id)

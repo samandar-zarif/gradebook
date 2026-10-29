@@ -1,7 +1,7 @@
 import { CalendarMinus2 } from 'lucide-react'
-import type { TProps } from './types'
+import type { TEmptyMonthProps } from './types'
 
-export function EmptyMonth({ period, fallback, onFallback }: TProps) {
+export function EmptyMonth({ period, fallback, onFallback }: TEmptyMonthProps) {
   return (
     <div className="flex flex-col items-center gap-3.5 px-10 pt-20 pb-20 text-center">
       <div className="grid size-[120px] place-items-center rounded-full border-2 border-dashed border-zinc-300 bg-white">

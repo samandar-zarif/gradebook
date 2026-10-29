@@ -1,9 +1,9 @@
 import { Lock } from 'lucide-react'
 import { BAND_META, BAND_ORDER } from '@/features/grading'
 import { Button } from '@/shared/ui/button'
-import type { TProps, TStatProps } from './types'
+import type { TMonthPanelProps, TStatProps } from './types'
 
-export function MonthPanel({ period, gradedCount, lessonCount, studentCount, missingStudents, counts, canClose, onClose }: TProps) {
+export function MonthPanel({ period, gradedCount, lessonCount, studentCount, missingStudents, counts, canClose, onClose }: TMonthPanelProps) {
   const totalSegments = Object.values(counts).reduce((a, b) => a + b, 0) || 1
   const open = period.status === 'open'
   return (

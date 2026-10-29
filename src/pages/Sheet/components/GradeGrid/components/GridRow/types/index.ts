@@ -1,7 +1,7 @@
 import type { TGradeMap, TLesson } from '@/shared/types'
 import type { TCellMode, TRange, TSheetRow } from '../../../types'
 
-export type TRowProps = {
+export type TGridRowProps = {
   top: number
   rowIndex: number
   row: TSheetRow

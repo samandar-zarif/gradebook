@@ -1,3 +1,3 @@
 import type { ReactNode } from 'react'
 
-export type TProps = { title: string; subtitle?: ReactNode; actions?: ReactNode }
+export type TPageTitleProps = { title: string; subtitle?: ReactNode; actions?: ReactNode }

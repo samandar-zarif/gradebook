@@ -1,4 +1,4 @@
-export type TProps = {
+export type TSaveBarProps = {
   changeCount: number
   summary: string
   saved: boolean

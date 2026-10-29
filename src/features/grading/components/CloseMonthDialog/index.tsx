@@ -9,9 +9,9 @@ import {
 import { Button } from '@/shared/ui/button'
 import { cn } from '@/shared/lib/cn'
 import { TILES } from './constants'
-import type { TProps } from './types'
+import type { TCloseMonthDialogProps } from './types'
 
-export function CloseMonthDialog({ open, onOpenChange, course, period, counts, missingStudents, pending, onConfirm, onOpenSheet }: TProps) {
+export function CloseMonthDialog({ open, onOpenChange, course, period, counts, missingStudents, pending, onConfirm, onOpenSheet }: TCloseMonthDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className="w-[520px] max-w-[calc(100vw-32px)] gap-0 overflow-hidden rounded-xl p-0 text-[13px] data-[size=default]:sm:max-w-[520px]">

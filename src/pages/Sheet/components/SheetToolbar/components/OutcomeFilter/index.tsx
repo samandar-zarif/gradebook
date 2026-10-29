@@ -2,9 +2,9 @@ import { CirclePlus } from 'lucide-react'
 import { BAND_META, BAND_ORDER } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
-import type { TProps } from './types'
+import type { TOutcomeFilterProps } from './types'
 
-export function OutcomeFilter({ outcomes, onChange }: TProps) {
+export function OutcomeFilter({ outcomes, onChange }: TOutcomeFilterProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger

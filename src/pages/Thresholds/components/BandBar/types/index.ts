@@ -2,7 +2,7 @@ import type { TBandIssue } from '@/features/grading'
 import type { TThresholdBand } from '@/shared/types'
 import type { TEdge } from '../utils'
 
-export type TProps = {
+export type TBandBarProps = {
   bands: TThresholdBand[]
   issues: TBandIssue[]
   histogram: { count: number; color: string }[]

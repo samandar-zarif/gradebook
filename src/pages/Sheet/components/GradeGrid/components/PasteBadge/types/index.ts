@@ -1,3 +1,3 @@
 import type { TBox, TPasted } from '../../../types'
 
-export type TProps = { pasted: TPasted; box: TBox; colWidth: number; onUndo: () => void }
+export type TPasteBadgeProps = { pasted: TPasted; box: TBox; colWidth: number; onUndo: () => void }

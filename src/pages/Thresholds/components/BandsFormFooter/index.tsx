@@ -1,7 +1,7 @@
 import { Button } from '@/shared/ui/button'
-import type { TProps } from './types'
+import type { TBandsFormFooterProps } from './types'
 
-export function BandsFormFooter({ problemCount, pending, dirty, saved, onDiscard }: TProps) {
+export function BandsFormFooter({ problemCount, pending, dirty, saved, onDiscard }: TBandsFormFooterProps) {
   const status = problemCount
     ? `Fix ${problemCount} problem${problemCount === 1 ? '' : 's'} to save`
     : pending

@@ -4,9 +4,9 @@ import { cn } from '@/shared/lib/cn'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 import { COLS } from '../../constants'
 import { INPUT_CLASS, INVALID_CLASS } from './constants'
-import type { TProps } from './types'
+import type { TBandRowProps } from './types'
 
-export function BandRow({ index: i, band: b, form, error: err, issueMin, issueMax, count, canEdit, canRemove, onRemove }: TProps) {
+export function BandRow({ index: i, band: b, form, error: err, issueMin, issueMax, count, canEdit, canRemove, onRemove }: TBandRowProps) {
   return (
     <div className={cn(COLS, 'h-9 items-center border-b border-line-soft px-1.5')}>
       <div className="px-1">

@@ -1,3 +1,3 @@
 import type { TCourse } from '@/shared/types'
 
-export type TProps = { course: TCourse; courses: TCourse[] }
+export type TThresholdsHeaderProps = { course: TCourse; courses: TCourse[] }

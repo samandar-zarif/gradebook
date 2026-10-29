@@ -2,7 +2,7 @@ import type { FieldErrors, UseFormReturn } from 'react-hook-form'
 import type { TBandsForm } from '@/features/grading'
 import type { TThresholdBand } from '@/shared/types'
 
-export type TProps = {
+export type TBandRowProps = {
   index: number
   band: TThresholdBand
   form: UseFormReturn<TBandsForm>

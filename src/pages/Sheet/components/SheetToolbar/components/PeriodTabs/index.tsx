@@ -1,8 +1,8 @@
 import { Lock } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
-import type { TProps } from './types'
+import type { TPeriodTabsProps } from './types'
 
-export function PeriodTabs({ periods, period, onSelect }: TProps) {
+export function PeriodTabs({ periods, period, onSelect }: TPeriodTabsProps) {
   return (
     <div className="flex h-7 shrink-0 items-center rounded-[7px] bg-zinc-100 p-0.5">
       {periods

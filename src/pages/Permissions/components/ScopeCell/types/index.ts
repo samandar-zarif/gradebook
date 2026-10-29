@@ -1,6 +1,6 @@
 import type { TAction, TScope, TTenantRole } from '@/shared/types'
 
-export type TProps = {
+export type TScopeCellProps = {
   action: TAction
   role: TTenantRole
   value: TScope

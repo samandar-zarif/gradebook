@@ -1,7 +1,7 @@
 import { Button } from '@/shared/ui/button'
-import type { TProps } from './types'
+import type { TSaveBarProps } from './types'
 
-export function SaveBar({ changeCount, summary, saved, pending, onDiscard, onSave }: TProps) {
+export function SaveBar({ changeCount, summary, saved, pending, onDiscard, onSave }: TSaveBarProps) {
   return (
     <div className="flex h-[52px] shrink-0 items-center gap-3 border-t bg-white pr-5 pl-7 shadow-[0_-6px_16px_-10px_rgba(0,0,0,.15)]">
       {changeCount ? (

@@ -1,6 +1,6 @@
-import type { TProps } from './types'
+import type { TPageTitleProps } from './types'
 
-export function PageTitle({ title, subtitle, actions }: TProps) {
+export function PageTitle({ title, subtitle, actions }: TPageTitleProps) {
   return (
     <div className="flex items-end gap-3">
       <div className="flex flex-1 flex-col gap-1">

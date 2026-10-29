@@ -1,6 +1,6 @@
 import type { TCourse, TSheetData } from '@/shared/types'
 
-export type TProps = {
+export type TSheetHeaderProps = {
   sheet: TSheetData
   courses: TCourse[]
   isOpen: boolean

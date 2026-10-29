@@ -1,7 +1,7 @@
-import type { TProps } from './types'
+import type { TCellEditorProps } from './types'
 
 /** In-place score input. Enter/Tab commit and move (Shift reverses); Escape cancels. */
-export function CellEditor({ editing, box, onDraft, onCommit, onCancel }: TProps) {
+export function CellEditor({ editing, box, onDraft, onCommit, onCancel }: TCellEditorProps) {
   return (
     <input
       autoFocus

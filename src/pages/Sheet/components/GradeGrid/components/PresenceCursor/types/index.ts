@@ -1,3 +1,3 @@
 import type { TBox } from '../../../types'
 
-export type TProps = { name: string; box: TBox }
+export type TPresenceCursorProps = { name: string; box: TBox }

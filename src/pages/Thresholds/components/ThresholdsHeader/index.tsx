@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { courseThresholdsPath } from '@/shared/constants'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
-import type { TProps } from './types'
+import type { TThresholdsHeaderProps } from './types'
 
-export function ThresholdsHeader({ course, courses }: TProps) {
+export function ThresholdsHeader({ course, courses }: TThresholdsHeaderProps) {
   const navigate = useNavigate()
   return (
     <div className="flex h-[52px] shrink-0 items-center gap-3 border-b border-line px-6 text-zinc-500">

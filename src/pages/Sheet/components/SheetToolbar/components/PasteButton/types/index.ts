@@ -1,1 +1,1 @@
-export type TProps = { onPaste: (text: string) => void }
+export type TPasteButtonProps = { onPaste: (text: string) => void }

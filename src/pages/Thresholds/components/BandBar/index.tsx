@@ -2,9 +2,9 @@ import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { BAND_META, formatRange } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
 import { edgesOf, pct, runsOf, SCALE, type TEdge } from './utils'
-import type { TProps } from './types'
+import type { TBandBarProps } from './types'
 
-export function BandBar({ bands, issues, histogram, readOnly, onMoveEdge }: TProps) {
+export function BandBar({ bands, issues, histogram, readOnly, onMoveEdge }: TBandBarProps) {
   const barRef = useRef<HTMLDivElement>(null)
   const runs = runsOf(bands)
   const edges = edgesOf(bands)

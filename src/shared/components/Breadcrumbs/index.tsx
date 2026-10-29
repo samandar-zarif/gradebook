@@ -1,8 +1,8 @@
 import { Fragment } from 'react'
-import type { TProps } from './types'
+import type { TBreadcrumbsProps } from './types'
 
 /** 52px breadcrumb bar at the top of most pages. */
-export function Breadcrumbs({ items }: TProps) {
+export function Breadcrumbs({ items }: TBreadcrumbsProps) {
   return (
     <div className="flex h-[52px] shrink-0 items-center gap-3 border-b border-line px-6 text-[13px] text-zinc-500">
       {items.map((item, i) => (

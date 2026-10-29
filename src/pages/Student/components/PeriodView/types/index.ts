@@ -1,6 +1,6 @@
 import type { TPeriod, TSheetData, TThresholdBand } from '@/shared/types'
 
-export type TProps = {
+export type TPeriodViewProps = {
   sheet: TSheetData
   bands: TThresholdBand[]
   period: TPeriod

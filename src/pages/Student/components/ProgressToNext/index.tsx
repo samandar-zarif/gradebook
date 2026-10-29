@@ -1,6 +1,6 @@
-import type { TProps } from './types'
+import type { TProgressToNextProps } from './types'
 
-export function ProgressToNext({ from, target, score, color }: TProps) {
+export function ProgressToNext({ from, target, score, color }: TProgressToNextProps) {
   const span = 100 - from || 1
   const at = (v: number) => `${((v - from) / span) * 100}%`
   return (

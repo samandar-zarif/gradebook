@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
 import type { TBandKind, TPeriod } from '@/shared/types'
 
-export type TProps = {
+export type TSheetToolbarProps = {
   periods: TPeriod[]
   period: TPeriod
   onPeriod: (p: TPeriod) => void

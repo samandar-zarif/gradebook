@@ -1,7 +1,7 @@
 import { cn } from '@/shared/lib/cn'
-import type { TProps } from './types'
+import type { TLessonRowProps } from './types'
 
-export function LessonRow({ title, meta, score, muted }: TProps) {
+export function LessonRow({ title, meta, score, muted }: TLessonRowProps) {
   return (
     <div className={cn('flex h-[52px] items-center gap-3 border-b border-line-soft px-3.5 last:border-b-0', muted && 'text-zinc-400')}>
       <div className="min-w-0 flex-1">

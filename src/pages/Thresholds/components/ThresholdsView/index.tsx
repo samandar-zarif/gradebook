@@ -25,9 +25,9 @@ import { BandsFormFooter } from '../BandsFormFooter'
 import { BandsTable } from '../BandsTable'
 import { MonthPanel } from '../MonthPanel'
 import { ThresholdsHeader } from '../ThresholdsHeader'
-import type { TProps } from './types'
+import type { TThresholdsViewProps } from './types'
 
-export function ThresholdsView({ sheet, saved }: TProps) {
+export function ThresholdsView({ sheet, saved }: TThresholdsViewProps) {
   const { role } = useRole()
   const navigate = useNavigate()
   const { data: courses = [] } = useCourses(role.assignedCourses)

@@ -2,9 +2,9 @@ import { Plus } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
 import { BandRow } from './components'
 import { COLS } from './constants'
-import type { TProps } from './types'
+import type { TBandsTableProps } from './types'
 
-export function BandsTable({ form, fields, bands, issues, month, canEdit, countFor, append, remove }: TProps) {
+export function BandsTable({ form, fields, bands, issues, month, canEdit, countFor, append, remove }: TBandsTableProps) {
   const fieldErrors = form.formState.errors.bands
   return (
     <div className="mx-5 mt-4 overflow-x-auto rounded-lg border">

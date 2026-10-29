@@ -1,6 +1,6 @@
 import type { TBox, TEditing, TPos } from '../../../types'
 
-export type TProps = {
+export type TCellEditorProps = {
   editing: TEditing
   box: TBox
   onDraft: (draft: string) => void

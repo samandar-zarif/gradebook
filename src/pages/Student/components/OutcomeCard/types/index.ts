@@ -1,6 +1,6 @@
 import type { TPeriod, TThresholdBand } from '@/shared/types'
 
-export type TProps = {
+export type TOutcomeCardProps = {
   band: TThresholdBand
   next?: TThresholdBand
   period: TPeriod

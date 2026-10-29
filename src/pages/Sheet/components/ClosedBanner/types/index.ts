@@ -1,3 +1,3 @@
 import type { TPeriod } from '@/shared/types'
 
-export type TProps = { period: TPeriod }
+export type TClosedBannerProps = { period: TPeriod }

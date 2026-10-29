@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
 import { OutcomeFilter, PasteButton, PeriodTabs } from './components'
-import type { TProps } from './types'
+import type { TSheetToolbarProps } from './types'
 
 export function SheetToolbar({
   periods,
@@ -19,7 +19,7 @@ export function SheetToolbar({
   onToggleMissing,
   canEdit,
   onPaste,
-}: TProps) {
+}: TSheetToolbarProps) {
   return (
     <div className="relative z-20 flex h-11 shrink-0 items-center gap-2 overflow-x-auto border-b pr-4 pl-5">
       <PeriodTabs periods={periods} period={period} onSelect={onPeriod} />

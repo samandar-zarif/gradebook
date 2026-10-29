@@ -1,1 +1,1 @@
-export type TProps = { title: string; meta: string; score: string; muted?: boolean }
+export type TLessonRowProps = { title: string; meta: string; score: string; muted?: boolean }

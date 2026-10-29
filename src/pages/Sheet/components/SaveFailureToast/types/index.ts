@@ -1,3 +1,3 @@
 import type { TSaveFailure } from '../../../hooks'
 
-export type TProps = { failure: TSaveFailure; onRetry: () => void; onDismiss: () => void }
+export type TSaveFailureToastProps = { failure: TSaveFailure; onRetry: () => void; onDismiss: () => void }

@@ -1,1 +1,1 @@
-export type TProps = { title: string; phase: string }
+export type TPlaceholderProps = { title: string; phase: string }

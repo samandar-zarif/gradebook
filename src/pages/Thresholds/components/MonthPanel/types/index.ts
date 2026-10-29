@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { TOutcomeCounts } from '@/features/grading'
 import type { TPeriod } from '@/shared/types'
 
-export type TProps = {
+export type TMonthPanelProps = {
   period: TPeriod
   gradedCount: number
   lessonCount: number

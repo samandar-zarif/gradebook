@@ -1,8 +1,8 @@
 import { cn } from '@/shared/lib/cn'
 import { PRESENCE } from '../../constants'
-import type { TProps } from './types'
+import type { TSheetStatusBarProps } from './types'
 
-export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, totalRows, stats }: TProps) {
+export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, totalRows, stats }: TSheetStatusBarProps) {
   const status = savingCount
     ? { text: `Saving ${savingCount} cell${savingCount === 1 ? '' : 's'}…`, cls: 'text-zinc-500', dot: 'bg-zinc-400 animate-pulse' }
     : failedCount

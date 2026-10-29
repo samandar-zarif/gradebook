@@ -4,14 +4,14 @@ import { weightedTotal } from '@/shared/utils'
 import { STUDENT_ID } from '../../constants'
 import { LessonRow } from '../LessonRow'
 import { OutcomeCard } from '../OutcomeCard'
-import type { TProps } from './types'
+import type { TPeriodViewProps } from './types'
 
 export function PeriodView({
   sheet,
   bands,
   period,
   grade,
-}: TProps) {
+}: TPeriodViewProps) {
   const lessons = lessonsOf(sheet, period)
   const total = weightedTotal(STUDENT_ID, lessons, sheet.grades) ?? 0
   const score = Math.round(total)

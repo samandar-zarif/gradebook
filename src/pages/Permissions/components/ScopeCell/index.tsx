@@ -3,7 +3,7 @@ import { ChevronDown, Lock } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
 import { RANK, SCOPES } from '../../constants'
-import type { TProps } from './types'
+import type { TScopeCellProps } from './types'
 
 export function ScopeCell({
   action,
@@ -12,7 +12,7 @@ export function ScopeCell({
   ceiling,
   changed,
   onChange,
-}: TProps) {
+}: TScopeCellProps) {
   const [open, setOpen] = useState(false)
   const scope = SCOPES.find((s) => s.id === value)!
   const locked = ceiling === 'none'

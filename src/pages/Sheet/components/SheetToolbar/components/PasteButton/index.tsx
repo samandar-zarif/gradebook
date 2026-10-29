@@ -1,8 +1,8 @@
 import { ClipboardPaste } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/ui/tooltip'
-import type { TProps } from './types'
+import type { TPasteButtonProps } from './types'
 
-export function PasteButton({ onPaste }: TProps) {
+export function PasteButton({ onPaste }: TPasteButtonProps) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>

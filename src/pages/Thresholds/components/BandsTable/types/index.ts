@@ -2,7 +2,7 @@ import type { FieldArrayWithId, UseFieldArrayReturn, UseFormReturn } from 'react
 import type { TBandIssue, TBandsForm } from '@/features/grading'
 import type { TThresholdBand } from '@/shared/types'
 
-export type TProps = {
+export type TBandsTableProps = {
   form: UseFormReturn<TBandsForm>
   fields: FieldArrayWithId<TBandsForm, 'bands'>[]
   bands: TThresholdBand[]

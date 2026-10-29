@@ -1,3 +1,3 @@
 import type { TSheetData, TThresholdBand } from '@/shared/types'
 
-export type TProps = { sheet: TSheetData; bands: TThresholdBand[] }
+export type TStudentViewProps = { sheet: TSheetData; bands: TThresholdBand[] }

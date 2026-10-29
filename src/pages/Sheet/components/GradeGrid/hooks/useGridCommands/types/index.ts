@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from 'react'
 import type { TGradeChange, TGradeMap, TLesson } from '@/shared/types'
 import type { TCellMode, TPasted, TRange, TSel, TSheetRow } from '../../../types'
 
-export type TArgs = {
+export type TGridCommandsArgs = {
   rows: TSheetRow[]
   lessons: TLesson[]
   grades: TGradeMap

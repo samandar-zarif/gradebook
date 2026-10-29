@@ -2,7 +2,7 @@ import type { VirtualItem } from '@tanstack/react-virtual'
 import type { TLesson } from '@/shared/types'
 import type { TCellMode } from '../../../types'
 
-export type TProps = {
+export type TGridHeaderProps = {
   lessons: TLesson[]
   vColItems: VirtualItem[]
   leftPad: number

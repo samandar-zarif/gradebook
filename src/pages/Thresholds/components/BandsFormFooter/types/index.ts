@@ -1,4 +1,4 @@
-export type TProps = {
+export type TBandsFormFooterProps = {
   problemCount: number
   pending: boolean
   dirty: boolean

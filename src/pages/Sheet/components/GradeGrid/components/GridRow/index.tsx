@@ -3,7 +3,7 @@ import { BAND_META } from '@/features/grading'
 import { cn } from '@/shared/lib/cn'
 import { gradeKey } from '@/shared/utils'
 import { NAME_W, OUTCOME_W, ROW_H, TOTAL_W } from '../../constants'
-import type { TRowProps } from './types'
+import type { TGridRowProps } from './types'
 
 export const GridRow = memo(function GridRow({
   top,
@@ -24,7 +24,7 @@ export const GridRow = memo(function GridRow({
   onCellDown,
   onCellEnter,
   onCellDouble,
-}: TRowProps) {
+}: TGridRowProps) {
   const multi = range && (range.r0 !== range.r1 || range.c0 !== range.c1)
   const meta = row.outcome ? BAND_META[row.outcome.kind] : undefined
   return (

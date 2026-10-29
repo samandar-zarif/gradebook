@@ -1,6 +1,6 @@
 import type { TSelectionStats } from '../../GradeGrid'
 
-export type TProps = {
+export type TSheetStatusBarProps = {
   isOpen: boolean
   savingCount: number
   failedCount: number

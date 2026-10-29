@@ -1,8 +1,8 @@
 import { cn } from '@/shared/lib/cn'
 import { HEAD_H, NAME_W, OUTCOME_W, TOTAL_W } from '../../constants'
-import type { TProps } from './types'
+import type { TGridHeaderProps } from './types'
 
-export function GridHeader({ lessons, vColItems, leftPad, rightPad, colWidth, modeOf, activeCol, totalSub, outcomeSub }: TProps) {
+export function GridHeader({ lessons, vColItems, leftPad, rightPad, colWidth, modeOf, activeCol, totalSub, outcomeSub }: TGridHeaderProps) {
   return (
     <div className="sticky top-0 z-20 flex border-b bg-surface" style={{ height: HEAD_H }}>
       <div
