@@ -58,7 +58,7 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
 - The head teacher's own row is pinned at the top and can't be removed.
 - The invite modal pre-fills its course selection with the course filter currently applied.
 - A course's student count elsewhere (course list, sheet header) links to People filtered to that course.
-- TAs see the students of their assigned courses and the fellow TAs on those courses; they can invite or edit only if the matrix allows `manage_students`.
+- TAs see the students of their assigned courses and the fellow TAs on those courses; what they can do with students follows the matrix (`invite_students`, `edit_students`, `remove_students`). Inviting or editing staff is head-only in the MVP (no `manage_staff` action until a custom Admin role needs it).
 - Long lists (385+ rows) are virtualised like the grid.
 
 ## Stack (decided)
@@ -84,7 +84,7 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
 ## Permission model (the core showcase)
 
 - A permission is **role × action × scope**.
-  - Actions (extensible): `view_sheet`, `edit_grades`, `correct_closed_grades`, `manage_students`, `edit_thresholds`, `close_month`, `manage_lessons`, `view_audit_log`, `manage_roles`.
+  - Actions (extensible): `view_sheet`, `edit_grades`, `correct_closed_grades`, `invite_students` (add and enrol in courses), `edit_students` (name, course enrolment), `remove_students` (remove from course or school, restore), `edit_thresholds`, `close_month`, `manage_lessons`, `view_audit_log`, `manage_roles`.
   - Ceilings are keyed by role **kind** and action (the design locks individual role × action cells; decided 2026-10).
   - Ceiling semantics: the effective scope is `least(matrix scope, ceiling)`, computed inside `has_permission`, so lowering a ceiling takes effect at once for every school. A trigger also rejects writing a matrix scope above the ceiling, and the matrix UI disables those options.
   - Scopes: `own` (own row/records), `assigned_courses`, `tenant`.
@@ -107,8 +107,12 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
 **Decided (2026-10): one person can belong to several schools, with a different role in each.**
 
 - `profiles` is one row per person (name); `school_members (user_id, tenant_id, role_id)` holds the many-to-many membership and replaces the tenant/role columns on `profiles`.
-- `students (tenant_id, name, user_id nullable)` is the sheet row; it exists from the moment the student is added, and `user_id` is linked when they accept the invite. The `own` scope matches on `students.user_id`.
-- Permission checks use the caller's membership **in the school that owns the course**, so schools never mix. Example: Dilnoza is head teacher of Kodlab (membership row) and a student in Teacher Academy (`students` row linked to her login).
+- **Decided 2026-10-31: no separate `students` table.** `school_members (tenant_id, role_id, first_name, last_name, email, user_id nullable, removed_at)` holds everyone, staff and students. The row exists from the moment the person is invited; `user_id` is linked when they accept. Status is derived: no `user_id` → Invited, `removed_at` → Removed, else Active. The `own` scope matches on `school_members.user_id`. Unique `(tenant_id, lower(email))`; one head per school; the head's row can't be removed.
+- **Names live on the member row** (the school's record, editable with `edit_students`); `profiles` is only the person's own account. So a school can tell apart three "Ali Karimov"s in one course (e.g. "Ali Karimov (B)"), and a person in two schools can appear differently in each.
+- Course links for staff and students are one table later: `course_members (course_id, member_id)` (staffing for a TA, enrolment for a student), replacing `course_staff` and `enrollments`.
+- Invite tokens live in their own `invites` table (RLS on, no policies; only Edge Functions touch it), never on the member row.
+- Platform admins are a separate `platform_admins (user_id)` table (RLS on, no policies), read only through an `is_platform_admin()` definer function.
+- Permission checks use the caller's membership **in the school that owns the course**, so schools never mix. Example: Dilnoza is head teacher of Kodlab and a student in Teacher Academy (two `school_members` rows, one login).
 - `school_applications` (applicant, the five form fields, status pending/approved/rejected, rejection reason).
 - The UI shows a school switcher only when the person belongs to more than one school.
 
