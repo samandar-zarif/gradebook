@@ -78,6 +78,7 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
 - **TA, Student:** the other default roles.
 - **MVP roles (decided 2026-10): exactly three — head teacher, TA, student.** No Teacher role and no custom roles yet, but stored as data so they scale.
   - `roles (id, tenant_id, kind, name)`. The three **system roles are shared by every school** (`tenant_id` null): the table starts with 3 rows, not 3 per school. Custom roles later are rows with the school's `tenant_id` and a base `kind` (staff or student) that decides which ceiling applies.
+  - **Deferred until custom roles exist (decided 2026-11-01):** a trigger on `school_members` that rejects a `role_id` belonging to another school, and a policy letting members read their school's custom roles. In the MVP only the 3 system roles exist, so every role is valid in every school, and the client can't insert roles at all.
   - Everything references `role_id`. Each school's matrix is still its own (`role_permissions` is keyed by tenant), so sharing role rows never shares permissions.
   - **Head teacher always has every permission**, in every school. `has_permission` returns true for the head kind before reading the matrix; the matrix UI shows the head column as fixed (not editable).
 
