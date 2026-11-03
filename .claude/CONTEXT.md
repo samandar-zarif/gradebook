@@ -27,7 +27,7 @@ Grading and monthly rewards for short (2–3 month) bootcamps / info-business co
    - Approximate students: required, one of 1–50 / 51–200 / 201–1,000 / 1,000+.
    - Courses: required, 20–500 chars.
    - Anything else: optional, up to 1,000 chars.
-   - Applicant name and email come from sign-up, not the form. Answers stay editable until a moderator picks the application up.
+   - Applicant name and email come from sign-up, not the form. Once submitted, the application is locked until a platform admin decides; only a rejection unlocks it, and editing a rejected application resubmits it (back to pending). Statuses: pending, approved, rejected (decided 2026-11-03).
    - Moderator checks: link is real and active, name matches link, email fits (school domain is strong evidence; Gmail gets a closer look), not a duplicate, description makes sense. Goal is stopping spam and impersonation, not proving ownership.
 2. **Course.** Name, start and end date, optional weekdays (presets: Every day, Weekdays, Mon/Wed/Fri). Weekdays generate dated lessons once, as a template; no weekdays → zero lessons and an "Add lesson" button that suggests the next date. The course colour is picked automatically from a small palette (no picker in the form).
    - Lesson topic is optional; the column header always shows the number ("L23"). Hovering the header shows a read-only summary (topic, date, weight); clicking it opens a popover with the edit form (topic, date, weight, delete) for anyone with `manage_lessons`.
