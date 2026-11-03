@@ -6,7 +6,7 @@ create table public.school_applications (
     size         text not null check (size in('1-50', '51-200', '201-1000', '1000+')),
     courses      text not null check (char_length(trim(courses)) between 20 and 500),
     notes        text check (char_length(trim(notes)) <= 1000),
-    status       text not null check (status in ('pending', 'in_review', 'approved', 'rejected')) default 'pending',
+    status       text not null check (status in ('pending', 'approved', 'rejected')) default 'pending',
     rejection_reason text check (char_length(trim(rejection_reason)) between 1 and 500),
     reviewed_by  uuid references auth.users (id) on delete set null,
     reviewed_at  timestamptz,
@@ -45,7 +45,7 @@ create policy "platform admins read all applications" on public.school_applicati
 
 create policy "update own application" on public.school_applications
     for update to authenticated
-    using (applicant_id = (select auth.uid()) and status in ('pending', 'rejected'))
+    using (applicant_id = (select auth.uid()) and status = 'rejected')
     with check (applicant_id = (select auth.uid()));
 
 
