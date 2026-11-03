@@ -1,6 +1,6 @@
 begin;
 
-select plan(6);
+select plan(10);
 
 -- --- Setup (as owner): two users --------
 insert into auth.users (id, email) values
@@ -86,6 +86,43 @@ select is(
     (select status from public.school_applications where applicant_id = '00000000-0000-0000-0000-000000000001'),
     'rejected',
     'an admin update keeps it rejected'
+);
+
+-- --- 6. A non-admin cannot start a review ---
+-- user1 edits the rejected application, so it is pending again (the resubmit trigger)
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}';
+update public.school_applications set notes = 'resubmitted'
+where applicant_id = '00000000-0000-0000-0000-000000000001';
+
+-- user2 is not an admin yet
+set local request.jwt.claims = '{"sub": "00000000-0000-0001-9999-999999999999"}';
+select throws_ok(
+    $$ select public.start_review((select id from public.school_applications where applicant_id = '00000000-0000-0000-0000-000000000001')) $$,
+    '42501', null, 'a non-admin cannot start a review');
+
+-- --- 7. An admin can move the application to in_review ---
+reset role;
+insert into public.platform_admins (id) values ('00000000-0000-0001-9999-999999999999');
+
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-0001-9999-999999999999"}';
+
+select lives_ok(
+    $$ select public.start_review((select id from public.school_applications where applicant_id = '00000000-0000-0000-0000-000000000001')) $$,
+    'a platform admin can start a review'
+);
+
+select is(
+    (select status from public.school_applications where applicant_id = '00000000-0000-0000-0000-000000000001'),
+    'in_review',
+    'start_review moves the application to in_review'
+);
+
+-- --- 8. Calling it twice raises an exception ---
+select throws_ok(
+    $$ select public.start_review((select id from public.school_applications where applicant_id = '00000000-0000-0000-0000-000000000001')) $$,
+    'P0002', null, 'start_review fails when the application is no longer pending'
 );
 
 select * from finish();
