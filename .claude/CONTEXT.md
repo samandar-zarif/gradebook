@@ -38,14 +38,14 @@ Grading and monthly rewards for short (2–3 month) bootcamps / info-business co
 
 ## Screens (MVP, decided 2026-10)
 
-| Who | Screens |
-|---|---|
-| Everyone | Sign in · Check your inbox · Profile (set password) · School switcher (only with 2+ schools) |
-| Applicant | Start a school (form) · Application under review / rejected |
-| Platform admin | Applications list · Application detail (approve / reject with reason) |
-| Head teacher | Courses · New course · People (+ invite modal) · Grading sheet (+ per-cell history popover, correct-closed-grade dialog) · Thresholds (with the month panel and close-month dialog; no separate insights page) · Permission matrix |
-| TA | Same pages, limited to assigned courses and to what the matrix allows |
-| Student | My grades (course → month → lessons) · Empty month |
+| Who            | Screens                                                                                                                                                                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Everyone       | Sign in · Check your inbox · Profile (set password) · School switcher (only with 2+ schools)                                                                                                                                       |
+| Applicant      | Start a school (form) · Application under review / rejected                                                                                                                                                                        |
+| Platform admin | Applications list · Application detail (approve / reject with reason)                                                                                                                                                              |
+| Head teacher   | Courses · New course · People (+ invite modal) · Grading sheet (+ per-cell history popover, correct-closed-grade dialog) · Thresholds (with the month panel and close-month dialog; no separate insights page) · Permission matrix |
+| TA             | Same pages, limited to assigned courses and to what the matrix allows                                                                                                                                                              |
+| Student        | My grades (course → month → lessons) · Empty month                                                                                                                                                                                 |
 
 No separate audit-log page in the MVP: the per-cell history popover is enough.
 
@@ -73,7 +73,7 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
 
 ## Roles
 
-- **Platform admin:** approves or rejects school applications; manages tenants; sets the permission **ceiling** (maximum scope any role may get, per action).
+- **Platform admin:** approves or rejects school applications; manages tenants; sets the permission **ceiling** (maximum scope each role kind may get, per action).
 - **Tenant owner (head teacher):** creates courses, invites users, assigns TAs to courses, edits the tenant's permission matrix within the ceiling, can create custom roles. One head teacher per school in the MVP (co-owners later as Owner + Admins: the concerns are governance and billing, not the database).
 - **TA, Student:** the other default roles.
 - **MVP roles (decided 2026-10): exactly three — head teacher, TA, student.** No Teacher role and no custom roles yet, but stored as data so they scale.
@@ -88,10 +88,10 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
   - Actions (extensible): `view_sheet`, `edit_grades`, `correct_closed_grades`, `invite_students` (add and enrol in courses), `edit_students` (name, course enrolment), `remove_students` (remove from course or school, restore), `edit_thresholds`, `close_month`, `manage_lessons`, `view_audit_log`, `manage_roles`.
   - Ceilings are keyed by role **kind** and action (the design locks individual role × action cells; decided 2026-10).
   - Ceiling semantics: the effective scope is `least(matrix scope, ceiling)`, computed inside `has_permission`, so lowering a ceiling takes effect at once for every school. A trigger also rejects writing a matrix scope above the ceiling, and the matrix UI disables those options.
-  - Scopes: `own` (own row/records), `assigned_courses`, `tenant`.
+  - Scopes, narrowest to widest: `none`, `own` (own row/records), `assigned_courses`, `tenant`. Stored in a `scopes (id, rank, label)` lookup table that the matrix and the ceilings reference; the trigger and `has_permission` compare scopes by `rank`, never by name (decided 2026-11-05).
 - Stored as data:
   - `role_permissions(tenant_id, role_id, action, scope)`
-  - `permission_ceilings(action, max_scope)`
+  - `permission_ceilings(role_kind, action, max_scope)`
 - Enforcement:
   - One function `has_permission(action, course_id)`: `security definer`, `stable`, fixed `search_path`.
   - All RLS policies call it. The UI only mirrors what the DB allows.
