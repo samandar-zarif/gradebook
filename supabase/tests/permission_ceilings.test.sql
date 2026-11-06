@@ -1,5 +1,5 @@
 begin;
-select plan(6);
+select plan(7);
 
 -- Setup (as owner): user1 = platform admin, user2 = ordinary signed-in user
 -- (you've written this twice already: auth.users insert + platform_admins insert)
@@ -64,6 +64,15 @@ select throws_ok(
     'permission denied for table actions',
     'actions cannot be edited from the app even if you are a platform admin '
 );
+
+-- 7. A meaningless pair is rejected (close_month has no "own")
+select throws_ok(
+    $$ update public.permission_ceilings set max_scope = 'own'
+       where role_kind = 'staff' and action = 'close_month' $$,
+    '23503', null,
+    'a ceiling cannot use a scope its action does not allow'
+);
+
 
 select * from finish();
 rollback;
