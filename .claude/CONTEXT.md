@@ -89,9 +89,22 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
   - Ceilings are keyed by role **kind** and action (the design locks individual role × action cells; decided 2026-10).
   - Ceiling semantics: the effective scope is `least(matrix scope, ceiling)`, computed inside `has_permission`, so lowering a ceiling takes effect at once for every school. A trigger also rejects writing a matrix scope above the ceiling, and the matrix UI disables those options.
   - Scopes, narrowest to widest: `none`, `own` (own row/records), `assigned_courses`, `tenant`. Stored in a `scopes (id, rank, label)` lookup table that the matrix and the ceilings reference; the trigger and `has_permission` compare scopes by `rank`, never by name (decided 2026-11-05).
+  - **Not every scope makes sense for every action (decided 2026-11-06).** `own` means "records about yourself" (a student's own grades and their history). Most actions act on a whole course, so they have no "own" version: there is no "your own month" to close. `manage_roles` edits the school's matrix, so it is all-or-nothing.
+    - Allowed scopes per action, stored in `action_scopes (action, scope)`:
+
+      | Action | Allowed scopes |
+      |---|---|
+      | `view_sheet`, `view_audit_log` | none · own · assigned_courses · tenant |
+      | `edit_grades`, `correct_closed_grades`, `invite_students`, `edit_students`, `remove_students`, `edit_thresholds`, `close_month`, `manage_lessons` | none · assigned_courses · tenant |
+      | `manage_roles` | none · tenant |
+
+    - The matrix and the ceilings both reference it with a composite foreign key `(action, scope) → action_scopes`, so the database rejects a meaningless pair such as `close_month` × `own`.
+    - The matrix dropdown builds each row's options from `action_scopes` (then disables the ones above the ceiling), so the frontend never keeps its own copy of the list.
+    - `none` is allowed for every action. A new action needs its `action_scopes` rows in the same migration that adds it.
 - Stored as data:
   - `role_permissions(tenant_id, role_id, action, scope)`
   - `permission_ceilings(role_kind, action, max_scope)`
+  - Lookup tables (changed only by migrations, read-only for the app): `scopes (id, rank, label)`, `actions (id, label)`, `action_scopes (action, scope)`
 - Enforcement:
   - One function `has_permission(action, course_id)`: `security definer`, `stable`, fixed `search_path`.
   - All RLS policies call it. The UI only mirrors what the DB allows.
