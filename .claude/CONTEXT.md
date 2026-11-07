@@ -113,6 +113,11 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
   - The default matrix values: seed a default that is easy to change.
   - What students can see: **decided for the MVP: own data only.** A leaderboard / anonymised whole-sheet view may come later as a tenant-level setting.
 - Matrix editor UI: rows = actions, columns = roles, cell = scope dropdown; options above the ceiling are disabled.
+- **Matrix rows (decided 2026-11-07):**
+  - Every new school gets its default cells from an `after insert` trigger on `tenants` (TA and Student × every action), so every way of creating a school (approval, seed, tests) starts with a usable matrix. Defaults: TA `assigned_courses` for `view_sheet`, `edit_grades`, `manage_lessons`; Student `own` for `view_sheet`; everything else `none`. Changing the defaults later does not touch existing schools.
+  - The head has no cells (fixed, bypasses the matrix); a trigger rejects them.
+  - The client only updates `scope`, and only the head may (`is_school_head`), until `has_permission('manage_roles')` exists. Cells are never inserted or deleted from the app.
+  - The ceiling trigger rejects any change to a scope above the ceiling; re-saving an unchanged scope is allowed, so a cell left above a later-lowered ceiling never blocks a save. Such a cell is capped by `least()` when used.
 
 ## Data model (initial)
 
