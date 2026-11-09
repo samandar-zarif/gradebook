@@ -1,0 +1,26 @@
+# The same checks as CI (.github/workflows/ci.yml), before every commit.
+# Skip once, knowingly: git commit --no-verify
+
+# 1-2. The app: lint and types
+npm run lint
+npm run typecheck
+
+# 3. The database tests, only when this commit touches supabase/ (app code can't break them).
+#    They run against the local stack, so it must be running with every migration applied.
+#    CI also checks that the migrations apply to a fresh database.
+if git diff --cached --name-only | grep -q '^supabase/'; then
+  if ! npx supabase status >/dev/null 2>&1; then
+    echo "pre-commit: this commit changes supabase/ and the database tests need the local stack. Run: npx supabase start"
+    exit 1
+  fi
+  npx supabase migration list --local 2>/dev/null | node -e '
+    let s = ""
+    process.stdin.on("data", (d) => (s += d)).on("end", () => {
+      const pending = JSON.parse(s).migrations.filter((m) => !m.remote).map((m) => m.local)
+      if (pending.length) {
+        console.error(`pre-commit: migrations not applied locally (${pending.join(", ")}). Run: npx supabase db reset && npm run seed:demo`)
+        process.exit(1)
+      }
+    })'
+  npx supabase test db
+fi
