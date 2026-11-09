@@ -36,12 +36,13 @@ select is(
 
 set local role authenticated;
 
--- --- 2-4. Who sees the bands: staff of the course, not students ---
+-- --- 2-4. Who sees the bands: the course's staff and its students ---
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000002"}';
 select is((select count(*)::int from public.threshold_rules), 4, 'a TA sees the bands of their course');
 
+-- The student page shows "3 points from Gift", so students read the bands too
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000003"}';
-select is((select count(*)::int from public.threshold_rules), 0, 'a student does not see the bands');
+select is((select count(*)::int from public.threshold_rules), 4, 'a student sees the bands of their course');
 
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000002"}';
 select throws_ok(
