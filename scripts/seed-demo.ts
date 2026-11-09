@@ -7,11 +7,11 @@
 // approves (approve_application), the head creates courses (create_course) and sets the bands
 // (replace_threshold_rules), the TA grades (save_grades), the head closes months (close_month)
 // and corrects a closed grade (correct_grade).
-// The service-role key is used only where no user-facing path exists yet: creating the accounts,
+// The secret key is used only where no user-facing path exists yet: creating the accounts,
 // making the platform admin, and adding school and course members (the invite flow comes with
 // People). It never leaves this script.
 //
-// Keys: API_URL, ANON_KEY and SERVICE_ROLE_KEY, named as `supabase status -o env` prints them.
+// Keys: API_URL, PUBLISHABLE_KEY and SECRET_KEY, named as `supabase status -o env` prints them.
 // Locally they are read from there; for the hosted project, export them and DEMO_PASSWORD.
 import { execSync } from 'node:child_process'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
@@ -34,12 +34,12 @@ const URL_ = env.API_URL
 const IS_LOCAL = /127\.0\.0\.1|localhost/.test(URL_)
 // A known password is fine on a local stack; a hosted project must be given its own
 const PASSWORD = env.DEMO_PASSWORD ?? (IS_LOCAL ? 'demo-pass-2026' : undefined)
-if (!URL_ || !env.ANON_KEY || !env.SERVICE_ROLE_KEY || !PASSWORD) {
-  throw new Error('Missing API_URL, ANON_KEY, SERVICE_ROLE_KEY or (hosted only) DEMO_PASSWORD')
+if (!URL_ || !env.PUBLISHABLE_KEY || !env.SECRET_KEY || !PASSWORD) {
+  throw new Error('Missing API_URL, PUBLISHABLE_KEY, SECRET_KEY or (hosted only) DEMO_PASSWORD')
 }
 
 const NO_SESSION = { auth: { persistSession: false, autoRefreshToken: false } }
-const service = createClient(URL_, env.SERVICE_ROLE_KEY, NO_SESSION)
+const service = createClient(URL_, env.SECRET_KEY, NO_SESSION)
 
 // --- Helpers --------------------------------------------------------------------------------
 
@@ -53,7 +53,7 @@ function must<T>(step: string, { data, error }: TResult<T>): T {
 
 /** A client signed in as one of the demo accounts, the way the app's users are. */
 async function signIn(email: string): Promise<SupabaseClient> {
-  const client = createClient(URL_, env.ANON_KEY, NO_SESSION)
+  const client = createClient(URL_, env.PUBLISHABLE_KEY, NO_SESSION)
   must(`sign in ${email}`, await client.auth.signInWithPassword({ email, password: PASSWORD! }))
   return client
 }
@@ -140,7 +140,7 @@ async function main() {
   const admin = await signIn(ADMIN.email)
   const tenantId = must('approve', await admin.rpc('approve_application', { p_application_id: application.id })) as string
 
-  // 3. Members (service role until the invite flow exists): the TA and the students, accounts linked
+  // 3. Members (secret key until the invite flow exists): the TA and the students, accounts linked
   const members = must(
     'add members',
     await service

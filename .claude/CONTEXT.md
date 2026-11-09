@@ -162,7 +162,7 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
 ## Testing goals (the proof)
 
 - pgTAP tests for every role, including operations that **must be denied**: cross-tenant, cross-course, student editing grades, TA editing thresholds, edits after month close.
-- Vitest "attacker" tests: sign in as seeded users via supabase-js (anon key) and attempt forbidden reads/writes.
+- Vitest "attacker" tests: sign in as seeded users via supabase-js (publishable key) and attempt forbidden reads/writes.
 - Edge Functions: Stripe webhook rejects bad signatures and applies a duplicate event only once.
 - When a bug is fixed, add a test that would have caught it.
 
@@ -198,4 +198,4 @@ Problem → how permissions are enforced (RLS + `has_permission`) → how it's p
 - Every schema change goes in a new migration; never edit applied migrations.
 - Explain each RLS policy in plain words (who can do what, and why) in a comment above it.
 - Prefer small commits per phase step; run `supabase db reset` and the tests after each step.
-- Keep secrets out of the client: only the anon key in the frontend. The service-role key is used only in Edge Functions / seed scripts.
+- Keep secrets out of the client: only the publishable key in the frontend. The secret key is used only in Edge Functions / seed scripts.

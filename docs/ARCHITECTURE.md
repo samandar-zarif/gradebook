@@ -146,9 +146,9 @@ Library-defined names keep their spelling (`LazyLoadedSlices`, `Register`, `Impo
 
 - `supabase/` (repo root): migrations, RLS policies, pgTAP tests (`supabase test db`),
   seed, Edge Functions. Security lives here.
-- `src/shared/api/`: one `createClient<Database>` with the **anon** key from `@/shared/config`.
+- `src/shared/api/`: one `createClient<Database>` with the **publishable** key from `@/shared/config`.
   Regenerate types with `supabase gen types typescript --local > src/shared/api/database.types.ts`.
-- Never in the frontend: the service-role key, or permission checks relied on for security.
+- Never in the frontend: the secret key, or permission checks relied on for security.
   `usePermission`/`<Can>` only hide UI; RLS enforces.
 
 ## 8. State, theme, i18n, env
