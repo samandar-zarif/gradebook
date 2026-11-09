@@ -9,7 +9,7 @@ import { SaveBar } from '../SaveBar'
 import { ScopeCell } from '../ScopeCell'
 import type { TPermissionMatrixProps } from './types'
 
-export function PermissionMatrix({ roles, matrix, ceilings }: TPermissionMatrixProps) {
+export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPermissionMatrixProps) {
   const [draft, setDraft] = useState(matrix)
   const save = useSavePermissions()
 
@@ -87,6 +87,7 @@ export function PermissionMatrix({ roles, matrix, ceilings }: TPermissionMatrixP
                         action={action}
                         role={r}
                         value={draft[r.id][action]}
+                        options={actionScopes[action]}
                         ceiling={ceilings[r.id][action]}
                         changed={draft[r.id][action] !== matrix[r.id][action]}
                         onChange={(s) => set(r.id, action, s)}

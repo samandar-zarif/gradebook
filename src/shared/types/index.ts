@@ -73,10 +73,13 @@ export type TThresholdBand = {
 export type TAction =
   | 'view_sheet'
   | 'edit_grades'
-  | 'close_month'
-  | 'manage_students'
-  | 'manage_lessons'
+  | 'correct_closed_grades'
+  | 'invite_students'
+  | 'edit_students'
+  | 'remove_students'
   | 'edit_thresholds'
+  | 'close_month'
+  | 'manage_lessons'
   | 'view_audit_log'
   | 'manage_roles'
 
@@ -90,3 +93,6 @@ export type TTenantRole = {
 
 /** role → action → scope */
 export type TPermissionMatrix = Record<TTenantRole['id'], Record<TAction, TScope>>
+
+/** action → the scopes that make sense for it (action_scopes) */
+export type TActionScopes = Record<TAction, TScope[]>

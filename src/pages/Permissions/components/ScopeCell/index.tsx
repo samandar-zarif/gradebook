@@ -9,6 +9,7 @@ export function ScopeCell({
   action,
   role,
   value,
+  options,
   ceiling,
   changed,
   onChange,
@@ -29,11 +30,14 @@ export function ScopeCell({
     )
   }
 
+  const allowed = SCOPES.filter((s) => options.includes(s.id))
+
+  // Digits pick by rank (0 = none … 3 = tenant), so a key means the same scope in every row
   const pick = (e: KeyboardEvent) => {
-    const i = Number(e.key)
-    if (e.key.length === 1 && i >= 0 && i <= 3 && RANK[SCOPES[i].id] <= RANK[ceiling]) {
+    const s = e.key.length === 1 ? allowed.find((a) => String(RANK[a.id]) === e.key) : undefined
+    if (s && RANK[s.id] <= RANK[ceiling]) {
       e.preventDefault()
-      onChange(SCOPES[i].id)
+      onChange(s.id)
       setOpen(false)
     }
   }
@@ -57,7 +61,7 @@ export function ScopeCell({
         <DropdownMenuLabel className="px-2 pt-1.5 pb-1 text-[11px] font-medium text-zinc-400">
           {action} · {role.name}
         </DropdownMenuLabel>
-        {SCOPES.map((s, i) => {
+        {allowed.map((s) => {
           const above = RANK[s.id] > RANK[ceiling]
           return (
             <DropdownMenuItem
@@ -72,7 +76,7 @@ export function ScopeCell({
                 <span>{s.label}</span>
                 <span className="text-[11.5px] text-zinc-400">{above ? 'Above the platform ceiling' : s.desc}</span>
               </span>
-              <span className="font-mono text-[10.5px] leading-[18px] text-zinc-400">{i}</span>
+              <span className="font-mono text-[10.5px] leading-[18px] text-zinc-400">{RANK[s.id]}</span>
             </DropdownMenuItem>
           )
         })}

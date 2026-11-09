@@ -1,4 +1,4 @@
-import type { TAction, TPermissionMatrix, TScope, TTenantRole } from '@/shared/types'
+import type { TAction, TActionScopes, TPermissionMatrix, TScope, TTenantRole } from '@/shared/types'
 
 /** Courses a TA is staffed on (course_staff). Jasur is on Cohort 7 only. */
 export const TA_ASSIGNED_COURSES = ['c7']
@@ -9,25 +9,39 @@ export const TENANT_ROLES: TTenantRole[] = [
   { id: 'student', name: 'Student', members: 385 },
 ]
 
-const row = (
-  view_sheet: TScope, edit_grades: TScope, close_month: TScope, manage_students: TScope,
-  manage_lessons: TScope, edit_thresholds: TScope, view_audit_log: TScope, manage_roles: TScope,
-): Record<TAction, TScope> => ({
-  view_sheet, edit_grades, close_month, manage_students, manage_lessons, edit_thresholds, view_audit_log, manage_roles,
-})
+// public.actions, in migration order
+const ACTIONS: TAction[] = [
+  'view_sheet', 'edit_grades', 'correct_closed_grades', 'invite_students', 'edit_students', 'remove_students',
+  'edit_thresholds', 'close_month', 'manage_lessons', 'view_audit_log', 'manage_roles',
+]
 
-// Default matrix: deliberately easy to change (CONTEXT: "seed a default that is easy to change").
+/** Every action at `scope`, except the ones listed in `except`. */
+const row = (scope: TScope, except: Partial<Record<TAction, TScope>> = {}): Record<TAction, TScope> =>
+  Object.fromEntries(ACTIONS.map((a) => [a, except[a] ?? scope])) as Record<TAction, TScope>
+
+// action_scopes: `own` only for actions about a student's own records, manage_roles is all-or-nothing
+export const ACTION_SCOPES: TActionScopes = Object.fromEntries(
+  ACTIONS.map((a) => [
+    a,
+    a === 'manage_roles'
+      ? ['none', 'tenant']
+      : a === 'view_sheet' || a === 'view_audit_log'
+        ? ['none', 'own', 'assigned_courses', 'tenant']
+        : ['none', 'assigned_courses', 'tenant'],
+  ]),
+) as TActionScopes
+
+// create_default_permissions. The head isn't stored in the matrix: has_permission always allows it.
 export const DEFAULT_MATRIX: TPermissionMatrix = {
-  head: row('tenant', 'tenant', 'tenant', 'tenant', 'tenant', 'tenant', 'tenant', 'tenant'),
-  ta: row('assigned_courses', 'assigned_courses', 'none', 'none', 'assigned_courses', 'none', 'none', 'none'),
-  student: row('own', 'none', 'none', 'none', 'none', 'none', 'none', 'none'),
+  head: row('tenant'),
+  ta: row('none', { view_sheet: 'assigned_courses', edit_grades: 'assigned_courses', manage_lessons: 'assigned_courses' }),
+  student: row('none', { view_sheet: 'own' }),
 }
 
-// Ceiling set by the platform admin. NOTE: the design locks cells per role (e.g. Student ×
-// edit_grades), so this mock keys the ceiling by role + action, unlike CONTEXT's
-// `permission_ceilings(action, max_scope)`. Decide before Phase 6.
+// permission_ceilings, keyed by role kind: staff up to their assigned courses (never the matrix
+// itself), students their own sheet only
 export const CEILINGS: TPermissionMatrix = {
-  head: row('tenant', 'tenant', 'tenant', 'tenant', 'tenant', 'tenant', 'tenant', 'tenant'),
-  ta: row('assigned_courses', 'assigned_courses', 'assigned_courses', 'assigned_courses', 'assigned_courses', 'assigned_courses', 'assigned_courses', 'none'),
-  student: row('tenant', 'none', 'own', 'own', 'own', 'own', 'own', 'none'),
+  head: row('tenant'),
+  ta: row('assigned_courses', { manage_roles: 'none' }),
+  student: row('none', { view_sheet: 'own' }),
 }

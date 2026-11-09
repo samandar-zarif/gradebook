@@ -1,3 +1,8 @@
-import type { TPermissionMatrix, TTenantRole } from '@/shared/types'
+import type { TActionScopes, TPermissionMatrix, TTenantRole } from '@/shared/types'
 
-export type TPermissionMatrixProps = { roles: TTenantRole[]; matrix: TPermissionMatrix; ceilings: TPermissionMatrix }
+export type TPermissionMatrixProps = {
+  roles: TTenantRole[]
+  matrix: TPermissionMatrix
+  ceilings: TPermissionMatrix
+  actionScopes: TActionScopes
+}
