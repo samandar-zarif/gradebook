@@ -91,6 +91,9 @@ const STUDENTS: TPerson[] = [
   { email: 'zarina@kodlab.test', first: 'Zarina', last: 'Abdullayeva', skill: 90 },
 ]
 
+// Applies for a second school and waits: the platform admin's window approves it live
+const APPLICANT: TPerson = { email: 'nodira@ilmhub.test', first: 'Nodira', last: 'Qosimova' }
+
 const BANDS = [
   { kind: 'gift', min: 90, max: 100, label: 'Course merch + 1:1 mentoring session' },
   { kind: 'none', min: 70, max: 89, label: '' },
@@ -116,7 +119,7 @@ async function createAccount(p: TPerson): Promise<string> {
 async function main() {
   // 1. Accounts, and the platform admin
   const ids = new Map<string, string>()
-  for (const p of [ADMIN, HEAD, TA, ...STUDENTS]) ids.set(p.email, await createAccount(p))
+  for (const p of [ADMIN, HEAD, TA, ...STUDENTS, APPLICANT]) ids.set(p.email, await createAccount(p))
   must('make platform admin', await service.from('platform_admins').insert({ id: ids.get(ADMIN.email) }))
 
   // 2. The head applies, the platform admin approves: Kodlab exists, with the head as its head
@@ -233,8 +236,17 @@ async function main() {
     p_lesson_id: octoberTest.id, p_member_id: memberId.get(STUDENTS[0].email), p_score: 95, p_reason: 'Re-marked the October test: question 4 was graded against the wrong key',
   }))
 
+  // 9. A second school's application, left pending for the platform admin
+  const applicant = await signIn(APPLICANT.email)
+  must('apply (Ilm Hub)', await applicant.from('school_applications').insert({
+    school_name: 'Ilm Hub',
+    website: 'https://ilmhub.test',
+    size: '1-50',
+    courses: 'Python for teenagers: two evening groups, three months each.',
+  }))
+
   console.log(`Demo seeded. Password for every account: ${IS_LOCAL ? PASSWORD : '(DEMO_PASSWORD)'}`)
-  for (const [window, p] of [['Platform admin', ADMIN], ['Head teacher', HEAD], ['TA', TA], ['Student', STUDENTS[0]]] as const) {
+  for (const [window, p] of [['Platform admin', ADMIN], ['Head teacher', HEAD], ['TA', TA], ['Student', STUDENTS[0]], ['Applicant', APPLICANT]] as const) {
     console.log(`  ${window.padEnd(15)} ${p.email}`)
   }
 }
