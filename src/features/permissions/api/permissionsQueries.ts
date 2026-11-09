@@ -37,5 +37,12 @@ async function fetchPermissions(tenantId: string) {
 }
 
 export const permissionsQueries = {
-  matrix: (tenantId: string) => queryOptions({ queryKey: ['permissions', tenantId], queryFn: () => fetchPermissions(tenantId) }),
+  matrix: (tenantId: string) =>
+    queryOptions({
+      queryKey: ['permissions', tenantId],
+      queryFn: () => fetchPermissions(tenantId),
+      // The head may change the matrix while others have the app open: pick it up on return to the
+      // window (the database is the real check either way)
+      refetchOnWindowFocus: true,
+    }),
 }

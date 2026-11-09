@@ -12,11 +12,24 @@ export function ScopeCell({
   options,
   ceiling,
   changed,
+  needsSheet,
   onChange,
 }: TScopeCellProps) {
   const [open, setOpen] = useState(false)
   const scope = SCOPES.find((s) => s.id === value)!
   const locked = ceiling === 'none'
+
+  if (needsSheet && !locked) {
+    return (
+      <div
+        title="This role can't see the sheet (view_sheet is None), so this action does nothing. Set view_sheet first."
+        className="hatch flex h-[30px] flex-1 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-medium text-zinc-400"
+      >
+        <Lock className="size-3" strokeWidth={2.4} />
+        Needs view_sheet
+      </div>
+    )
+  }
 
   if (locked) {
     return (

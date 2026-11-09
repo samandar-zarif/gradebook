@@ -92,6 +92,7 @@ export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPer
                         options={actionScopes[action]}
                         ceiling={ceilings[r.id][action]}
                         changed={draft[r.id][action] !== matrix[r.id][action]}
+                        needsSheet={action !== 'view_sheet' && draft[r.id].view_sheet === 'none'}
                         onChange={(s) => set(r.id, action, s)}
                       />
                     </div>
