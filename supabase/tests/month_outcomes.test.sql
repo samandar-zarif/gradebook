@@ -88,7 +88,8 @@ reset role;
 -- --- 4-7. One outcome per active student, computed like the sheet ---
 select is(
     (select array_agg(m.first_name order by m.first_name)
-     from public.month_outcomes o join public.school_members m on m.id = o.member_id),
+     from public.month_outcomes o join public.school_members m on m.id = o.member_id
+     where o.course_id = 'c0000000-0000-0000-0000-000000000007'),
     array['Ali', 'Sara', 'Vali'],
     'every active student gets an outcome; the removed student and the TA do not'
 );
@@ -117,7 +118,8 @@ select is(
 
 -- --- 8. The month keeps its own copy of the bands ---
 select is(
-    (select count(*)::int from public.closed_month_bands where month = '2026-10-01'),
+    (select count(*)::int from public.closed_month_bands
+     where course_id = 'c0000000-0000-0000-0000-000000000007' and month = '2026-10-01'),
     4,
     'closing copies the course''s four bands into the month'
 );

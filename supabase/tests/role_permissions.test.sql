@@ -30,7 +30,8 @@ select is(
 
 --- -- 1. Two schools have 44 rows in total ---
 select is(
-    (select count(*)::int from public.role_permissions),
+    (select count(*)::int from public.role_permissions
+     where tenant_id in ('aaaaaaaa-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-000000000002')),
     44,
     '2 schools have 44 rows in total'
 );

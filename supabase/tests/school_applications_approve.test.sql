@@ -34,7 +34,7 @@ select throws_ok(
 
 reset role;
 select is(
-    (select count(*)::int from public.tenants),
+    (select count(*)::int from public.tenants where website = 'https://kodlab.uz'),
     0,
     'a failed approval creates no school'
 );
