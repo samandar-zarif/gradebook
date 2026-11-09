@@ -10,12 +10,12 @@ import {
 } from 'react'
 import { ActiveCell, CellEditor, GridHeader, GridRow, PasteBadge, PresenceCursor } from './components'
 import { ROW_H } from './constants'
-import { useGridCommands, useGridVirtual, useSelectionStats, useStableCellHandlers } from './hooks'
+import { useActiveCell, useGridCommands, useGridVirtual, useSelectionStats, useStableCellHandlers } from './hooks'
 import type { TEditing, TGradeGridProps, TPasted, TPos, TSel } from './types'
 import { boxOf, handleGridKey, parseScore, rangeOf } from './utils'
 
 export function GradeGrid(props: TGradeGridProps) {
-  const { rows, lessons, grades, colWidth, modeOf, gradedLessons, saving, failed, presence, initialCol = 0, onCommit, onUndo, onStats, ref } = props
+  const { rows, lessons, grades, colWidth, modeOf, gradedLessons, saving, failed, presence, initialCol = 0, onCommit, onUndo, onStats, onActive, ref } = props
   const scrollRef = useRef<HTMLDivElement>(null)
   const [sel, setSel] = useState<TSel>({ anchor: { r: 0, c: initialCol }, focus: { r: 0, c: initialCol } })
   const [editing, setEditing] = useState<TEditing | null>(null)
@@ -38,6 +38,7 @@ export function GradeGrid(props: TGradeGridProps) {
     rows, lessons, grades, modeOf, range, maxR, maxC, onCommit, setSel, setPasted,
   })
   useSelectionStats(range, valueAt, rows.length, lessons.length, onStats)
+  useActiveCell({ rows, lessons, active, onActive })
 
   const select = (focus: TPos, extend = false) => {
     const f = clampPos(focus)
@@ -200,4 +201,4 @@ export function GradeGrid(props: TGradeGridProps) {
   )
 }
 
-export type { TCellMode, TGradeGridHandle, TSelectionStats } from './types'
+export type { TActiveCell, TCellMode, TGradeGridHandle, TSelectionStats } from './types'

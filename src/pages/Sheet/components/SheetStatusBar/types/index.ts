@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { TSelectionStats } from '../../GradeGrid'
 
 export type TSheetStatusBarProps = {
@@ -7,4 +8,6 @@ export type TSheetStatusBarProps = {
   shownRows: number
   totalRows: number
   stats: TSelectionStats
+  /** The active cell's actions (history, correction) */
+  actions?: ReactNode
 }

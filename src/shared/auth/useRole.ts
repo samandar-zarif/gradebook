@@ -1,8 +1,11 @@
-import { useContext } from 'react'
-import { RoleContext } from './RoleContext'
+import { useMemo } from 'react'
+import { roleInfo } from './roles'
+import { useAuth } from './useAuth'
 
+/** The signed-in admin's or member's role. Only for screens behind RequireAuth's app routes. */
 export function useRole() {
-  const ctx = useContext(RoleContext)
-  if (!ctx) throw new Error('useRole must be used inside RoleProvider')
-  return ctx
+  const { me } = useAuth()
+  const role = useMemo(() => (me ? roleInfo(me) : undefined), [me])
+  if (!role) throw new Error('useRole needs a signed-in admin or school member')
+  return { role }
 }

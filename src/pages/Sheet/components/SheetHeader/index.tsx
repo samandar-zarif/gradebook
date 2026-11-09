@@ -3,10 +3,9 @@ import { ChevronDown, Lock } from 'lucide-react'
 import { courseSheetPath, PATHS } from '@/shared/constants'
 import { Button } from '@/shared/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
-import { PRESENCE } from '../../constants'
 import type { TSheetHeaderProps } from './types'
 
-export function SheetHeader({ sheet, courses, isOpen, canClose, onExport, onCloseMonth }: TSheetHeaderProps) {
+export function SheetHeader({ sheet, courses, canClose, onExport, onCloseMonth }: TSheetHeaderProps) {
   const navigate = useNavigate()
   return (
     <div className="flex h-14 shrink-0 items-center gap-3.5 border-b border-line pr-4 pl-5">
@@ -37,23 +36,6 @@ export function SheetHeader({ sheet, courses, isOpen, canClose, onExport, onClos
         {sheet.students.length} students · {sheet.lessons.length} lessons
       </span>
       <div className="flex-1" />
-      {isOpen && (
-        <div className="hidden items-center gap-2 sm:flex">
-          <div className="flex gap-1">
-            {PRESENCE.map((p) => (
-              <span
-                key={p.initials}
-                title={p.name}
-                className="grid size-[26px] place-items-center rounded-full bg-[#eff6ff] text-[10px] font-semibold text-[#1d4ed8] shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#2563eb]"
-              >
-                {p.initials}
-              </span>
-            ))}
-          </div>
-          <span className="ml-1 text-xs text-[#1d4ed8]">{PRESENCE.length} editing</span>
-          <div className="h-5 w-px bg-zinc-200" />
-        </div>
-      )}
       <Button variant="outline" className="h-[30px] rounded-md px-3 text-[13px]" onClick={onExport}>
         Export
       </Button>

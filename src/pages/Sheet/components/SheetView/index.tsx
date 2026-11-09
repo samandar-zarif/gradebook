@@ -3,12 +3,12 @@ import { useSearchParams } from 'react-router-dom'
 import { useCourses } from '@/features/courses'
 import { CloseMonthDialog, useClosePeriod, usePeriodSummary } from '@/features/grading'
 import { useCan } from '@/features/permissions'
-import { useRole } from '@/shared/auth'
 import type { TLesson, TPeriod } from '@/shared/types'
-import { useGradeSaving, usePresence, useSheetFilters, useSlashFocus } from '../../hooks'
+import { useGradeSaving, useSheetFilters, useSlashFocus } from '../../hooks'
 import { exportCsv } from '../../utils'
+import { CellActions } from '../CellActions'
 import { ClosedBanner } from '../ClosedBanner'
-import { GradeGrid, type TCellMode, type TGradeGridHandle, type TSelectionStats } from '../GradeGrid'
+import { GradeGrid, type TActiveCell, type TCellMode, type TGradeGridHandle, type TSelectionStats } from '../GradeGrid'
 import { SaveFailureToast } from '../SaveFailureToast'
 import { SheetHeader } from '../SheetHeader'
 import { SheetStatusBar } from '../SheetStatusBar'
@@ -16,10 +16,9 @@ import { SheetToolbar } from '../SheetToolbar'
 import type { TSheetViewProps } from './types'
 
 export function SheetView({ sheet, bands }: TSheetViewProps) {
-  const { role } = useRole()
   const [params, setParams] = useSearchParams()
   const courseId = sheet.course.id
-  const { data: courses = [] } = useCourses(role.assignedCourses)
+  const { data: courses = [] } = useCourses()
 
   const defaultPeriod = sheet.periods.find((p) => p.status === 'open') ?? sheet.periods.filter((p) => p.status === 'closed').at(-1)!
   const period = sheet.periods.find((p) => p.month.toLowerCase() === params.get('period')) ?? defaultPeriod
@@ -47,10 +46,10 @@ export function SheetView({ sheet, bands }: TSheetViewProps) {
   const filters = useSheetFilters(summary.rows)
   const { gridRows } = filters
   const saving = useGradeSaving(sheet, period, canEdit)
-  const presence = usePresence(sheet, summary, isOpen)
   const searchRef = useSlashFocus()
 
   const [stats, setStats] = useState<TSelectionStats>({ count: 0, filled: 0, sum: 0, avg: null })
+  const [activeCell, setActiveCell] = useState<TActiveCell>()
   const gridRef = useRef<TGradeGridHandle>(null)
   const [closeOpen, setCloseOpen] = useState(false)
   const close = useClosePeriod(courseId)
@@ -60,7 +59,6 @@ export function SheetView({ sheet, bands }: TSheetViewProps) {
       <SheetHeader
         sheet={sheet}
         courses={courses}
-        isOpen={isOpen}
         canClose={canClose}
         onExport={() => exportCsv(sheet, summary, period)}
         onCloseMonth={() => setCloseOpen(true)}
@@ -95,13 +93,13 @@ export function SheetView({ sheet, bands }: TSheetViewProps) {
         gradedLessons={summary.graded}
         saving={saving.saving}
         failed={saving.failed}
-        presence={presence}
         totalSub={isOpen ? 'weighted' : 'final'}
         outcomeSub={isOpen ? 'projected' : 'issued'}
         initialCol={initialCol}
         onCommit={saving.commit}
         onUndo={saving.undo}
         onStats={setStats}
+        onActive={setActiveCell}
       />
       {gridRows.length === 0 && (
         <div className="pointer-events-none absolute inset-x-0 top-1/2 text-center text-zinc-500">No students match these filters.</div>
@@ -114,6 +112,7 @@ export function SheetView({ sheet, bands }: TSheetViewProps) {
         shownRows={gridRows.length}
         totalRows={summary.rows.length}
         stats={stats}
+        actions={activeCell && <CellActions sheet={sheet} cell={activeCell} />}
       />
 
       {saving.failure && (

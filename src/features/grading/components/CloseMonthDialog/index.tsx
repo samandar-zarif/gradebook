@@ -26,8 +26,8 @@ export function CloseMonthDialog({ open, onOpenChange, course, period, counts, m
         </div>
         <div className="flex flex-col gap-4 px-5 py-[18px]">
           <AlertDialogDescription className="text-[13px] leading-normal text-pretty text-zinc-700">
-            {period.label} becomes read-only for everyone. Only a platform admin can change grades after this. Outcome emails go
-            to {course.studentCount} students.
+            {period.label} becomes read-only for everyone. After this, a grade changes only through a correction with a reason, and
+            each outcome is stored as it is now.
           </AlertDialogDescription>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {TILES.map((t) => (

@@ -1,1 +1,1 @@
-export { useCourses } from './hooks'
+export { useCourses, useCreateCourse, type TCreateCourse } from './hooks'

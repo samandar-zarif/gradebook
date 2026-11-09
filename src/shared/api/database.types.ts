@@ -500,6 +500,11 @@ isOneToOne: false
 "correct_grade":
 { Args: { "p_lesson_id": string,"p_member_id": string,"p_reason": string,"p_score": number }; Returns: undefined
                            },
+"course_summaries":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "archived_at": string,"current_month": string,"current_month_avg": number,"current_month_closed": boolean,"ends_on": string,"id": string,"last_edit_at": string,"last_edit_by": string,"lesson_count": number,"name": string,"staff": (string)[],"starts_on": string,"student_count": number,"tenant_id": string
+            }[]
+                           },
 "create_course":
 { Args: { "p_ends_on": string,"p_name": string,"p_starts_on": string,"p_tenant_id": string,"p_weekdays"?: (number)[] }; Returns: string
                            },
@@ -518,6 +523,14 @@ isOneToOne: false
 "is_school_head":
 { Args: { "p_tenant_id": string }; Returns: boolean
                            },
+"is_school_member":
+{ Args: { "p_tenant_id": string }; Returns: boolean
+                           },
+"list_applications":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "applicant_email": string,"applicant_name": string,"courses": string,"created_at": string,"id": string,"notes": string,"rejection_reason": string,"reviewed_at": string,"school_name": string,"size": string,"status": string,"website": string
+            }[]
+                           },
 "refresh_month_outcome":
 { Args: { "p_course_id": string,"p_member_id": string,"p_month": string }; Returns: undefined
                            },
@@ -529,6 +542,9 @@ isOneToOne: false
                            },
 "save_grades":
 { Args: { "p_cells": Json,"p_course_id": string }; Returns: undefined
+                           },
+"save_role_permissions":
+{ Args: { "p_cells": Json,"p_tenant_id": string }; Returns: undefined
                            }
           }
           Enums: {

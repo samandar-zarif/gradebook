@@ -1,3 +1,5 @@
-export { RoleProvider } from './RoleProvider'
-export { canAccessCourse, ROLE_ORDER, ROLES, type TNavKey, type TRoleInfo } from './roles'
+export { AuthProvider } from './AuthProvider'
+export type { TApplication, TMe, TMembership, TRoleKind } from './me'
+export { roleInfo, type TNavKey, type TRoleInfo } from './roles'
+export { useAuth } from './useAuth'
 export { useRole } from './useRole'

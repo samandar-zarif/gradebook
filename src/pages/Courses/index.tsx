@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Breadcrumbs, PageTitle } from '@/shared/components'
 import { Lock, Plus } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
@@ -5,15 +6,17 @@ import { Link } from 'react-router-dom'
 import { courseSheetPath } from '@/shared/constants'
 import { useCourses } from '@/features/courses'
 import { useRole } from '@/shared/auth'
+import { NewCourseDialog } from './components'
 import { COLS } from './constants'
 
 const Courses = () => {
   const { role } = useRole()
-  const { data: courses, isPending } = useCourses(role.assignedCourses)
+  const [creating, setCreating] = useState(false)
+  const { data: courses, isPending } = useCourses()
   const students = courses?.reduce((n, c) => n + c.studentCount, 0) ?? 0
-  const isTa = !!role.assignedCourses
+  const isTa = role.key === 'ta'
   const open = courses?.find((c) => c.currentPeriod?.status === 'open')?.currentPeriod
-  const periodNote = open ? `${open.label} is open` : 'No open period'
+  const periodNote = open ? `${open.label} is open` : 'No open month'
 
   const subtitle = isTa
     ? `${courses?.length ?? 0} assigned course${courses?.length === 1 ? '' : 's'} · ${periodNote}`
@@ -21,14 +24,14 @@ const Courses = () => {
 
   return (
     <>
-      <Breadcrumbs items={['Kodlab Academy', 'Courses']} />
+      <Breadcrumbs items={[role.tenantName, 'Courses']} />
       <div className="flex flex-col gap-4 overflow-auto px-7 py-6">
         <PageTitle
           title="Courses"
           subtitle={isPending ? ' ' : subtitle}
           actions={
             role.canCreateCourse && (
-              <Button className="h-8 rounded-md px-3 text-[13px]">
+              <Button className="h-8 rounded-md px-3 text-[13px]" onClick={() => setCreating(true)}>
                 <Plus strokeWidth={2.2} className="size-3.5" />
                 New course
               </Button>
@@ -44,7 +47,7 @@ const Courses = () => {
               <span className="text-right">Lessons</span>
               <span className="pl-5">Period</span>
               <span>Team</span>
-              <span className="text-right">Avg · {courses?.[0]?.currentPeriod?.month ?? 'Oct'}</span>
+              <span className="text-right">Avg · this month</span>
               <span className="text-right">Last edit</span>
             </div>
             {isPending &&
@@ -83,14 +86,18 @@ const Courses = () => {
                     </span>
                   ))}
                 </span>
-                <span className="text-right">{c.avg.toFixed(1)}</span>
+                <span className="text-right">{c.avg == null ? '—' : c.avg.toFixed(1)}</span>
                 <span className="text-right text-zinc-500">{c.lastEdit}</span>
               </Link>
             ))}
           </div>
         </div>
+        {courses?.length === 0 && (
+          <div className="py-6 text-center text-zinc-500">{role.canCreateCourse ? 'No courses yet. Create the first one.' : 'No courses assigned to you yet.'}</div>
+        )}
         {isTa && <div className="text-xs text-zinc-500">Showing courses you're assigned to. Ask a head teacher for access to others.</div>}
       </div>
+      {role.canCreateCourse && <NewCourseDialog open={creating} onOpenChange={setCreating} />}
     </>
   )
 }

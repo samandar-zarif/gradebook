@@ -21,6 +21,9 @@ export type TRange = { r0: number; r1: number; c0: number; c1: number }
 export type TEditing = TPos & { draft: string }
 export type TPasted = TRange & { count: number; skipped: number }
 
+/** The cell the selection's focus is on */
+export type TActiveCell = { studentId: string; lessonId: string }
+
 export type TBox = { top: number; left: number; width: number; height: number }
 
 export type TGradeGridProps = {
@@ -40,5 +43,6 @@ export type TGradeGridProps = {
   onCommit: (changes: TGradeChange[]) => void
   onUndo: () => void
   onStats: (stats: TSelectionStats) => void
+  onActive?: (cell: TActiveCell | undefined) => void
   ref?: Ref<TGradeGridHandle>
 }

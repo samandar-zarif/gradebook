@@ -1,7 +1,6 @@
 export { AppError, toAppError, type TAppErrorCode } from './appError'
 export type { Database, Tables } from './database.types'
 export { errorMessage } from './errorMessage'
-export * as mockApi from './mock'
 export { queryClient } from './queryClient'
 export { supabase } from './supabase'
 export { unwrap } from './unwrap'

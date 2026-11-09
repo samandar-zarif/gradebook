@@ -14,7 +14,6 @@ import {
   type TBandsForm,
 } from '@/features/grading'
 import { useCan } from '@/features/permissions'
-import { useRole } from '@/shared/auth'
 import { courseSheetPath } from '@/shared/constants'
 import { useSaveShortcut } from '@/shared/hooks'
 import type { TThresholdBand } from '@/shared/types'
@@ -28,9 +27,8 @@ import { ThresholdsHeader } from '../ThresholdsHeader'
 import type { TThresholdsViewProps } from './types'
 
 export function ThresholdsView({ sheet, saved }: TThresholdsViewProps) {
-  const { role } = useRole()
   const navigate = useNavigate()
-  const { data: courses = [] } = useCourses(role.assignedCourses)
+  const { data: courses = [] } = useCourses()
   const canEdit = useCan('edit_thresholds')
   const canClose = useCan('close_month')
   const courseId = sheet.course.id

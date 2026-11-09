@@ -1,64 +1,59 @@
-import { mockApi } from '@/shared/api'
 import { PATHS } from '@/shared/constants'
 import type { TRoleKey } from '@/shared/types'
+import { initials } from '@/shared/utils'
+import type { TMe } from './me'
 
-// Demo-only "view as" switch. In the real app the role comes from the signed-in
-// profile, and what each role may read or write is enforced by RLS, not by this file.
+// What the signed-in person's role shows in the UI. It only hides UI: what each role may read or
+// write is enforced by RLS and has_permission() in the database.
 
-export type TNavKey =
-  | 'courses' | 'sheet' | 'thresholds' | 'audit' | 'members' | 'permissions' | 'billing'
-  | 'tenants' | 'plans'
+export type TNavKey = 'courses' | 'sheet' | 'thresholds' | 'audit' | 'members' | 'permissions' | 'billing' | 'applications'
 
 export type TRoleInfo = {
   key: TRoleKey
-  label: string
   user: { name: string; initials: string; subtitle: string }
   nav: TNavKey[]
-  /** undefined = every course in the tenant */
-  assignedCourses?: string[]
+  /** The member's school; undefined for the platform admin */
+  tenantId?: string
+  tenantName: string
+  /** The member's school_members id (the student's own row on their page) */
+  memberId?: string
   canCreateCourse: boolean
   home: string
 }
 
-export const ROLES: Record<TRoleKey, TRoleInfo> = {
-  admin: {
-    key: 'admin',
-    label: 'Platform admin',
-    user: { name: 'Platform admin', initials: 'PA', subtitle: 'Gradebook staff' },
-    nav: ['tenants', 'plans', 'audit'],
-    canCreateCourse: false,
-    home: PATHS.tenants,
-  },
-  head: {
-    key: 'head',
-    label: 'Head teacher',
-    user: { name: 'Dilnoza Karimova', initials: 'DK', subtitle: 'Head teacher' },
-    nav: ['courses', 'sheet', 'thresholds', 'audit', 'members', 'permissions', 'billing'],
-    canCreateCourse: true,
-    home: PATHS.courses,
-  },
-  ta: {
-    key: 'ta',
-    label: 'TA – Jasur',
-    user: { name: 'Jasur Toshmatov', initials: 'JT', subtitle: 'TA · Cohort 7' },
-    nav: ['courses', 'sheet', 'thresholds', 'audit', 'members'],
-    assignedCourses: mockApi.TA_ASSIGNED_COURSES,
-    canCreateCourse: false,
-    home: PATHS.courses,
-  },
-  student: {
-    key: 'student',
-    label: 'Student – Aziz',
-    user: { name: 'Aziz Rahimov', initials: 'AR', subtitle: 'Student' },
-    nav: [],
-    assignedCourses: ['c7'],
-    canCreateCourse: false,
-    home: PATHS.me,
-  },
+const NAV_BY_KEY: Record<TRoleKey, TNavKey[]> = {
+  admin: ['applications'],
+  head: ['courses', 'sheet', 'thresholds', 'audit', 'members', 'permissions', 'billing'],
+  ta: ['courses', 'sheet', 'thresholds', 'audit', 'members'],
+  student: [],
 }
 
-export const ROLE_ORDER: TRoleKey[] = ['admin', 'head', 'ta', 'student']
+const KEY_BY_KIND = { head: 'head', staff: 'ta', student: 'student' } as const
 
-export function canAccessCourse(role: TRoleInfo, courseId: string) {
-  return !role.assignedCourses || role.assignedCourses.includes(courseId)
+/** The admin's or member's role info; undefined for an applicant (no school yet). */
+export function roleInfo(me: TMe): TRoleInfo | undefined {
+  if (me.isAdmin) {
+    return {
+      key: 'admin',
+      user: { name: 'Platform admin', initials: 'PA', subtitle: me.email },
+      nav: NAV_BY_KEY.admin,
+      tenantName: 'Gradebook',
+      canCreateCourse: false,
+      home: PATHS.applications,
+    }
+  }
+  const m = me.member
+  if (!m) return undefined
+  const key = KEY_BY_KIND[m.roleKind]
+  const name = `${m.firstName} ${m.lastName}`
+  return {
+    key,
+    user: { name, initials: initials(name), subtitle: m.roleName },
+    nav: NAV_BY_KEY[key],
+    tenantId: m.tenantId,
+    tenantName: m.tenantName,
+    memberId: m.id,
+    canCreateCourse: key === 'head',
+    home: key === 'student' ? PATHS.me : PATHS.courses,
+  }
 }

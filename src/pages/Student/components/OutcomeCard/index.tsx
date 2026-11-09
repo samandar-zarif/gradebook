@@ -25,8 +25,7 @@ export function OutcomeCard({
             </span>
             {band.label && <span className="text-[15px] font-semibold text-pretty text-zinc-900">{band.label}</span>}
             <span className="text-[13px] text-pretty text-zinc-600">
-              {band.kind === 'none' ? 'No reward or penalty this month.' : `Earned with a ${period.label} total of ${score}.`} Confirmation sent by
-              email on {period.closedAt?.split(',')[0]}.
+              {band.kind === 'none' ? 'No reward or penalty this month.' : `Earned with a ${period.label} total of ${score}.`} Final since {period.closedAt?.split(',')[0]}.
             </span>
           </div>
         </div>

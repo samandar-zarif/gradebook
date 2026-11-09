@@ -1,7 +1,6 @@
 import { Lock } from 'lucide-react'
-import { BAND_META, bandFor, lessonsOf } from '@/features/grading'
-import { weightedTotal } from '@/shared/utils'
-import { STUDENT_ID } from '../../constants'
+import { BAND_META, lessonsOf } from '@/features/grading'
+import { lessonTitle, monthResult } from '../../utils'
 import { LessonRow } from '../LessonRow'
 import { OutcomeCard } from '../OutcomeCard'
 import type { TPeriodViewProps } from './types'
@@ -10,14 +9,13 @@ export function PeriodView({
   sheet,
   bands,
   period,
+  studentId,
   grade,
 }: TPeriodViewProps) {
   const lessons = lessonsOf(sheet, period)
-  const total = weightedTotal(STUDENT_ID, lessons, sheet.grades) ?? 0
-  const score = Math.round(total)
-  const band = bandFor(total, bands)
-  const meta = band ? BAND_META[band.kind] : undefined
   const closed = period.status === 'closed'
+  const { score, band } = monthResult(sheet, bands, period, studentId)
+  const meta = band ? BAND_META[band.kind] : undefined
   const graded = lessons.filter((l) => grade(l.id) != null)
   const ungraded = lessons.filter((l) => grade(l.id) == null)
   const ringColor = closed && meta ? meta.swatch : '#5b3df5'
@@ -56,10 +54,10 @@ export function PeriodView({
         <div className="font-semibold">Lessons</div>
         <div className="overflow-hidden rounded-xl border bg-white">
           {[...graded].reverse().map((l) => (
-            <LessonRow key={l.id} title={`L${l.number} · ${l.title}`} meta={`${l.date} · ×${l.weight}`} score={String(grade(l.id))} />
+            <LessonRow key={l.id} title={lessonTitle(l)} meta={`${l.date} · ×${l.weight}`} score={String(grade(l.id))} />
           ))}
           {ungraded.map((l) => (
-            <LessonRow key={l.id} muted title={`L${l.number} · ${l.title}`} meta={`${l.date} · ×${l.weight} · not graded yet`} score="—" />
+            <LessonRow key={l.id} muted title={lessonTitle(l)} meta={`${l.date} · ×${l.weight} · not graded yet`} score="—" />
           ))}
         </div>
       </div>

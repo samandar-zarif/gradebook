@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { mockApi } from '@/shared/api'
+import { supabase, unwrap } from '@/shared/api'
 import type { TGradeChange, TSheetData } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
 import { COURSES_KEY, gradingQueries } from '../../api'
@@ -25,7 +25,14 @@ export function useSaveGrades(courseId: string) {
 
   return useMutation({
     mutationKey: saveGradesKey(courseId),
-    mutationFn: (changes: TGradeChange[]) => mockApi.saveGrades(courseId, changes),
+    // save_grades: one round trip and one transaction for any number of cells; null clears a cell
+    mutationFn: async (changes: TGradeChange[]) =>
+      unwrap(
+        await supabase.rpc('save_grades', {
+          p_course_id: courseId,
+          p_cells: changes.map((c) => ({ lesson_id: c.lessonId, member_id: c.studentId, score: c.value })),
+        }),
+      ),
     meta: { silent: true },
     onMutate: async (changes): Promise<TRollback> => {
       await qc.cancelQueries({ queryKey })

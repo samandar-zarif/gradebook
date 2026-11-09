@@ -1,5 +1,7 @@
 export { useBands } from './useBands'
 export { useClosePeriod } from './useClosePeriod'
+export { useCorrectGrade } from './useCorrectGrade'
+export { useGradeHistory } from './useGradeHistory'
 export { usePeriodSummary } from './usePeriodSummary'
 export { saveGradesKey, useSaveGrades } from './useSaveGrades'
 export { useSaveBands } from './useSaveBands'

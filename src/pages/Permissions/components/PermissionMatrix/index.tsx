@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from 'react'
 import { useSavePermissions } from '@/features/permissions'
+import { useRole } from '@/shared/auth'
 import { PageTitle } from '@/shared/components'
 import { useSaveShortcut } from '@/shared/hooks'
 import { cn } from '@/shared/lib/cn'
@@ -11,7 +12,8 @@ import type { TPermissionMatrixProps } from './types'
 
 export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPermissionMatrixProps) {
   const [draft, setDraft] = useState(matrix)
-  const save = useSavePermissions()
+  const { role } = useRole()
+  const save = useSavePermissions(role.tenantId!)
 
   const changes = useMemo(
     () =>

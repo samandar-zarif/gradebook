@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { coursesQueries } from '../../api'
 
-export function useCourses(assignedOnly?: string[]) {
-  return useQuery(coursesQueries.list(assignedOnly))
+/** The courses the viewer sees as staff. Pass enabled = false for the platform admin (no school). */
+export function useCourses(enabled = true) {
+  return useQuery({ ...coursesQueries.list(), enabled })
 }

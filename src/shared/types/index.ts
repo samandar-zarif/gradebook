@@ -1,5 +1,5 @@
-// Shapes mirror the planned Supabase tables (see .claude/CONTEXT.md → Data model).
-// Once supabase-js replaces the mock in src/shared/api/mock, these become Tables<'x'> aliases.
+// The app's view models. The features' api/ folders build them from the database rows
+// (Tables<'x'> from @/shared/api), so pages don't depend on table shapes.
 
 export type TRoleKey = 'admin' | 'head' | 'ta' | 'student'
 
@@ -9,8 +9,10 @@ export type TCourse = {
   color: string
   lessonCount: number
   studentCount: number
+  /** Staff initials */
   team: string[]
-  avg: number
+  /** The current month's average weighted total; null when nothing is graded */
+  avg: number | null
   lastEdit: string
   /** The open period, or the latest closed one when none is open. */
   currentPeriod?: { month: string; label: string; status: TPeriodStatus }
@@ -18,10 +20,13 @@ export type TCourse = {
 
 export type TPeriodStatus = 'open' | 'closed' | 'not_started'
 
+/** One calendar month of a course. id is the month's first day, 2026-10-01. */
 export type TPeriod = {
   id: string
   courseId: string
-  month: 'Sep' | 'Oct' | 'Nov'
+  /** Short name, Oct */
+  month: string
+  /** Full name, October */
   label: string
   status: TPeriodStatus
   closedAt?: string
@@ -47,12 +52,17 @@ export type TStudent = {
 /** `${studentId}:${lessonId}` → score (0–100) or null when not graded. */
 export type TGradeMap = Map<string, number | null>
 
+/** What close_month stored for one student: their total and band (none when nothing was graded). */
+export type TStoredOutcome = { total: number | null; band?: TThresholdBand }
+
 export type TSheetData = {
   course: TCourse
   periods: TPeriod[]
   lessons: TLesson[]
   students: TStudent[]
   grades: TGradeMap
+  /** Closed months only: periodId → studentId → the stored outcome */
+  outcomes: Map<string, Map<string, TStoredOutcome>>
 }
 
 export type TGradeChange = {

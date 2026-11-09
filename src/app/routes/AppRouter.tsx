@@ -4,8 +4,10 @@ import { AppShell } from '@/app/layouts'
 import type { TNavKey } from '@/shared/auth'
 import { PATHS } from '@/shared/constants'
 import { FirstCourse } from './FirstCourse'
+import { GuestOnly } from './GuestOnly'
 import { PageSuspense } from './PageSuspense'
 import { RedirectHome } from './RedirectHome'
+import { RequireAuth } from './RequireAuth'
 import { RequireNav } from './RequireNav'
 import { RequireStudent } from './RequireStudent'
 import { RouteError } from './RouteError'
@@ -16,6 +18,9 @@ const Thresholds = lazy(() => import('@/pages/Thresholds'))
 const Permissions = lazy(() => import('@/pages/Permissions'))
 const Student = lazy(() => import('@/pages/Student'))
 const Placeholder = lazy(() => import('@/pages/Placeholder'))
+const SignIn = lazy(() => import('@/pages/SignIn'))
+const StartSchool = lazy(() => import('@/pages/StartSchool'))
+const Applications = lazy(() => import('@/pages/Applications'))
 
 const guarded = (nav: TNavKey, page: ReactNode) => (
   <RequireNav nav={nav}>
@@ -25,18 +30,45 @@ const guarded = (nav: TNavKey, page: ReactNode) => (
 
 const router = createBrowserRouter([
   {
-    path: PATHS.me,
+    path: PATHS.signIn,
     errorElement: <RouteError />,
     element: (
-      <RequireStudent>
+      <GuestOnly>
         <PageSuspense>
-          <Student />
+          <SignIn />
         </PageSuspense>
-      </RequireStudent>
+      </GuestOnly>
     ),
   },
   {
-    element: <AppShell />,
+    // Signed out: sign up first. Signed in without a school: the application and its status.
+    path: PATHS.start,
+    errorElement: <RouteError />,
+    element: (
+      <PageSuspense>
+        <StartSchool />
+      </PageSuspense>
+    ),
+  },
+  {
+    path: PATHS.me,
+    errorElement: <RouteError />,
+    element: (
+      <RequireAuth>
+        <RequireStudent>
+          <PageSuspense>
+            <Student />
+          </PageSuspense>
+        </RequireStudent>
+      </RequireAuth>
+    ),
+  },
+  {
+    element: (
+      <RequireAuth>
+        <AppShell />
+      </RequireAuth>
+    ),
     errorElement: <RouteError />,
     children: [
       { index: true, element: <RedirectHome /> },
@@ -49,8 +81,7 @@ const router = createBrowserRouter([
       { path: PATHS.audit, element: guarded('audit', <Placeholder title="Audit log" phase="Phase 5 (grade history)" />) },
       { path: PATHS.members, element: guarded('members', <Placeholder title="Members" phase="Phase 3 (invites and TA assignment)" />) },
       { path: PATHS.billing, element: guarded('billing', <Placeholder title="Billing" phase="Phase 7 (Stripe)" />) },
-      { path: PATHS.tenants, element: guarded('tenants', <Placeholder title="Tenants" phase="Phase 6 (ceiling editor)" />) },
-      { path: PATHS.plans, element: guarded('plans', <Placeholder title="Plans" phase="Phase 7 (Stripe)" />) },
+      { path: PATHS.applications, element: guarded('applications', <Applications />) },
       { path: '*', element: <RedirectHome /> },
     ],
   },

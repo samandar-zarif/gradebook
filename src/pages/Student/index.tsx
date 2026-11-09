@@ -1,16 +1,34 @@
+import { useState } from 'react'
 import { useBands, useSheet } from '@/features/grading'
-import { DemoBar } from '@/shared/components'
+import { useRole } from '@/shared/auth'
 import { StudentView } from './components'
-import { COURSE_ID } from './constants'
+import { useMyCourses } from './hooks'
 
 export default function Student() {
-  const sheet = useSheet(COURSE_ID)
-  const bands = useBands(COURSE_ID)
+  const { role } = useRole()
+  const courses = useMyCourses()
+  const [picked, setPicked] = useState<string>()
+  const courseId = picked ?? courses.data?.[0]?.id
+  const sheet = useSheet(courseId)
+  const bands = useBands(courseId)
+
   return (
     <div className="flex h-full flex-col bg-surface">
-      <DemoBar />
       <div className="flex-1 overflow-auto">
-        {sheet.data && bands.data ? <StudentView sheet={sheet.data} bands={bands.data} /> : <div className="p-8 text-center text-zinc-400">Loading…</div>}
+        {courses.data?.length === 0 ? (
+          <div className="p-8 text-center text-zinc-500">You're not in any course yet. Your teacher will add you.</div>
+        ) : sheet.data && bands.data ? (
+          <StudentView
+            key={courseId}
+            sheet={sheet.data}
+            bands={bands.data}
+            studentId={role.memberId!}
+            courses={courses.data ?? []}
+            onCourse={setPicked}
+          />
+        ) : (
+          <div className="p-8 text-center text-zinc-400">Loading…</div>
+        )}
       </div>
     </div>
   )

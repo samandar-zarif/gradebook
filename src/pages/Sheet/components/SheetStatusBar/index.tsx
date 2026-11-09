@@ -1,8 +1,7 @@
 import { cn } from '@/shared/lib/cn'
-import { PRESENCE } from '../../constants'
 import type { TSheetStatusBarProps } from './types'
 
-export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, totalRows, stats }: TSheetStatusBarProps) {
+export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, totalRows, stats, actions }: TSheetStatusBarProps) {
   const status = savingCount
     ? { text: `Saving ${savingCount} cell${savingCount === 1 ? '' : 's'}…`, cls: 'text-zinc-500', dot: 'bg-zinc-400 animate-pulse' }
     : failedCount
@@ -13,8 +12,6 @@ export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, to
     <div className="flex h-7 shrink-0 items-center gap-2 border-t bg-surface px-3.5 text-[11.5px] text-zinc-500">
       {isOpen ? (
         <>
-          <span className="text-[#1d4ed8]">{PRESENCE.length} editors online</span>
-          <span className="text-zinc-300">·</span>
           <span className={cn('flex items-center gap-[5px]', status.cls)}>
             <span className={cn('size-1.5 rounded-full', status.dot)} />
             {status.text}
@@ -23,6 +20,7 @@ export function SheetStatusBar({ isOpen, savingCount, failedCount, shownRows, to
       ) : (
         <span>Read-only</span>
       )}
+      {actions}
       <div className="flex-1" />
       <span>
         {[

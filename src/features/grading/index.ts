@@ -4,11 +4,13 @@ export {
   saveGradesKey,
   useBands,
   useClosePeriod,
+  useCorrectGrade,
+  useGradeHistory,
   usePeriodSummary,
   useSaveBands,
   useSaveGrades,
   useSheet,
 } from './hooks'
 export { bandSchema, bandsFormSchema, type TBandsForm } from './schemas'
-export type { TOutcomeCounts } from './types'
+export type { THistoryEntry, TOutcomeCounts } from './types'
 export { bandFor, findBandIssues, formatRange, gradedLessonIds, lessonsOf, type TBandIssue } from './utils'
