@@ -2,10 +2,11 @@ import { useCallback, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useCourses } from '@/features/courses'
 import { CloseMonthDialog, useClosePeriod, usePeriodSummary } from '@/features/grading'
-import { useCan } from '@/features/permissions'
+import { useCan, useScope } from '@/features/permissions'
+import { useAuth } from '@/shared/auth'
 import type { TLesson, TPeriod } from '@/shared/types'
 import { useGradeSaving, useSheetFilters, useSlashFocus } from '../../hooks'
-import { exportCsv } from '../../utils'
+import { exportCsv, isOwnCell } from '../../utils'
 import { CellActions } from '../CellActions'
 import { ClosedBanner } from '../ClosedBanner'
 import { GradeGrid, type TActiveCell, type TCellMode, type TGradeGridHandle, type TSelectionStats } from '../GradeGrid'
@@ -23,7 +24,8 @@ export function SheetView({ sheet, bands }: TSheetViewProps) {
   const defaultPeriod = sheet.periods.find((p) => p.status === 'open') ?? sheet.periods.filter((p) => p.status === 'closed').at(-1)!
   const period = sheet.periods.find((p) => p.month.toLowerCase() === params.get('period')) ?? defaultPeriod
   const isOpen = period.status === 'open'
-  const canEdit = useCan('edit_grades') && isOpen
+  const editScope = useScope('edit_grades')
+  const canEdit = editScope !== 'none' && isOpen
   const canClose = useCan('close_month') && isOpen
 
   const summary = usePeriodSummary(sheet, period, bands)!
@@ -32,14 +34,17 @@ export function SheetView({ sheet, bands }: TSheetViewProps) {
   // Closed period: only that month's lessons.
   const lessons = useMemo(() => (isOpen ? sheet.lessons : summary.lessons), [isOpen, sheet.lessons, summary.lessons])
   const periodById = useMemo(() => new Map(sheet.periods.map((p) => [p.id, p])), [sheet.periods])
+  const { me } = useAuth()
+  // Per column, or per cell when a student is given: with own scope, other people's scores are locked
   const modeOf = useCallback(
-    (l: TLesson): TCellMode => {
+    (l: TLesson, studentId?: string): TCellMode => {
       const p = periodById.get(l.periodId) as TPeriod
       if (p.status === 'not_started') return 'future'
       if (p.status === 'closed' || !canEdit) return 'locked'
+      if (studentId && editScope === 'own' && !isOwnCell(sheet, me?.userId, studentId, l.id)) return 'locked'
       return 'edit'
     },
-    [periodById, canEdit],
+    [periodById, canEdit, editScope, sheet, me?.userId],
   )
   const initialCol = Math.max(0, lessons.findIndex((l) => l.periodId === period.id))
 

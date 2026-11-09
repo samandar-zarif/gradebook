@@ -61,6 +61,8 @@ export type TSheetData = {
   lessons: TLesson[]
   students: TStudent[]
   grades: TGradeMap
+  /** gradeKey → the account that saved the cell's current score (grades.updated_by); own-scope edits */
+  authors: Map<string, string | null>
   /** Closed months only: periodId → studentId → the stored outcome */
   outcomes: Map<string, Map<string, TStoredOutcome>>
 }
@@ -104,5 +106,5 @@ export type TTenantRole = {
 /** role → action → scope */
 export type TPermissionMatrix = Record<TTenantRole['id'], Record<TAction, TScope>>
 
-/** action → the scopes that make sense for it (action_scopes) */
-export type TActionScopes = Record<TAction, TScope[]>
+/** role → action → the scopes that mean something for that role on that action (action_scopes) */
+export type TActionScopes = Record<TTenantRole['id'], Record<TAction, TScope[]>>

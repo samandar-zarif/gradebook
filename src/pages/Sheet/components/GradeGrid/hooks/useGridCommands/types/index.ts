@@ -6,7 +6,7 @@ export type TGridCommandsArgs = {
   rows: TSheetRow[]
   lessons: TLesson[]
   grades: TGradeMap
-  modeOf: (lesson: TLesson) => TCellMode
+  modeOf: (lesson: TLesson, studentId?: string) => TCellMode
   range: TRange
   maxR: number
   maxC: number

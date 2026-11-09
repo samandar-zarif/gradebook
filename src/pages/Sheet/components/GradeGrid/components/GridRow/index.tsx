@@ -51,7 +51,7 @@ export const GridRow = memo(function GridRow({
         const l = lessons[c]
         const key = gradeKey(row.student.id, l.id)
         const v = grades.get(key) ?? null
-        const mode = modeOf(l)
+        const mode = modeOf(l, row.student.id)
         const isFailed = failed.has(key)
         const isSaving = saving.has(key)
         const missing = v == null && mode === 'edit' && gradedLessons.has(l.id)

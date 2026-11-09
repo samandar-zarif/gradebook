@@ -11,7 +11,7 @@ export type TGridRowProps = {
   rightPad: number
   colWidth: number
   grades: TGradeMap
-  modeOf: (l: TLesson) => TCellMode
+  modeOf: (l: TLesson, studentId?: string) => TCellMode
   gradedLessons: Set<string>
   saving: Set<string>
   failed: Set<string>

@@ -31,7 +31,8 @@ export type TGradeGridProps = {
   lessons: TLesson[]
   grades: TGradeMap
   colWidth: number
-  modeOf: (lesson: TLesson) => TCellMode
+  /** Without a student: the column's mode (header). With one: that cell's (own-scope edits lock other people's cells). */
+  modeOf: (lesson: TLesson, studentId?: string) => TCellMode
   /** Lessons that have been taught; an empty cell there is a missing grade. */
   gradedLessons: Set<string>
   saving: Set<string>

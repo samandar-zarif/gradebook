@@ -43,4 +43,12 @@ export const SCOPES: { id: TScope; label: string; desc: string; cell: string; sw
   { id: 'assigned_courses', label: 'Assigned courses', desc: 'Courses they are staffed on', cell: 'bg-brand-200 text-brand-700', swatch: 'bg-brand-200' },
   { id: 'tenant', label: 'Tenant', desc: 'Every course in the academy', cell: 'bg-brand-300 text-brand-800', swatch: 'bg-brand-300' },
 ]
+/** What "Own" links to on each action that offers it (mirrors the database's owner per action) */
+export const OWN_MEANING: Partial<Record<TAction, string>> = {
+  view_sheet: 'Only their own grades',
+  edit_grades: 'Empty cells and scores they entered',
+  correct_closed_grades: 'Scores they entered',
+  view_audit_log: 'Changes about them or made by them',
+}
+
 export const RANK: Record<TScope, number> = { none: 0, own: 1, assigned_courses: 2, tenant: 3 }

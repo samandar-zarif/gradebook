@@ -7,7 +7,7 @@ import type { TGridCommandsArgs } from './types'
 /** Cell reads plus the range commands: clear, paste (TSV from Excel/Sheets) and copy. */
 export function useGridCommands({ rows, lessons, grades, modeOf, range, maxR, maxC, onCommit, setSel, setPasted }: TGridCommandsArgs) {
   const editable = useCallback(
-    (r: number, c: number) => !!rows[r] && !!lessons[c] && modeOf(lessons[c]) === 'edit',
+    (r: number, c: number) => !!rows[r] && !!lessons[c] && modeOf(lessons[c], rows[r].student.id) === 'edit',
     [rows, lessons, modeOf],
   )
   const valueAt = useCallback(

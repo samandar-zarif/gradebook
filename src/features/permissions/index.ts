@@ -1,1 +1,1 @@
-export { useCan, usePermissions, useSavePermissions } from './hooks'
+export { useCan, usePermissions, useSavePermissions, useScope } from './hooks'

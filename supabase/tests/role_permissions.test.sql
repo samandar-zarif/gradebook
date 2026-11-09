@@ -88,14 +88,14 @@ select throws_ok(
     'the head cannot go above the ceiling'
 );
 
--- --- 8. A meaningless pair: the action_scopes foreign key (manage_lessons has no "own") ---
--- TA, not Student: own (rank 1) is under the staff ceiling (assigned_courses, 2), so the
--- ceiling trigger lets it through and only the foreign key can stop it.
--- (BEFORE triggers run before foreign keys: a student cell would be stopped by the trigger first.)
+-- --- 8. A meaningless pair (manage_lessons has no "own") ---
+-- own (rank 1) is under the staff ceiling (assigned_courses, 2), but the pair isn't in
+-- action_scopes for staff, so the ceiling trigger's role-kind check stops it (23514).
+-- The action_scopes foreign key stays behind it as a second line (BEFORE triggers run first).
 select throws_ok(
     $$ update public.role_permissions set scope = 'own'
        where tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001' and role_id = 2 and action = 'manage_lessons' $$,
-    '23503', null,
+    '23514', null,
     'a cell cannot use a scope its action does not allow'
 );
 

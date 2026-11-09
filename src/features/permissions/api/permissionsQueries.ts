@@ -10,7 +10,7 @@ async function fetchPermissions(tenantId: string) {
   const [cells, ceilingRows, pairs, members] = await Promise.all([
     supabase.from('role_permissions').select('role_id, action, scope').eq('tenant_id', tenantId),
     supabase.from('permission_ceilings').select('role_kind, action, max_scope'),
-    supabase.from('action_scopes').select('action, scope'),
+    supabase.from('action_scopes').select('action, scope, role_kinds'),
     // member counts: the head reads everyone; other roles only use the matrix for useCan
     supabase.from('school_members').select('role_id').eq('tenant_id', tenantId).is('removed_at', null),
   ])
@@ -24,8 +24,15 @@ async function fetchPermissions(tenantId: string) {
   }
   for (const c of unwrap(ceilingRows)) ceilings[c.role_kind === 'staff' ? 'ta' : 'student'][c.action as TAction] = c.max_scope as TScope
 
-  const actionScopes = {} as TActionScopes
-  for (const p of unwrap(pairs)) (actionScopes[p.action as TAction] ??= []).push(p.scope as TScope)
+  // Each role is offered only the scopes that mean something for its kind; the head's column is fixed
+  const actionScopes: TActionScopes = { head: {} as TActionScopes['head'], ta: {} as TActionScopes['ta'], student: {} as TActionScopes['student'] }
+  for (const p of unwrap(pairs)) {
+    const action = p.action as TAction
+    const scope = p.scope as TScope
+    ;(actionScopes.head[action] ??= []).push(scope)
+    if (p.role_kinds.includes('staff')) (actionScopes.ta[action] ??= []).push(scope)
+    if (p.role_kinds.includes('student')) (actionScopes.student[action] ??= []).push(scope)
+  }
 
   const count = (id: number) => unwrap(members).filter((m) => m.role_id === id).length
   const roles: TTenantRole[] = [

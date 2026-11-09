@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "action_scopes": {
                   Row: {
-                    "action": string,"scope": string
+                    "action": string,"role_kinds": (string)[],"scope": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "action": string,"scope": string
+                    "action": string,"role_kinds"?: (string)[],"scope": string
                   }
                   Update: {
-                    "action"?: string,"scope"?: string
+                    "action"?: string,"role_kinds"?: (string)[],"scope"?: string
                   }
                   Relationships: [
                     {
@@ -507,6 +507,9 @@ isOneToOne: false
                            },
 "create_course":
 { Args: { "p_ends_on": string,"p_name": string,"p_starts_on": string,"p_tenant_id": string,"p_weekdays"?: (number)[] }; Returns: string
+                           },
+"grade_author":
+{ Args: { "p_lesson_id": string,"p_member_id": string }; Returns: string
                            },
 "has_permission":
 { Args: { "p_action": string,"p_course_id": string,"p_owner_member_id"?: string }; Returns: boolean

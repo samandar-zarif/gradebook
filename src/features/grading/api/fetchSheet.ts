@@ -27,12 +27,12 @@ function monthsBetween(startsOn: string, endsOn: string) {
 
 /** A course's grades can exceed one page (300 students × 40 lessons), so read them all in pages. */
 async function fetchGrades(courseId: string) {
-  const rows: { lesson_id: string; member_id: string; score: number }[] = []
+  const rows: { lesson_id: string; member_id: string; score: number; updated_by: string | null }[] = []
   for (let from = 0; ; from += PAGE) {
     const page = unwrap(
       await supabase
         .from('grades')
-        .select('lesson_id, member_id, score')
+        .select('lesson_id, member_id, score, updated_by')
         .eq('course_id', courseId)
         .order('lesson_id')
         .order('member_id')
@@ -149,6 +149,7 @@ export async function fetchSheet(courseId: string): Promise<TSheetData> {
     lessons,
     students,
     grades: new Map(gradeRows.map((g) => [gradeKey(g.member_id, g.lesson_id), g.score])),
+    authors: new Map(gradeRows.map((g) => [gradeKey(g.member_id, g.lesson_id), g.updated_by])),
     outcomes,
   }
 }

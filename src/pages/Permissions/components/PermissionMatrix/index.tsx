@@ -89,7 +89,7 @@ export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPer
                         action={action}
                         role={r}
                         value={draft[r.id][action]}
-                        options={actionScopes[action]}
+                        options={actionScopes[r.id][action] ?? []}
                         ceiling={ceilings[r.id][action]}
                         changed={draft[r.id][action] !== matrix[r.id][action]}
                         needsSheet={action !== 'view_sheet' && draft[r.id].view_sheet === 'none'}

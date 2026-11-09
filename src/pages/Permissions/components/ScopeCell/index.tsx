@@ -2,7 +2,7 @@ import { useState, type KeyboardEvent } from 'react'
 import { ChevronDown, Lock } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
-import { RANK, SCOPES } from '../../constants'
+import { OWN_MEANING, RANK, SCOPES } from '../../constants'
 import type { TScopeCellProps } from './types'
 
 export function ScopeCell({
@@ -87,7 +87,7 @@ export function ScopeCell({
               <span className={cn('mt-[3px] size-3 shrink-0 rounded-[3px]', s.swatch)} />
               <span className="flex flex-1 flex-col gap-px">
                 <span>{s.label}</span>
-                <span className="text-[11.5px] text-zinc-400">{above ? 'Above the platform ceiling' : s.desc}</span>
+                <span className="text-[11.5px] text-zinc-400">{above ? 'Above the platform ceiling' : s.id === 'own' ? (OWN_MEANING[action] ?? s.desc) : s.desc}</span>
               </span>
               <span className="font-mono text-[10.5px] leading-[18px] text-zinc-400">{RANK[s.id]}</span>
             </DropdownMenuItem>
