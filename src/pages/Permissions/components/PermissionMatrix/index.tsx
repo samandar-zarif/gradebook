@@ -106,9 +106,7 @@ export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPer
           ))}
         </div>
         <p className="text-xs text-zinc-500">
-          This matrix is data in <code className="font-mono">role_permissions</code>. Every RLS policy calls{' '}
-          <code className="font-mono">has_permission(action, course_id)</code>, so a change here takes effect in the database, not
-          only in the UI.
+          Changes apply to everyone in your school as soon as you save.
         </p>
       </div>
 
