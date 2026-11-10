@@ -80,10 +80,10 @@ select is(
     'the head''s change is saved'
 );
 
--- --- 7. Above the ceiling: the ceiling trigger (staff x edit_grades max = assigned_courses) ---
+-- --- 7. Above the ceiling: the ceiling trigger (staff x edit_thresholds max = assigned_courses) ---
 select throws_ok(
     $$ update public.role_permissions set scope = 'tenant'
-       where tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001' and role_id = 2 and action = 'edit_grades' $$, -- assigned_courses is the default value for edit_grades
+       where tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001' and role_id = 2 and action = 'edit_thresholds' $$, -- still capped at assigned_courses for staff
     '23514', null,
     'the head cannot go above the ceiling'
 );

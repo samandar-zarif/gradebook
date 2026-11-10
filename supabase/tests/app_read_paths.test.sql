@@ -133,7 +133,7 @@ select is(
 select throws_ok(
     $$ select public.save_role_permissions('aaaaaaaa-0000-0000-0000-000000000001', '[
          {"role_id": 2, "action": "close_month", "scope": "assigned_courses"},
-         {"role_id": 2, "action": "edit_grades", "scope": "tenant"}
+         {"role_id": 2, "action": "edit_thresholds", "scope": "tenant"}
        ]') $$,
     '23514', null,
     'a cell above the ceiling is rejected'

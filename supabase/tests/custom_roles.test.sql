@@ -110,7 +110,7 @@ select is(
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}';
 select throws_ok(
     $$ select public.save_role_permissions('aaaaaaaa-0000-0000-0000-000000000001',
-         '[{"role_id": 500, "action": "edit_grades", "scope": "tenant"}]') $$,
+         '[{"role_id": 500, "action": "edit_thresholds", "scope": "tenant"}]') $$,
     '23514', null,
     'the Senior TA is still staff: never above assigned_courses'
 );

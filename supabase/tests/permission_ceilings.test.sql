@@ -17,10 +17,10 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000002"}';
 
 update public.permission_ceilings set max_scope = 'tenant'
-where role_kind = 'staff' and action = 'edit_grades';
+where role_kind = 'staff' and action = 'edit_thresholds';
 
 select is(
-    (select max_scope from public.permission_ceilings where role_kind = 'staff' and action = 'edit_grades'),
+    (select max_scope from public.permission_ceilings where role_kind = 'staff' and action = 'edit_thresholds'),
     'assigned_courses',
     'a non-admin cannot change a ceiling'
 );

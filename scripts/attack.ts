@@ -264,14 +264,14 @@ async function staffAndHead(x: TIds) {
 
   const head = await signIn('head@kodlab.test')
   await attempt('head', 'gives the TA more than the ceiling', () =>
-    refused(head.rpc('save_role_permissions', { p_tenant_id: x.tenant, p_cells: [{ role_id: x.ta.role_id, action: 'edit_grades', scope: 'tenant' }] })))
+    refused(head.rpc('save_role_permissions', { p_tenant_id: x.tenant, p_cells: [{ role_id: x.ta.role_id, action: 'edit_thresholds', scope: 'tenant' }] })))
   await attempt('head', 'gives the TA more than the ceiling, directly', () =>
-    refused(head.from('role_permissions').update({ scope: 'tenant' }).eq('tenant_id', x.tenant).eq('role_id', x.ta.role_id).eq('action', 'edit_grades')))
+    refused(head.from('role_permissions').update({ scope: 'tenant' }).eq('tenant_id', x.tenant).eq('role_id', x.ta.role_id).eq('action', 'edit_thresholds')))
   await attempt('head', 'gives the TA "own" sheet (means nothing)', () =>
     refused(head.from('role_permissions').update({ scope: 'own' }).eq('tenant_id', x.tenant).eq('role_id', x.ta.role_id).eq('action', 'view_sheet')))
   await attempt('head', 'raises the platform ceiling', () =>
     unchanged(head.from('permission_ceilings').update({ max_scope: 'tenant' }).eq('role_kind', 'staff'), async () =>
-      (await one(service.from('permission_ceilings').select('max_scope').eq('role_kind', 'staff').eq('action', 'edit_grades').single(), 'ceiling')).max_scope === 'assigned_courses'))
+      (await one(service.from('permission_ceilings').select('max_scope').eq('role_kind', 'staff').eq('action', 'edit_thresholds').single(), 'ceiling')).max_scope === 'assigned_courses'))
   // Not a permission leak (the head may correct anything), but integrity: save_grades grades
   // active students only. If this gets through, a hidden grade stays in a frozen month: reseed.
   await attempt('head', 'stores a grade for a staff member (closed month)', () =>

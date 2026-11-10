@@ -1,9 +1,9 @@
 begin;
 
-select plan(10);
+select plan(12);
 
--- Staff can now be given Whole school (tenant) on view_sheet, view_audit_log and close_month,
--- and on nothing else. Kodlab: the head, a TA (Jasur) on Cohort 7 only, and a student (Ali)
+-- Staff can be given Whole school (tenant) on view_sheet, view_audit_log, close_month and
+-- edit_grades, and on nothing else (edit_thresholds stands for the rest). Kodlab: the head, a TA (Jasur) on Cohort 7 only, and a student (Ali)
 -- on Cohort 8 only. Cohort 8 has one lesson today, graded by the head. Every check is from
 -- Jasur's side, on Cohort 8: the course he isn't on.
 
@@ -83,27 +83,42 @@ select ok(
     'view_audit_log at Whole school reads another course''s history'
 );
 select lives_ok(
-    $$ select public.close_month('c0000000-0000-0000-0000-000000000008', date_trunc('month', current_date)::date) $$,
-    'close_month at Whole school closes another course''s month'
+    $$ select public.close_month('c0000000-0000-0000-0000-000000000008', date_trunc('month', current_date - interval '1 month')::date) $$,
+    'close_month at Whole school closes another course''s month (last month, so today''s lesson stays open)'
 );
 
--- --- 8-9. Grades stay capped at assigned courses ---
+-- --- 8-10. Seeing isn't editing; edit_grades at Whole school is ---
 select throws_ok(
     $$ select public.save_grades('c0000000-0000-0000-0000-000000000008',
          '[{"lesson_id": "e0000000-0000-0000-0000-000000000001", "member_id": "d0000000-0000-0000-0000-000000000003", "score": 10}]') $$,
     '42501', null,
-    'seeing a course isn''t editing it: the TA still can''t change its grades'
+    'seeing a course isn''t editing it: with edit_grades at assigned_courses, the TA can''t change its grades'
 );
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}';
-select throws_ok(
+select lives_ok(
     $$ select public.save_role_permissions('aaaaaaaa-0000-0000-0000-000000000001', '[
          {"role_id": 2, "action": "edit_grades", "scope": "tenant"}
        ]') $$,
-    '23514', null,
-    'edit_grades is still capped at assigned_courses for staff'
+    'the head can give staff edit_grades at Whole school'
+);
+set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000002"}';
+select lives_ok(
+    $$ select public.save_grades('c0000000-0000-0000-0000-000000000008',
+         '[{"lesson_id": "e0000000-0000-0000-0000-000000000001", "member_id": "d0000000-0000-0000-0000-000000000003", "score": 10}]') $$,
+    'edit_grades at Whole school edits a course the TA isn''t on'
 );
 
--- --- 10. The student ceiling didn't move ---
+-- --- 11. The other actions stay capped ---
+set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}';
+select throws_ok(
+    $$ select public.save_role_permissions('aaaaaaaa-0000-0000-0000-000000000001', '[
+         {"role_id": 2, "action": "edit_thresholds", "scope": "tenant"}
+       ]') $$,
+    '23514', null,
+    'edit_thresholds is still capped at assigned_courses for staff'
+);
+
+-- --- 12. The student ceiling didn't move ---
 select throws_ok(
     $$ select public.save_role_permissions('aaaaaaaa-0000-0000-0000-000000000001', '[
          {"role_id": 3, "action": "view_sheet", "scope": "tenant"}
