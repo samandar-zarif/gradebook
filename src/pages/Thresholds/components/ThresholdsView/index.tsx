@@ -29,8 +29,8 @@ import type { TThresholdsViewProps } from './types'
 export function ThresholdsView({ sheet, saved }: TThresholdsViewProps) {
   const navigate = useNavigate()
   const { data: courses = [] } = useCourses()
-  const canEdit = useCan('edit_thresholds')
-  const canClose = useCan('close_month')
+  const canEdit = useCan('edit_thresholds', sheet.course.id)
+  const canClose = useCan('close_month', sheet.course.id)
   const courseId = sheet.course.id
   const period = sheet.periods.find((p) => p.status === 'open') ?? sheet.periods.filter((p) => p.status === 'closed').at(-1)!
 

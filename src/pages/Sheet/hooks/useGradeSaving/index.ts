@@ -40,14 +40,14 @@ export function useGradeSaving(sheet: TSheetData, period: TPeriod, canEdit: bool
     })
     save.mutate(changes, {
       onError: (err) => {
-        // Forbidden: the head changed this role's permissions. The app re-reads them (useRecheckOnForbidden),
-        // so the cells lock by themselves; a Retry would only be refused again. The edit is undone, not
-        // pending, so the cells aren't marked as "not saved".
+        // Forbidden: the viewer may not edit these cells (the screen was out of date, or never matched).
+        // The app re-reads the permissions (useRecheckOnForbidden), so the cells lock by themselves; a
+        // Retry would only be refused again. The edit is undone, not pending, so it isn't marked "not saved".
         const forbidden = err instanceof AppError && err.code === 'forbidden'
         if (!forbidden) setFailed((f) => new Set([...f, ...keys]))
         setFailure(
           forbidden
-            ? { changes, title: 'Your permissions changed', detail: describe(changes, 'You can no longer edit these grades.'), canRetry: false }
+            ? { changes, title: 'Not allowed', detail: describe(changes, "You don't have permission to edit these grades."), canRetry: false }
             : { changes, title: 'Save failed', detail: describe(changes, errorMessage(err)), canRetry: true },
         )
       },

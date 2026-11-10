@@ -9,7 +9,7 @@ import type { TCellActionsProps } from './types'
 
 /** The active cell: its history (view_audit_log) and, in a closed month, a correction (correct_closed_grades). */
 export function CellActions({ sheet, cell }: TCellActionsProps) {
-  const canHistory = useCan('view_audit_log')
+  const canHistory = useCan('view_audit_log', sheet.course.id)
   const canCorrect = useCanCorrect({ sheet, cell })
   const [correcting, setCorrecting] = useState(false)
   const lesson = sheet.lessons.find((l) => l.id === cell.lessonId)

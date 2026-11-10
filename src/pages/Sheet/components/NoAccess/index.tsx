@@ -9,7 +9,7 @@ export function NoAccess() {
       </span>
       <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">You don't have access to this sheet</h1>
       <p className="max-w-md text-sm text-zinc-500">
-        Your head teacher turned off sheet access for your role. This page updates by itself when access is back.
+        Your role can't view this course's grades. This page updates by itself if that changes.
       </p>
     </div>
   )

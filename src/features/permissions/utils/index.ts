@@ -1,0 +1,1 @@
+export { scopeOnCourse } from './scopeOnCourse'

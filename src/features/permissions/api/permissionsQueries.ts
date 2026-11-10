@@ -55,4 +55,15 @@ export const permissionsQueries = {
       // window (the database is the real check either way)
       refetchOnWindowFocus: true,
     }),
+  /** Whether this member is on the course now (an active course link): what assigned_courses, and staff's own, require */
+  onCourse: (courseId: string, memberId: string) =>
+    queryOptions({
+      // Under PERMISSIONS_KEY, so a refusal or a return to the window re-reads it with the matrix
+      queryKey: [...PERMISSIONS_KEY, 'onCourse', courseId, memberId],
+      queryFn: async () =>
+        unwrap(
+          await supabase.from('course_members').select('member_id').eq('course_id', courseId).eq('member_id', memberId).is('removed_at', null),
+        ).length > 0,
+      refetchOnWindowFocus: true,
+    }),
 }

@@ -24,9 +24,9 @@ export function SheetView({ sheet, bands }: TSheetViewProps) {
   const defaultPeriod = sheet.periods.find((p) => p.status === 'open') ?? sheet.periods.filter((p) => p.status === 'closed').at(-1)!
   const period = sheet.periods.find((p) => p.month.toLowerCase() === params.get('period')) ?? defaultPeriod
   const isOpen = period.status === 'open'
-  const editScope = useScope('edit_grades')
+  const editScope = useScope('edit_grades', courseId)
   const canEdit = editScope !== 'none' && isOpen
-  const canClose = useCan('close_month') && isOpen
+  const canClose = useCan('close_month', courseId) && isOpen
 
   const summary = usePeriodSummary(sheet, period, bands)!
 

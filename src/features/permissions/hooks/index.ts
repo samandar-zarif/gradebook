@@ -1,4 +1,5 @@
 export { useCan } from './useCan'
+export { useOnCourse } from './useOnCourse'
 export { usePermissions } from './usePermissions'
 export { useRecheckOnForbidden } from './useRecheckOnForbidden'
 export { useSavePermissions } from './useSavePermissions'
