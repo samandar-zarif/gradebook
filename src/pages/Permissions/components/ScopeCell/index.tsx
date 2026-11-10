@@ -19,6 +19,19 @@ export function ScopeCell({
   const scope = SCOPES.find((s) => s.id === value)!
   const locked = ceiling === 'none'
 
+  // The head isn't in the matrix: has_permission always allows the head, and the database refuses head cells
+  if (role.kind === 'head') {
+    return (
+      <div
+        title="The head teacher can do everything in this school. This can't be changed."
+        className="hatch flex h-[30px] flex-1 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-medium text-brand-700"
+      >
+        <Lock className="size-3" strokeWidth={2.4} />
+        Full access
+      </div>
+    )
+  }
+
   if (needsSheet && !locked) {
     return (
       <div

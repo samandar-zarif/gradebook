@@ -1,45 +1,45 @@
 import { queryOptions } from '@tanstack/react-query'
 import { supabase, unwrap } from '@/shared/api'
 import type { TAction, TActionScopes, TPermissionMatrix, TScope, TTenantRole } from '@/shared/types'
-import { ROLE_IDS } from '../constants'
 
-const ROLE_BY_ID: Record<number, TTenantRole['id']> = { 1: 'head', [ROLE_IDS.ta]: 'ta', [ROLE_IDS.student]: 'student' }
+type TKind = TTenantRole['kind']
 
-// roles, role_permissions (this school), permission_ceilings (by role kind) and action_scopes
+// Columns: the head, then staff roles, then student roles; platform roles before the school's own
+const KIND_ORDER: Record<TKind, number> = { head: 0, staff: 1, student: 2 }
+
+/** Every action at one scope: the head's fixed row, and the starting point of each map */
+const filled = <T,>(actions: TAction[], value: () => T) => Object.fromEntries(actions.map((a) => [a, value()])) as Record<TAction, T>
+
+// roles (the platform's and this school's), role_permissions, permission_ceilings and action_scopes
 async function fetchPermissions(tenantId: string) {
-  const [cells, ceilingRows, pairs, members] = await Promise.all([
+  const [roleRows, cells, ceilingRows, pairs, members] = await Promise.all([
+    supabase.from('roles').select('id, kind, name').or(`tenant_id.is.null,tenant_id.eq.${tenantId}`),
     supabase.from('role_permissions').select('role_id, action, scope').eq('tenant_id', tenantId),
     supabase.from('permission_ceilings').select('role_kind, action, max_scope'),
     supabase.from('action_scopes').select('action, scope, role_kinds'),
-    // member counts: the head reads everyone; other roles only use the matrix for useCan
+    // member counts: the head reads everyone; other roles only use the matrix for useScope
     supabase.from('school_members').select('role_id').eq('tenant_id', tenantId).is('removed_at', null),
   ])
   const actions = [...new Set(unwrap(pairs).map((p) => p.action as TAction))]
-  const full = () => Object.fromEntries(actions.map((a) => [a, 'tenant'])) as Record<TAction, TScope>
-  const matrix: TPermissionMatrix = { head: full(), ta: full(), student: full() }
-  const ceilings: TPermissionMatrix = { head: full(), ta: full(), student: full() }
-  for (const c of unwrap(cells)) {
-    const role = ROLE_BY_ID[c.role_id]
-    if (role) matrix[role][c.action as TAction] = c.scope as TScope
-  }
-  for (const c of unwrap(ceilingRows)) ceilings[c.role_kind === 'staff' ? 'ta' : 'student'][c.action as TAction] = c.max_scope as TScope
+  const roles: TTenantRole[] = unwrap(roleRows)
+    .map((r) => ({ id: r.id, kind: r.kind as TKind, name: r.name, members: unwrap(members).filter((m) => m.role_id === r.id).length }))
+    .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.id - b.id)
 
-  // Each role is offered only the scopes that mean something for its kind; the head's column is fixed
-  const actionScopes: TActionScopes = { head: {} as TActionScopes['head'], ta: {} as TActionScopes['ta'], student: {} as TActionScopes['student'] }
+  // The head's row is fixed (has_permission always allows the head); the others come from the matrix
+  const matrix: TPermissionMatrix = Object.fromEntries(roles.map((r) => [r.id, filled<TScope>(actions, () => (r.kind === 'head' ? 'tenant' : 'none'))]))
+  for (const c of unwrap(cells)) if (matrix[c.role_id]) matrix[c.role_id][c.action as TAction] = c.scope as TScope
+
+  // Ceilings and choosable scopes are per role kind; each role gets its kind's
+  const kindCeiling: Record<TKind, Record<TAction, TScope>> = { head: filled(actions, () => 'tenant'), staff: filled(actions, () => 'none'), student: filled(actions, () => 'none') }
+  for (const c of unwrap(ceilingRows)) kindCeiling[c.role_kind as TKind][c.action as TAction] = c.max_scope as TScope
+  const kindScopes: Record<TKind, Record<TAction, TScope[]>> = { head: filled(actions, () => []), staff: filled(actions, () => []), student: filled(actions, () => []) }
   for (const p of unwrap(pairs)) {
-    const action = p.action as TAction
-    const scope = p.scope as TScope
-    ;(actionScopes.head[action] ??= []).push(scope)
-    if (p.role_kinds.includes('staff')) (actionScopes.ta[action] ??= []).push(scope)
-    if (p.role_kinds.includes('student')) (actionScopes.student[action] ??= []).push(scope)
+    kindScopes.head[p.action as TAction].push(p.scope as TScope)
+    for (const kind of p.role_kinds) kindScopes[kind as TKind]?.[p.action as TAction].push(p.scope as TScope)
   }
 
-  const count = (id: number) => unwrap(members).filter((m) => m.role_id === id).length
-  const roles: TTenantRole[] = [
-    { id: 'head', name: 'Head teacher', members: count(1) },
-    { id: 'ta', name: 'TA', members: count(ROLE_IDS.ta) },
-    { id: 'student', name: 'Student', members: count(ROLE_IDS.student) },
-  ]
+  const ceilings: TPermissionMatrix = Object.fromEntries(roles.map((r) => [r.id, kindCeiling[r.kind]]))
+  const actionScopes: TActionScopes = Object.fromEntries(roles.map((r) => [r.id, kindScopes[r.kind]]))
   return { roles, matrix, ceilings, actionScopes }
 }
 

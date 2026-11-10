@@ -34,8 +34,6 @@ export const ACTION_GROUPS: { name: string; rows: { action: TAction; desc: strin
   },
 ]
 
-/** Matrix columns: action name, then one column per tenant role. */
-export const MATRIX_GRID = 'grid grid-cols-[250px_repeat(3,minmax(170px,1fr))]'
 
 export const SCOPES: { id: TScope; label: string; desc: string; cell: string; swatch: string }[] = [
   { id: 'none', label: 'None', desc: 'Action hidden for this role', cell: 'bg-surface text-zinc-400', swatch: 'bg-surface border border-[#ececef]' },

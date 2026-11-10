@@ -97,14 +97,16 @@ export type TAction =
 
 export type TScope = 'none' | 'own' | 'assigned_courses' | 'tenant'
 
+/** A role of the school: the platform's (Head teacher, TA, Student) or the school's own (Senior TA) */
 export type TTenantRole = {
-  id: 'head' | 'ta' | 'student'
+  id: number
+  kind: 'head' | 'staff' | 'student'
   name: string
   members: number
 }
 
-/** role → action → scope */
-export type TPermissionMatrix = Record<TTenantRole['id'], Record<TAction, TScope>>
+/** role id → action → scope */
+export type TPermissionMatrix = Record<number, Record<TAction, TScope>>
 
-/** role → action → the scopes that mean something for that role on that action (action_scopes) */
-export type TActionScopes = Record<TTenantRole['id'], Record<TAction, TScope[]>>
+/** role id → action → the scopes that mean something for that role on that action (action_scopes) */
+export type TActionScopes = Record<number, Record<TAction, TScope[]>>

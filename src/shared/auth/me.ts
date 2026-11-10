@@ -7,6 +7,8 @@ export type TRoleKind = 'head' | 'staff' | 'student'
 export type TMembership = {
   id: string
   tenantId: string
+  /** roles.id: a platform role or the school's own (the matrix row that applies) */
+  roleId: number
   tenantName: string
   roleKind: TRoleKind
   roleName: string
@@ -31,7 +33,7 @@ async function fetchMe(userId: string, email: string): Promise<TMe> {
     supabase.rpc('is_platform_admin'),
     supabase
       .from('school_members')
-      .select('id, tenant_id, first_name, last_name, tenants(name), roles(kind, name)')
+      .select('id, tenant_id, role_id, first_name, last_name, tenants(name), roles(kind, name)')
       .eq('user_id', userId)
       .is('removed_at', null)
       .order('created_at'),
@@ -47,7 +49,7 @@ async function fetchMe(userId: string, email: string): Promise<TMe> {
       id: m.id,
       tenantId: m.tenant_id,
       tenantName: m.tenants?.name ?? '',
-      // custom roles aren't readable yet (roles shows only the system ones); they are staff roles
+      roleId: m.role_id,
       roleKind: (m.roles?.kind as TRoleKind | undefined) ?? 'staff',
       roleName: m.roles?.name ?? 'Staff',
       firstName: m.first_name,

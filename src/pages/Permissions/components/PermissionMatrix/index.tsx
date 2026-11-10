@@ -5,7 +5,8 @@ import { PageTitle } from '@/shared/components'
 import { useSaveShortcut } from '@/shared/hooks'
 import { cn } from '@/shared/lib/cn'
 import type { TAction, TScope, TTenantRole } from '@/shared/types'
-import { ACTION_GROUPS, MATRIX_GRID, SCOPES } from '../../constants'
+import { ACTION_GROUPS, SCOPES } from '../../constants'
+import { matrixGrid } from '../../utils'
 import { SaveBar } from '../SaveBar'
 import { ScopeCell } from '../ScopeCell'
 import type { TPermissionMatrixProps } from './types'
@@ -14,6 +15,7 @@ export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPer
   const [draft, setDraft] = useState(matrix)
   const { role } = useRole()
   const save = useSavePermissions(role.tenantId!)
+  const grid = matrixGrid(roles.length)
 
   const changes = useMemo(
     () =>
@@ -32,11 +34,11 @@ export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPer
     .filter(Boolean)
     .join(' · ')
 
-  const set = (role: TTenantRole['id'], action: TAction, scope: TScope) =>
-    setDraft((d) => ({ ...d, [role]: { ...d[role], [action]: scope } }))
+  const set = (roleId: TTenantRole['id'], action: TAction, scope: TScope) =>
+    setDraft((d) => ({ ...d, [roleId]: { ...d[roleId], [action]: scope } }))
 
   const doSave = () => {
-    if (changes.length && !save.isPending) save.mutate(draft)
+    if (changes.length && !save.isPending) save.mutate({ roles, matrix: draft })
   }
   useSaveShortcut(doSave)
 
@@ -58,9 +60,10 @@ export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPer
           }
         />
 
-        <div className="min-w-[760px] rounded-lg border">
+        <div className="rounded-lg border" style={{ minWidth: 250 + roles.length * 170 }}>
           <div
-            className={cn(MATRIX_GRID, 'sticky -top-[22px] z-[3] h-[52px] items-center rounded-t-lg border-b bg-white shadow-[0_4px_8px_-6px_rgba(0,0,0,.15)]')}
+            style={grid}
+            className={cn('grid sticky -top-[22px] z-[3] h-[52px] items-center rounded-t-lg border-b bg-white shadow-[0_4px_8px_-6px_rgba(0,0,0,.15)]')}
           >
             <div className="px-3.5 text-xs font-medium text-zinc-500">Action</div>
             {roles.map((r) => (
@@ -78,7 +81,7 @@ export function PermissionMatrix({ roles, matrix, ceilings, actionScopes }: TPer
                 {g.name}
               </div>
               {g.rows.map(({ action, desc }) => (
-                <div key={action} className={cn(MATRIX_GRID, 'h-10 items-center border-b border-line-soft last:border-b-0')}>
+                <div key={action} style={grid} className={cn('grid h-10 items-center border-b border-line-soft last:border-b-0')}>
                   <div className="flex min-w-0 flex-col gap-px px-3.5">
                     <span className="font-mono text-xs font-medium">{action}</span>
                     <span className="truncate text-[11.5px] text-zinc-400">{desc}</span>

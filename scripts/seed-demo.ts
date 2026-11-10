@@ -77,6 +77,8 @@ type TPerson = { email: string; first: string; last: string; skill?: number }
 const ADMIN: TPerson = { email: 'admin@gradebook.test', first: 'Platform', last: 'Admin' }
 const HEAD: TPerson = { email: 'head@kodlab.test', first: 'Dilnoza', last: 'Karimova' }
 const TA: TPerson = { email: 'ta@kodlab.test', first: 'Jasur', last: 'Aliyev' }
+// Kodlab's own staff role, wider than the TA: grades, corrects and closes months of JS Basics
+const SENIOR: TPerson = { email: 'senior@kodlab.test', first: 'Malika', last: 'Sobirova' }
 // skill: the student's usual score, so the month's outcomes spread over every band
 const STUDENTS: TPerson[] = [
   { email: 'ali@kodlab.test', first: 'Ali', last: 'Karimov', skill: 84 },
@@ -119,7 +121,7 @@ async function createAccount(p: TPerson): Promise<string> {
 async function main() {
   // 1. Accounts, and the platform admin
   const ids = new Map<string, string>()
-  for (const p of [ADMIN, HEAD, TA, ...STUDENTS, APPLICANT]) ids.set(p.email, await createAccount(p))
+  for (const p of [ADMIN, HEAD, TA, SENIOR, ...STUDENTS, APPLICANT]) ids.set(p.email, await createAccount(p))
   must('make platform admin', await service.from('platform_admins').insert({ id: ids.get(ADMIN.email) }))
 
   // 2. The head applies, the platform admin approves: Kodlab exists, with the head as its head
@@ -140,13 +142,25 @@ async function main() {
   const admin = await signIn(ADMIN.email)
   const tenantId = must('approve', await admin.rpc('approve_application', { p_application_id: application.id })) as string
 
-  // 3. Members (secret key until the invite flow exists): the TA and the students, accounts linked
+  // 3a. Kodlab's own role, Senior TA (secret key until roles can be created in the app). It starts
+  // as a copy of Kodlab's TA row; the head widens it in the matrix like any other change.
+  const seniorRole = must(
+    'create Senior TA role',
+    await service.from('roles').insert({ tenant_id: tenantId, kind: 'staff', name: 'Senior TA' }).select('id').single(),
+  )
+  const SENIOR_ACTIONS = ['view_sheet', 'edit_grades', 'correct_closed_grades', 'close_month', 'edit_thresholds', 'manage_lessons', 'view_audit_log', 'invite_students']
+  must('widen Senior TA', await head.rpc('save_role_permissions', {
+    p_tenant_id: tenantId,
+    p_cells: SENIOR_ACTIONS.map((action) => ({ role_id: seniorRole.id, action, scope: 'assigned_courses' })),
+  }))
+
+  // 3b. Members (secret key until the invite flow exists): the TA, the Senior TA and the students, accounts linked
   const members = must(
     'add members',
     await service
       .from('school_members')
       .insert(
-        [{ ...TA, role_id: 2 }, ...STUDENTS.map((s) => ({ ...s, role_id: 3 }))].map((p) => ({
+        [{ ...TA, role_id: 2 }, { ...SENIOR, role_id: seniorRole.id }, ...STUDENTS.map((s) => ({ ...s, role_id: 3 }))].map((p) => ({
           tenant_id: tenantId,
           role_id: p.role_id,
           user_id: ids.get(p.email),
@@ -160,8 +174,8 @@ async function main() {
   const memberId = new Map(members.map((m) => [m.email, m.id]))
 
   // 4. Two courses. Cohort 7: Mon/Wed/Fri since September, the TA's course, September and
-  // October get closed. JS Basics: Tue/Thu since October, the head's own, nothing closed yet
-  // (so "Close October" can be shown live).
+  // October get closed. JS Basics: Tue/Thu since October, the Senior TA's course, nothing closed
+  // yet (so the Senior TA can "Close October" live; the TA can't, on either course).
   const cohort = must(
     'create Cohort 7',
     await head.rpc('create_course', {
@@ -181,7 +195,7 @@ async function main() {
     'enrol',
     await service.from('course_members').insert([
       ...enrol(cohort, [TA.email, ...STUDENTS.map((s) => s.email)]),
-      ...enrol(basics, STUDENTS.slice(0, 6).map((s) => s.email)), // Ali is in both
+      ...enrol(basics, [SENIOR.email, ...STUDENTS.slice(0, 6).map((s) => s.email)]), // Ali is in both
     ]),
   )
 
@@ -196,7 +210,7 @@ async function main() {
   }
 
   // 6. Grades for every lesson up to today, one save per lesson as on the sheet. The TA grades
-  // Cohort 7, the head grades JS Basics. About 1 cell in 20 stays empty (not graded).
+  // Cohort 7, the Senior TA grades JS Basics. About 1 cell in 20 stays empty (not graded).
   const rnd = prng(7)
   async function grade(client: SupabaseClient, courseId: string, students: TPerson[]) {
     const lessons = must('read lessons', await client.from('lessons').select('id, lesson_date').eq('course_id', courseId).lte('lesson_date', TODAY))
@@ -214,7 +228,7 @@ async function main() {
   }
   const ta = await signIn(TA.email)
   const cohortLessons = await grade(ta, cohort, STUDENTS)
-  await grade(head, basics, STUDENTS.slice(0, 6))
+  await grade(await signIn(SENIOR.email), basics, STUDENTS.slice(0, 6))
 
   // A few second thoughts by the TA in November, so the history popover has more than one entry
   const november = cohortLessons.filter((l) => l.lesson_date >= '2026-11-01')
@@ -246,7 +260,7 @@ async function main() {
   }))
 
   console.log(`Demo seeded. Password for every account: ${IS_LOCAL ? PASSWORD : '(DEMO_PASSWORD)'}`)
-  for (const [window, p] of [['Platform admin', ADMIN], ['Head teacher', HEAD], ['TA', TA], ['Student', STUDENTS[0]], ['Applicant', APPLICANT]] as const) {
+  for (const [window, p] of [['Platform admin', ADMIN], ['Head teacher', HEAD], ['TA', TA], ['Senior TA', SENIOR], ['Student', STUDENTS[0]], ['Applicant', APPLICANT]] as const) {
     console.log(`  ${window.padEnd(15)} ${p.email}`)
   }
 }
