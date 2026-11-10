@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutationState } from '@tanstack/react-query'
 import { saveGradesKey, useSaveGrades } from '@/features/grading'
-import { errorMessage } from '@/shared/api'
+import { AppError, errorMessage } from '@/shared/api'
 import type { TGradeChange, TPeriod, TSheetData } from '@/shared/types'
 import { gradeKey } from '@/shared/utils'
 import type { TSaveFailure } from './types'
@@ -40,8 +40,16 @@ export function useGradeSaving(sheet: TSheetData, period: TPeriod, canEdit: bool
     })
     save.mutate(changes, {
       onError: (err) => {
-        setFailed((f) => new Set([...f, ...keys]))
-        setFailure({ changes, title: 'Save failed', detail: describe(changes, errorMessage(err)) })
+        // Forbidden: the head changed this role's permissions. The app re-reads them (useRecheckOnForbidden),
+        // so the cells lock by themselves; a Retry would only be refused again. The edit is undone, not
+        // pending, so the cells aren't marked as "not saved".
+        const forbidden = err instanceof AppError && err.code === 'forbidden'
+        if (!forbidden) setFailed((f) => new Set([...f, ...keys]))
+        setFailure(
+          forbidden
+            ? { changes, title: 'Your permissions changed', detail: describe(changes, 'You can no longer edit these grades.'), canRetry: false }
+            : { changes, title: 'Save failed', detail: describe(changes, errorMessage(err)), canRetry: true },
+        )
       },
     })
   }

@@ -43,10 +43,13 @@ async function fetchPermissions(tenantId: string) {
   return { roles, matrix, ceilings, actionScopes }
 }
 
+/** Every school's matrix: invalidate this to re-read the viewer's permissions */
+export const PERMISSIONS_KEY = ['permissions'] as const
+
 export const permissionsQueries = {
   matrix: (tenantId: string) =>
     queryOptions({
-      queryKey: ['permissions', tenantId],
+      queryKey: [...PERMISSIONS_KEY, tenantId],
       queryFn: () => fetchPermissions(tenantId),
       // The head may change the matrix while others have the app open: pick it up on return to the
       // window (the database is the real check either way)

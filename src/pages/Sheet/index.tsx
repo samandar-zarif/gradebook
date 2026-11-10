@@ -1,10 +1,14 @@
 import { useParams } from 'react-router-dom'
 import { useBands, useSheet } from '@/features/grading'
-import { SheetSkeleton, SheetView } from './components'
+import { NoAccess, SheetSkeleton, SheetView } from './components'
+import { useSheetAccess } from './hooks'
 import type { TSheetLoaderProps } from './types'
 
 export default function Sheet() {
   const { courseId = '' } = useParams()
+  const access = useSheetAccess(courseId)
+  if (access === 'loading') return <SheetSkeleton />
+  if (access === 'none') return <NoAccess />
   return <SheetLoader key={courseId} courseId={courseId} />
 }
 

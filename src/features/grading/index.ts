@@ -11,6 +11,7 @@ export {
   useSaveGrades,
   useSheet,
 } from './hooks'
+export { gradingQueries } from './api'
 export { bandSchema, bandsFormSchema, type TBandsForm } from './schemas'
 export type { THistoryEntry, TOutcomeCounts } from './types'
 export { bandFor, findBandIssues, formatRange, gradedLessonIds, lessonsOf, type TBandIssue } from './utils'
