@@ -239,6 +239,15 @@ async function main() {
     }))
   }
 
+  // The head re-enters four of this month's Cohort 7 grades (the two latest lessons, two students),
+  // so those cells are the head's: with the TA's edit_grades on Own, exactly these lock for him
+  for (const l of november.slice(-2)) {
+    must('head enters grades', await head.rpc('save_grades', {
+      p_course_id: cohort,
+      p_cells: STUDENTS.slice(2, 4).map((s) => ({ lesson_id: l.id, member_id: memberId.get(s.email), score: 70 + Math.round(rnd() * 25) })),
+    }))
+  }
+
   // 7. The head closes September and October of Cohort 7: frozen, bands copied, outcomes stored
   for (const month of ['2026-09-01', '2026-10-01']) {
     must(`close ${month}`, await head.rpc('close_month', { p_course_id: cohort, p_month: month }))

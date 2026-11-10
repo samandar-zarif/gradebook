@@ -39,7 +39,7 @@ export const SCOPES: { id: TScope; label: string; desc: string; cell: string; sw
   { id: 'none', label: 'None', desc: 'Action hidden for this role', cell: 'bg-surface text-zinc-400', swatch: 'bg-surface border border-[#ececef]' },
   { id: 'own', label: 'Own', desc: 'Only records about themselves', cell: 'bg-brand-50 text-brand-500', swatch: 'bg-brand-50' },
   { id: 'assigned_courses', label: 'Assigned courses', desc: 'Courses they are staffed on', cell: 'bg-brand-200 text-brand-700', swatch: 'bg-brand-200' },
-  { id: 'tenant', label: 'Tenant', desc: 'Every course in the academy', cell: 'bg-brand-300 text-brand-800', swatch: 'bg-brand-300' },
+  { id: 'tenant', label: 'Whole school', desc: 'Every course in the school', cell: 'bg-brand-300 text-brand-800', swatch: 'bg-brand-300' },
 ]
 /** What "Own" links to on each action that offers it (mirrors the database's owner per action) */
 export const OWN_MEANING: Partial<Record<TAction, string>> = {

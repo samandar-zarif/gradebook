@@ -40,7 +40,7 @@ export function Sidebar() {
       {!isAdmin && (
         <div className="flex flex-col gap-px px-2 pt-2">
           <div className="flex justify-between px-2 pb-1.5 text-[11px] font-medium text-zinc-400">
-            <span>{role.key === 'ta' ? 'Assigned courses' : 'Courses'}</span>
+            <span>Courses</span>
             <span>{courses.length}</span>
           </div>
           {courses.map((c) => (

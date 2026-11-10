@@ -16,7 +16,10 @@ export function HistoryList({ lessonId, studentId }: THistoryListProps) {
             {e.reason && <span className="rounded border border-[#fde68a] bg-[#fffbeb] px-1 text-[10.5px] text-[#b45309]">Correction</span>}
             <span className="ml-auto text-[11.5px] text-zinc-400">{when(e.at)}</span>
           </div>
-          <div className="text-[11.5px] text-zinc-500">{e.by}</div>
+          <div className="text-[11.5px] text-zinc-500">
+            {e.by}
+            {e.role && <span className="text-zinc-400"> · {e.role}</span>}
+          </div>
           {e.reason && <div className="text-[12px] text-pretty text-zinc-700">“{e.reason}”</div>}
         </li>
       ))}

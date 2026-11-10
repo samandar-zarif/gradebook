@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/button'
 import { Link } from 'react-router-dom'
 import { courseSheetPath } from '@/shared/constants'
 import { useCourses } from '@/features/courses'
+import { useScope } from '@/features/permissions'
 import { useRole } from '@/shared/auth'
 import { NewCourseDialog } from './components'
 import { COLS } from './constants'
@@ -14,7 +15,8 @@ const Courses = () => {
   const [creating, setCreating] = useState(false)
   const { data: courses, isPending } = useCourses()
   const students = courses?.reduce((n, c) => n + c.studentCount, 0) ?? 0
-  const isTa = role.key === 'ta'
+  // Staff who see only their assigned courses (a role with Whole school sees every course)
+  const isTa = useScope('view_sheet') === 'assigned_courses'
   const open = courses?.find((c) => c.currentPeriod?.status === 'open')?.currentPeriod
   const periodNote = open ? `${open.label} is open` : 'No open month'
 

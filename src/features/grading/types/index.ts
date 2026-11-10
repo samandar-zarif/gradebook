@@ -8,6 +8,8 @@ export type THistoryEntry = {
   from: number | null
   to: number | null
   by: string
+  /** The editor's current role name ("Head teacher", "TA", a school's own role); null when not visible */
+  role: string | null
   at: string
   reason: string | null
 }
