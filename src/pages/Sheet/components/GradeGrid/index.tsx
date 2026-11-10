@@ -19,6 +19,8 @@ export function GradeGrid(props: TGradeGridProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [sel, setSel] = useState<TSel>({ anchor: { r: 0, c: initialCol }, focus: { r: 0, c: initialCol } })
   const [editing, setEditing] = useState<TEditing | null>(null)
+  // The edit last committed: a mouse-down on another cell and the input's blur both commit the same edit
+  const committed = useRef<TEditing | null>(null)
   const [pasted, setPasted] = useState<TPasted | null>(null)
   const dragging = useRef(false)
   const { rowV, colV, vRows, vColItems, vCols, leftPad, rightPad } = useGridVirtual(scrollRef, rows.length, lessons.length, colWidth, initialCol)
@@ -55,7 +57,8 @@ export function GradeGrid(props: TGradeGridProps) {
   }
 
   const commitEdit = (move?: TPos) => {
-    if (editing) {
+    if (editing && committed.current !== editing) {
+      committed.current = editing
       const v = parseScore(editing.draft)
       if (v !== undefined && v !== valueAt(editing.r, editing.c)) {
         onCommit([{ studentId: rows[editing.r].student.id, lessonId: lessons[editing.c].id, value: v }])
@@ -186,6 +189,7 @@ export function GradeGrid(props: TGradeGridProps) {
         {presence && presenceRow >= 0 && presenceCol >= 0 && <PresenceCursor name={presence.name} box={box(presenceRow, presenceCol)} />}
         {editing && (
           <CellEditor
+            key={`${editing.r}:${editing.c}`}
             editing={editing}
             box={box(editing.r, editing.c)}
             onDraft={(draft) => setEditing({ ...editing, draft })}
