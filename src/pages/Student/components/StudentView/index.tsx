@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, LogOut } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
-import { useRole } from '@/shared/auth'
+import { useAuth, useRole } from '@/shared/auth'
 import { cn } from '@/shared/lib/cn'
 import { gradeKey } from '@/shared/utils'
 import { lessonsOf } from '@/features/grading'
@@ -12,6 +12,7 @@ import type { TStudentViewProps } from './types'
 
 export function StudentView({ sheet, bands, studentId, courses, onCourse }: TStudentViewProps) {
   const { role } = useRole()
+  const { signOut } = useAuth()
   const firstName = role.user.name.split(' ')[0]
   const [periodId, setPeriodId] = useState(() => (sheet.periods.find((p) => p.status === 'open') ?? sheet.periods[0]).id)
   const period = sheet.periods.find((p) => p.id === periodId)!
@@ -29,7 +30,20 @@ export function StudentView({ sheet, bands, studentId, courses, onCourse }: TStu
               {greeting()}, {firstName}
             </div>
           </div>
-          <span className="grid size-10 place-items-center rounded-full bg-zinc-200 text-[13px] font-semibold text-zinc-700">{role.user.initials}</span>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="Account"
+              className="grid size-10 place-items-center rounded-full bg-zinc-200 text-[13px] font-semibold text-zinc-700"
+            >
+              {role.user.initials}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={signOut}>
+                <LogOut />
+                Sign out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger disabled={courses.length < 2} className="flex h-11 items-center gap-2.5 rounded-[10px] border bg-white px-3.5 text-left">
