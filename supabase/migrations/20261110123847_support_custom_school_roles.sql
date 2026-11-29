@@ -1,4 +1,4 @@
--- Custom roles per school (e.g. Kodlab's "Senior TA").
+-- Custom roles per school (e.g. Test School's "Senior TA").
 --
 -- roles already allowed a tenant_id (a school's own staff or student role), and has_permission
 -- already works by role id and role kind, so a custom role is checked like any other. Three things
@@ -49,7 +49,7 @@ create trigger roles_create_custom_role_permissions
 
 
 -- --- 3. A school's custom role stays in that school -----------------------------------------
--- A member of Kodlab with Bilim's "Senior TA" would get Bilim's matrix row, and a matrix row
+-- A member of Test School with Bilim's "Senior TA" would get Bilim's matrix row, and a matrix row
 -- for another school's role would be meaningless. Both tables keep role_id as a plain foreign
 -- key (platform roles have no tenant), so this trigger checks the pair instead.
 create or replace function public.check_role_belongs_to_school()

@@ -85,7 +85,7 @@ async function one<T>(q: PromiseLike<{ data: T | null; error: unknown }>, what: 
 }
 
 async function ids() {
-  const tenant = await one(service.from('tenants').select('id').eq('name', 'Kodlab').single(), 'Kodlab')
+  const tenant = await one(service.from('tenants').select('id').eq('name', 'Test School').single(), 'Test School')
   const course = (name: string) => one(service.from('courses').select('id').eq('tenant_id', tenant.id).eq('name', name).single(), name)
   const member = (email: string) => one(service.from('school_members').select('id, role_id').eq('email', email).single(), email)
   const cohort = (await course('Frontend Cohort 7')).id
@@ -101,8 +101,8 @@ async function ids() {
   const basicsLesson = await one(service.from('lessons').select('*').eq('course_id', basics).lte('lesson_date', today).limit(1).single(), 'a Basics lesson')
   return {
     tenant: tenant.id, cohort, basics, openLesson, closedLesson, basicsLesson,
-    head: await member('head@kodlab.test'), ta: await member('ta@kodlab.test'), senior: await member('senior@kodlab.test'),
-    ali: await member('ali@kodlab.test'), kamola: await member('kamola@kodlab.test'), vali: await member('vali@kodlab.test'),
+    head: await member('head@testschool.test'), ta: await member('ta@testschool.test'), senior: await member('senior@testschool.test'),
+    ali: await member('ali@testschool.test'), kamola: await member('kamola@testschool.test'), vali: await member('vali@testschool.test'),
   }
 }
 
@@ -125,7 +125,7 @@ async function outsiders(x: TIds) {
 
   const stranger = await signIn('nodira@ilmhub.test') // a signed-up applicant, no school yet
   for (const table of ['grades', 'school_members', 'tenants', 'courses', 'lessons', 'grade_history'] as const) {
-    await attempt('applicant', `reads Kodlab's ${table}`, () => noRows(stranger.from(table).select('*')))
+    await attempt('applicant', `reads Test School's ${table}`, () => noRows(stranger.from(table).select('*')))
   }
   await attempt('applicant', 'reads course summaries', () => noRows(stranger.rpc('course_summaries')))
   await attempt('applicant', 'saves a grade in Cohort 7', () => refused(stranger.rpc('save_grades', { p_course_id: x.cohort, p_cells: cell(x.openLesson.id, x.ali.id, 1) })))
@@ -149,7 +149,7 @@ async function outsiders(x: TIds) {
 // --- 2. The student: only their own grades ---------------------------------------------------
 
 async function student(x: TIds) {
-  const ali = await signIn('ali@kodlab.test')
+  const ali = await signIn('ali@testschool.test')
   await attempt('student', "reads classmates' grades", () => noRows(ali.from('grades').select('*').neq('member_id', x.ali.id)))
   await attempt('student', "reads classmates' monthly results", () => noRows(ali.from('month_outcomes').select('*').neq('member_id', x.ali.id)))
   await attempt('student', 'reads who else is in the course', () => noRows(ali.from('course_members').select('*').neq('member_id', x.ali.id)))
@@ -176,7 +176,7 @@ async function student(x: TIds) {
 // --- 3. The TA: their course only, and only what the matrix allows ---------------------------
 
 async function ta(x: TIds) {
-  const jasur = await signIn('ta@kodlab.test')
+  const jasur = await signIn('ta@testschool.test')
   await attempt('TA', 'reads grades of a course he is not on', () => noRows(jasur.from('grades').select('*').eq('course_id', x.basics)))
   await attempt('TA', 'reads that course itself', () => noRows(jasur.from('courses').select('*').eq('id', x.basics)))
   await attempt('TA', 'saves a grade in that course', () => refused(jasur.rpc('save_grades', { p_course_id: x.basics, p_cells: cell(x.basicsLesson.id, x.ali.id, 1) })))
@@ -211,7 +211,7 @@ async function narrowed(x: TIds) {
   const grades = (await service.from('grades').select('*').eq('lesson_id', x.openLesson.id)).data ?? []
   const history = (await service.from('grade_history').select('id').eq('lesson_id', x.openLesson.id)).data ?? []
   try {
-    const jasur = await signIn('ta@kodlab.test')
+    const jasur = await signIn('ta@testschool.test')
     await attempt('TA, no edits', 'saves a grade', () => refused(jasur.rpc('save_grades', { p_course_id: x.cohort, p_cells: cell(x.openLesson.id, x.kamola.id, 1) })))
     await attempt('TA, no edits', `deletes a graded lesson (${grades.length} grades)`, () =>
       unchanged(jasur.from('lessons').delete().eq('id', x.openLesson.id), async () =>
@@ -231,7 +231,7 @@ async function narrowed(x: TIds) {
   // The TA is taken off Cohort 7 (but stays in the school)
   await service.from('course_members').update({ removed_at: new Date().toISOString() }).eq('course_id', x.cohort).eq('member_id', x.ta.id)
   try {
-    const jasur = await signIn('ta@kodlab.test')
+    const jasur = await signIn('ta@testschool.test')
     await attempt('TA, removed', 'reads the grades of his old course', () => noRows(jasur.from('grades').select('*').eq('course_id', x.cohort)))
     await attempt('TA, removed', 'saves a grade there', () => refused(jasur.rpc('save_grades', { p_course_id: x.cohort, p_cells: cell(x.openLesson.id, x.kamola.id, 1) })))
     await attempt('TA, removed', 'reads its lessons', () => noRows(jasur.from('lessons').select('id').eq('course_id', x.cohort)))
@@ -243,7 +243,7 @@ async function narrowed(x: TIds) {
   // A student is removed from the school
   await service.from('school_members').update({ removed_at: new Date().toISOString() }).eq('id', x.vali.id)
   try {
-    const vali = await signIn('vali@kodlab.test')
+    const vali = await signIn('vali@testschool.test')
     await attempt('student, gone', 'reads his old grades', () => noRows(vali.from('grades').select('*')))
     await attempt('student, gone', 'reads the school', () => noRows(vali.from('tenants').select('*')))
     await attempt('student, gone', 'reads the courses', () => noRows(vali.from('courses').select('*')))
@@ -255,14 +255,14 @@ async function narrowed(x: TIds) {
 // --- 5. The Senior TA, the head, the platform admin -------------------------------------------
 
 async function staffAndHead(x: TIds) {
-  const malika = await signIn('senior@kodlab.test')
+  const malika = await signIn('senior@testschool.test')
   await attempt('Senior TA', 'closes a month of a course she is not on', () =>
     refused(malika.rpc('close_month', { p_course_id: x.cohort, p_month: x.openLesson.lesson_date.slice(0, 8) + '01' })))
   await attempt('Senior TA', 'reads grades of that course', () => noRows(malika.from('grades').select('*').eq('course_id', x.cohort)))
   await attempt('Senior TA', 'saves the matrix', () =>
     refused(malika.rpc('save_role_permissions', { p_tenant_id: x.tenant, p_cells: [{ role_id: x.senior.role_id, action: 'edit_grades', scope: 'tenant' }] })))
 
-  const head = await signIn('head@kodlab.test')
+  const head = await signIn('head@testschool.test')
   await attempt('head', 'gives the TA more than the ceiling', () =>
     refused(head.rpc('save_role_permissions', { p_tenant_id: x.tenant, p_cells: [{ role_id: x.ta.role_id, action: 'edit_thresholds', scope: 'tenant' }] })))
   await attempt('head', 'gives the TA more than the ceiling, directly', () =>
@@ -292,19 +292,19 @@ async function intruder(x: TIds) {
   try {
     const ivan = await signIn(email)
     for (const table of ['tenants', 'courses', 'grades', 'school_members', 'lessons', 'role_permissions', 'roles'] as const) {
-      await attempt('other school', `reads Kodlab's ${table}`, () =>
+      await attempt('other school', `reads Test School's ${table}`, () =>
         noRows(ivan.from(table).select('*').eq(table === 'tenants' ? 'id' : 'tenant_id', x.tenant)))
     }
-    await attempt('other school', 'saves a grade in Kodlab', () => refused(ivan.rpc('save_grades', { p_course_id: x.cohort, p_cells: cell(x.openLesson.id, x.ali.id, 1) })))
-    await attempt('other school', "closes Kodlab's month", () => refused(ivan.rpc('close_month', { p_course_id: x.cohort, p_month: x.openLesson.lesson_date.slice(0, 8) + '01' })))
-    await attempt('other school', "saves Kodlab's matrix", () =>
+    await attempt('other school', 'saves a grade in Test School', () => refused(ivan.rpc('save_grades', { p_course_id: x.cohort, p_cells: cell(x.openLesson.id, x.ali.id, 1) })))
+    await attempt('other school', "closes Test School's month", () => refused(ivan.rpc('close_month', { p_course_id: x.cohort, p_month: x.openLesson.lesson_date.slice(0, 8) + '01' })))
+    await attempt('other school', "saves Test School's matrix", () =>
       refused(ivan.rpc('save_role_permissions', { p_tenant_id: x.tenant, p_cells: [{ role_id: x.ta.role_id, action: 'close_month', scope: 'assigned_courses' }] })))
-    await attempt('other school', 'creates a course in Kodlab', () =>
+    await attempt('other school', 'creates a course in Test School', () =>
       refused(ivan.rpc('create_course', { p_tenant_id: x.tenant, p_name: 'Mine', p_starts_on: '2027-01-01', p_ends_on: '2027-01-31' })))
-    await attempt('other school', "replaces Kodlab's bands", () =>
+    await attempt('other school', "replaces Test School's bands", () =>
       refused(ivan.rpc('replace_threshold_rules', { p_course_id: x.cohort, p_bands: [{ kind: 'gift', min: 0, max: 100, label: '' }] })))
-    await attempt('other school', 'adds a lesson to Kodlab', () => refused(ivan.from('lessons').insert({ tenant_id: x.tenant, course_id: x.cohort, lesson_date: '2026-12-30' })))
-    await attempt('other school', "gives his member Kodlab's Senior TA role", () =>
+    await attempt('other school', 'adds a lesson to Test School', () => refused(ivan.from('lessons').insert({ tenant_id: x.tenant, course_id: x.cohort, lesson_date: '2026-12-30' })))
+    await attempt('other school', "gives his member Test School's Senior TA role", () =>
       refused(service.from('school_members').insert({ tenant_id: school.id, role_id: x.senior.role_id, email: 'x@intruder.test', first_name: 'X', last_name: 'Y' })))
   } finally {
     await service.from('tenants').delete().eq('id', school.id)

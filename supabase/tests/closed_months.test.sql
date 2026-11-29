@@ -2,20 +2,20 @@ begin;
 
 select plan(8);
 
--- Kodlab, Cohort 7: a TA with manage_lessons (default: assigned_courses).
+-- Test School, Cohort 7: a TA with manage_lessons (default: assigned_courses).
 -- October 2026 is closed (a row in closed_months); November is open (no row).
 -- Every check below runs as the TA, who may manage these lessons, so only the
 -- closed-month trigger can stop them.
 
 -- --- Setup (as owner) --------
 insert into auth.users (id, email) values
-    ('00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz');
+    ('00000000-0000-0000-0000-000000000002', 'ta@testschool.example');
 
 insert into public.tenants (id, name, website) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz');
+    ('aaaaaaaa-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example');
 
 insert into public.school_members (id, tenant_id, role_id, user_id, email, first_name, last_name) values
-    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz', 'Jasur', 'Aliyev');
+    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@testschool.example', 'Jasur', 'Aliyev');
 
 insert into public.courses (id, tenant_id, name, starts_on, ends_on) values
     ('c0000000-0000-0000-0000-000000000007', 'aaaaaaaa-0000-0000-0000-000000000001', 'Cohort 7', '2026-10-01', '2026-12-31');

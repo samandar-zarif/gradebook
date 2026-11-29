@@ -15,7 +15,7 @@ set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}'
 
 select throws_ok(
     $$ insert into public.school_applications (school_name, website, size, courses, notes, status)
-    values ('Kodlab', 'https://kodlab.uz', '51-200', 'Frontend development courses', 'notes', 'approved') $$,
+    values ('Test School', 'https://testschool.example', '51-200', 'Frontend development courses', 'notes', 'approved') $$,
     '42501', null,
     'applicant cannot set status field in insert'
 );
@@ -24,7 +24,7 @@ select throws_ok(
 select lives_ok(
     $$
     insert into public.school_applications (school_name, website, size, courses, notes)
-    values ('Kodlab', 'https://kodlab.uz', '51-200', 'Frontend development courses', 'notes');
+    values ('Test School', 'https://testschool.example', '51-200', 'Frontend development courses', 'notes');
     $$,
     'applicant can insert their own application'
 );
@@ -39,13 +39,13 @@ select is(
 
 -- --- 4. A submitted (pending) application is locked ---
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}';
-update public.school_applications set school_name = 'Kodlab changed name'
+update public.school_applications set school_name = 'Test School changed name'
 where applicant_id = '00000000-0000-0000-0000-000000000001';  -- RLS hides the row: 0 rows, no error
 
 select is(
     (select school_name from public.school_applications
     where applicant_id = '00000000-0000-0000-0000-000000000001'),
-    'Kodlab',
+    'Test School',
     'applicant cannot edit a pending application'
 );
 

@@ -132,7 +132,7 @@ No separate audit-log page in the MVP: the per-cell history popover is enough.
 - Course links for staff and students are one table: `course_members (tenant_id, course_id, member_id, removed_at)` (staffing for a TA, enrolment for a student), replacing `course_staff` and `enrollments`. Composite foreign keys on `(tenant_id, course_id)` and `(tenant_id, member_id)` make a cross-school link impossible. The × on a course chip sets `removed_at`; the row stays for the student's grade history, and re-adding clears it.
 - Invite tokens live in their own `invites` table (RLS on, no policies; only Edge Functions touch it), never on the member row.
 - Platform admins are a separate `platform_admins (user_id)` table (RLS on, no policies), read only through an `is_platform_admin()` definer function.
-- Permission checks use the caller's membership **in the school that owns the course**, so schools never mix. Example: Dilnoza is head teacher of Kodlab and a student in Teacher Academy (two `school_members` rows, one login).
+- Permission checks use the caller's membership **in the school that owns the course**, so schools never mix. Example: Dilnoza is head teacher of Test School and a student in Teacher Academy (two `school_members` rows, one login).
 - `school_applications` (applicant, the five form fields, status pending/approved/rejected, rejection reason).
 - The UI shows a school switcher only when the person belongs to more than one school.
 

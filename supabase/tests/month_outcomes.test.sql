@@ -2,7 +2,7 @@ begin;
 
 select plan(18);
 
--- Kodlab, Cohort 7, default bands (gift 90-100, none 70-89, warning 50-69, penalty 0-49).
+-- Test School, Cohort 7, default bands (gift 90-100, none 70-89, warning 50-69, penalty 0-49).
 -- The head closes October. People: the head, a TA, and students Ali, Sara, Vali (nothing graded)
 -- and Bob (removed from the course).
 -- October lessons: L1 (20 Oct, ×1), L2 (27 Oct, ×1), L3 (29 Oct, ×2). November: L4 (3 Nov).
@@ -17,23 +17,23 @@ select plan(18);
 
 -- --- Setup (as owner) --------
 insert into auth.users (id, email) values
-    ('00000000-0000-0000-0000-000000000001', 'head@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000003', 'ali@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000004', 'sara@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000005', 'vali@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000006', 'bob@kodlab.uz');
+    ('00000000-0000-0000-0000-000000000001', 'head@testschool.example'),
+    ('00000000-0000-0000-0000-000000000002', 'ta@testschool.example'),
+    ('00000000-0000-0000-0000-000000000003', 'ali@testschool.example'),
+    ('00000000-0000-0000-0000-000000000004', 'sara@testschool.example'),
+    ('00000000-0000-0000-0000-000000000005', 'vali@testschool.example'),
+    ('00000000-0000-0000-0000-000000000006', 'bob@testschool.example');
 
 insert into public.tenants (id, name, website) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz');
+    ('aaaaaaaa-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example');
 
 insert into public.school_members (id, tenant_id, role_id, user_id, email, first_name, last_name) values
-    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@kodlab.uz', 'Aziza', 'Karimova'),
-    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz', 'Jasur', 'Aliyev'),
-    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000003', 'ali@kodlab.uz', 'Ali', 'Karimov'),
-    ('d0000000-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000004', 'sara@kodlab.uz', 'Sara', 'Nazarova'),
-    ('d0000000-0000-0000-0000-000000000005', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000005', 'vali@kodlab.uz', 'Vali', 'Toshev'),
-    ('d0000000-0000-0000-0000-000000000006', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000006', 'bob@kodlab.uz', 'Bob', 'Rahimov');
+    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@testschool.example', 'Aziza', 'Karimova'),
+    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@testschool.example', 'Jasur', 'Aliyev'),
+    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000003', 'ali@testschool.example', 'Ali', 'Karimov'),
+    ('d0000000-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000004', 'sara@testschool.example', 'Sara', 'Nazarova'),
+    ('d0000000-0000-0000-0000-000000000005', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000005', 'vali@testschool.example', 'Vali', 'Toshev'),
+    ('d0000000-0000-0000-0000-000000000006', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000006', 'bob@testschool.example', 'Bob', 'Rahimov');
 
 insert into public.courses (id, tenant_id, name, starts_on, ends_on) values
     ('c0000000-0000-0000-0000-000000000007', 'aaaaaaaa-0000-0000-0000-000000000001', 'Cohort 7', '2026-10-01', '2026-12-31');

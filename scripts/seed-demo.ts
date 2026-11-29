@@ -75,22 +75,22 @@ const TODAY = new Date().toISOString().slice(0, 10)
 type TPerson = { email: string; first: string; last: string; skill?: number }
 
 const ADMIN: TPerson = { email: 'admin@gradebook.test', first: 'Platform', last: 'Admin' }
-const HEAD: TPerson = { email: 'head@kodlab.test', first: 'Dilnoza', last: 'Karimova' }
-const TA: TPerson = { email: 'ta@kodlab.test', first: 'Jasur', last: 'Aliyev' }
-// Kodlab's own staff role, wider than the TA: grades, corrects and closes months of JS Basics
-const SENIOR: TPerson = { email: 'senior@kodlab.test', first: 'Malika', last: 'Sobirova' }
+const HEAD: TPerson = { email: 'head@testschool.test', first: 'Dilnoza', last: 'Karimova' }
+const TA: TPerson = { email: 'ta@testschool.test', first: 'Jasur', last: 'Aliyev' }
+// Test School's own staff role, wider than the TA: grades, corrects and closes months of JS Basics
+const SENIOR: TPerson = { email: 'senior@testschool.test', first: 'Malika', last: 'Sobirova' }
 // skill: the student's usual score, so the month's outcomes spread over every band
 const STUDENTS: TPerson[] = [
-  { email: 'ali@kodlab.test', first: 'Ali', last: 'Karimov', skill: 84 },
-  { email: 'sara@kodlab.test', first: 'Sara', last: 'Nazarova', skill: 93 },
-  { email: 'vali@kodlab.test', first: 'Vali', last: 'Toshev', skill: 58 },
-  { email: 'madina@kodlab.test', first: 'Madina', last: 'Yusupova', skill: 88 },
-  { email: 'bekzod@kodlab.test', first: 'Bekzod', last: 'Rahimov', skill: 71 },
-  { email: 'nilufar@kodlab.test', first: 'Nilufar', last: 'Saidova', skill: 96 },
-  { email: 'sardor@kodlab.test', first: 'Sardor', last: 'Ergashev', skill: 45 },
-  { email: 'kamola@kodlab.test', first: 'Kamola', last: 'Usmonova', skill: 79 },
-  { email: 'otabek@kodlab.test', first: 'Otabek', last: 'Mirzayev', skill: 66 },
-  { email: 'zarina@kodlab.test', first: 'Zarina', last: 'Abdullayeva', skill: 90 },
+  { email: 'ali@testschool.test', first: 'Ali', last: 'Karimov', skill: 84 },
+  { email: 'sara@testschool.test', first: 'Sara', last: 'Nazarova', skill: 93 },
+  { email: 'vali@testschool.test', first: 'Vali', last: 'Toshev', skill: 58 },
+  { email: 'madina@testschool.test', first: 'Madina', last: 'Yusupova', skill: 88 },
+  { email: 'bekzod@testschool.test', first: 'Bekzod', last: 'Rahimov', skill: 71 },
+  { email: 'nilufar@testschool.test', first: 'Nilufar', last: 'Saidova', skill: 96 },
+  { email: 'sardor@testschool.test', first: 'Sardor', last: 'Ergashev', skill: 45 },
+  { email: 'kamola@testschool.test', first: 'Kamola', last: 'Usmonova', skill: 79 },
+  { email: 'otabek@testschool.test', first: 'Otabek', last: 'Mirzayev', skill: 66 },
+  { email: 'zarina@testschool.test', first: 'Zarina', last: 'Abdullayeva', skill: 90 },
 ]
 
 // Applies for a second school and waits: the platform admin's window approves it live
@@ -124,15 +124,15 @@ async function main() {
   for (const p of [ADMIN, HEAD, TA, SENIOR, ...STUDENTS, APPLICANT]) ids.set(p.email, await createAccount(p))
   must('make platform admin', await service.from('platform_admins').insert({ id: ids.get(ADMIN.email) }))
 
-  // 2. The head applies, the platform admin approves: Kodlab exists, with the head as its head
+  // 2. The head applies, the platform admin approves: Test School exists, with the head as its head
   const head = await signIn(HEAD.email)
   const application = must(
     'apply',
     await head
       .from('school_applications')
       .insert({
-        school_name: 'Kodlab',
-        website: 'https://kodlab.test',
+        school_name: 'Test School',
+        website: 'https://testschool.test',
         size: '51-200',
         courses: 'Frontend bootcamp cohorts and a JavaScript basics evening course.',
       })
@@ -142,8 +142,8 @@ async function main() {
   const admin = await signIn(ADMIN.email)
   const tenantId = must('approve', await admin.rpc('approve_application', { p_application_id: application.id })) as string
 
-  // 3a. Kodlab's own role, Senior TA (secret key until roles can be created in the app). It starts
-  // as a copy of Kodlab's TA row; the head widens it in the matrix like any other change.
+  // 3a. Test School's own role, Senior TA (secret key until roles can be created in the app). It starts
+  // as a copy of Test School's TA row; the head widens it in the matrix like any other change.
   const seniorRole = must(
     'create Senior TA role',
     await service.from('roles').insert({ tenant_id: tenantId, kind: 'staff', name: 'Senior TA' }).select('id').single(),

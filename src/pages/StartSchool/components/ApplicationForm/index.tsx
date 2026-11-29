@@ -30,7 +30,7 @@ export function ApplicationForm({ application: a }: TApplicationFormProps) {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="website">Website or social page</Label>
-        <Input id="website" placeholder="kodlab.uz" aria-invalid={!!errors.website} {...form.register('website')} />
+        <Input id="website" placeholder="yourschool.com" aria-invalid={!!errors.website} {...form.register('website')} />
         {field('website')}
       </div>
       <fieldset className="flex flex-col gap-1.5">

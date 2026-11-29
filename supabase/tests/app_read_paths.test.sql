@@ -2,17 +2,17 @@ begin;
 
 select plan(15);
 
--- Kodlab: the head, a TA on Course A, students Ali and Sara (Course A) and Vali (Course B only).
+-- Test School: the head, a TA on Course A, students Ali and Sara (Course A) and Vali (Course B only).
 -- Bilim: another school, with its head and Course C. Plus a platform admin and one applicant.
 -- Course A runs across today, so its current month is today's month.
 
 -- --- Setup (as owner) --------
 insert into auth.users (id, email) values
-    ('00000000-0000-0000-0000-000000000001', 'head@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000003', 'ali@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000004', 'sara@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000005', 'vali@kodlab.uz'),
+    ('00000000-0000-0000-0000-000000000001', 'head@testschool.example'),
+    ('00000000-0000-0000-0000-000000000002', 'ta@testschool.example'),
+    ('00000000-0000-0000-0000-000000000003', 'ali@testschool.example'),
+    ('00000000-0000-0000-0000-000000000004', 'sara@testschool.example'),
+    ('00000000-0000-0000-0000-000000000005', 'vali@testschool.example'),
     ('00000000-0000-0000-0000-000000000006', 'head@bilim.uz'),
     ('00000000-0000-0000-0000-000000000007', 'admin@gradebook.uz'),
     ('00000000-0000-0000-0000-000000000008', 'new@school.uz');
@@ -21,15 +21,15 @@ update public.profiles set first_name = 'Nodira', last_name = 'Qosimova' where i
 insert into public.platform_admins (id) values ('00000000-0000-0000-0000-000000000007');
 
 insert into public.tenants (id, name, website) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz'),
+    ('aaaaaaaa-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example'),
     ('aaaaaaaa-0000-0000-0000-000000000002', 'Bilim', 'https://bilim.uz');
 
 insert into public.school_members (id, tenant_id, role_id, user_id, email, first_name, last_name) values
-    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@kodlab.uz', 'Aziza', 'Karimova'),
-    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz', 'Jasur', 'Aliyev'),
-    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000003', 'ali@kodlab.uz', 'Ali', 'Karimov'),
-    ('d0000000-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000004', 'sara@kodlab.uz', 'Sara', 'Nazarova'),
-    ('d0000000-0000-0000-0000-000000000005', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000005', 'vali@kodlab.uz', 'Vali', 'Toshev'),
+    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@testschool.example', 'Aziza', 'Karimova'),
+    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@testschool.example', 'Jasur', 'Aliyev'),
+    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000003', 'ali@testschool.example', 'Ali', 'Karimov'),
+    ('d0000000-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000004', 'sara@testschool.example', 'Sara', 'Nazarova'),
+    ('d0000000-0000-0000-0000-000000000005', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000005', 'vali@testschool.example', 'Vali', 'Toshev'),
     ('d0000000-0000-0000-0000-000000000006', 'aaaaaaaa-0000-0000-0000-000000000002', 1, '00000000-0000-0000-0000-000000000006', 'head@bilim.uz', 'Nodir', 'Saidov');
 
 insert into public.courses (id, tenant_id, name, starts_on, ends_on) values
@@ -70,7 +70,7 @@ set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000006"}'
 select is(
     (select array_agg(first_name order by first_name) from public.school_members),
     array['Nodir'],
-    'another school''s head sees nobody in Kodlab'
+    'another school''s head sees nobody in Test School'
 );
 
 -- --- 4-8. course_summaries: the Courses page ---
@@ -150,7 +150,7 @@ select throws_ok(
     $$ select public.save_role_permissions('aaaaaaaa-0000-0000-0000-000000000001',
          '[{"role_id": 2, "action": "close_month", "scope": "assigned_courses"}]') $$,
     '42501', null,
-    'another school''s head cannot save Kodlab''s matrix'
+    'another school''s head cannot save Test School''s matrix'
 );
 
 select * from finish();

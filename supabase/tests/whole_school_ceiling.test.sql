@@ -3,23 +3,23 @@ begin;
 select plan(12);
 
 -- Staff can be given Whole school (tenant) on view_sheet, view_audit_log, close_month and
--- edit_grades, and on nothing else (edit_thresholds stands for the rest). Kodlab: the head, a TA (Jasur) on Cohort 7 only, and a student (Ali)
+-- edit_grades, and on nothing else (edit_thresholds stands for the rest). Test School: the head, a TA (Jasur) on Cohort 7 only, and a student (Ali)
 -- on Cohort 8 only. Cohort 8 has one lesson today, graded by the head. Every check is from
 -- Jasur's side, on Cohort 8: the course he isn't on.
 
 -- --- Setup (as owner) --------
 insert into auth.users (id, email) values
-    ('00000000-0000-0000-0000-000000000001', 'head@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000003', 'ali@kodlab.uz');
+    ('00000000-0000-0000-0000-000000000001', 'head@testschool.example'),
+    ('00000000-0000-0000-0000-000000000002', 'ta@testschool.example'),
+    ('00000000-0000-0000-0000-000000000003', 'ali@testschool.example');
 
 insert into public.tenants (id, name, website) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz');
+    ('aaaaaaaa-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example');
 
 insert into public.school_members (id, tenant_id, role_id, user_id, email, first_name, last_name) values
-    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@kodlab.uz', 'Aziza', 'Karimova'),
-    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz', 'Jasur', 'Aliyev'),
-    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000003', 'ali@kodlab.uz', 'Ali', 'Karimov');
+    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@testschool.example', 'Aziza', 'Karimova'),
+    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@testschool.example', 'Jasur', 'Aliyev'),
+    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000003', 'ali@testschool.example', 'Ali', 'Karimov');
 
 insert into public.courses (id, tenant_id, name, starts_on, ends_on) values
     ('c0000000-0000-0000-0000-000000000007', 'aaaaaaaa-0000-0000-0000-000000000001', 'Cohort 7', '2026-01-01', '2099-12-31'),

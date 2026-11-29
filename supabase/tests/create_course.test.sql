@@ -2,22 +2,22 @@ begin;
 
 select plan(11);
 
--- Kodlab: its head and a TA. Bilim: another school with its own head.
+-- Test School: its head and a TA. Bilim: another school with its own head.
 -- Courses run 2-15 Nov 2026: two weeks, Monday 2 Nov to Sunday 15 Nov.
 
 -- --- Setup (as owner) --------
 insert into auth.users (id, email) values
-    ('00000000-0000-0000-0000-000000000001', 'head@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz'),
+    ('00000000-0000-0000-0000-000000000001', 'head@testschool.example'),
+    ('00000000-0000-0000-0000-000000000002', 'ta@testschool.example'),
     ('00000000-0000-0000-0000-000000000004', 'head@bilim.uz');
 
 insert into public.tenants (id, name, website) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz'),
+    ('aaaaaaaa-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example'),
     ('aaaaaaaa-0000-0000-0000-000000000002', 'Bilim', 'https://bilim.uz');
 
 insert into public.school_members (id, tenant_id, role_id, user_id, email, first_name, last_name) values
-    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@kodlab.uz', 'Aziza', 'Karimova'),
-    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz', 'Jasur', 'Aliyev'),
+    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@testschool.example', 'Aziza', 'Karimova'),
+    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@testschool.example', 'Jasur', 'Aliyev'),
     ('d0000000-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000002', 1, '00000000-0000-0000-0000-000000000004', 'head@bilim.uz', 'Nodir', 'Saidov');
 
 set local role authenticated;
@@ -98,7 +98,7 @@ set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000004"}'
 select throws_ok(
     $$ select public.create_course('aaaaaaaa-0000-0000-0000-000000000001', 'Cohort 11', '2026-11-02', '2026-11-15') $$,
     '42501', null,
-    'another school''s head cannot create a course in Kodlab'
+    'another school''s head cannot create a course in Test School'
 );
 
 select * from finish();

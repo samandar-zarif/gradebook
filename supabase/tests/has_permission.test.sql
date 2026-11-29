@@ -2,7 +2,7 @@ begin;
 
 select plan(24);
 
--- Kodlab: head, TA (on Cohort 7), Ali (on Cohort 7), Vali (removed from Cohort 7).
+-- Test School: head, TA (on Cohort 7), Ali (on Cohort 7), Vali (removed from Cohort 7).
 -- Cohort 8 has nobody. Other school: Sardor, a student there.
 -- Default matrix (tenants trigger): TA view_sheet/edit_grades = assigned_courses,
 -- close_month = none; Student view_sheet = own.
@@ -15,21 +15,21 @@ select plan(24);
 
 -- --- Setup (as owner) --------
 insert into auth.users (id, email) values
-    ('00000000-0000-0000-0000-000000000001', 'head@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000003', 'ali@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000004', 'vali@kodlab.uz'),
+    ('00000000-0000-0000-0000-000000000001', 'head@testschool.example'),
+    ('00000000-0000-0000-0000-000000000002', 'ta@testschool.example'),
+    ('00000000-0000-0000-0000-000000000003', 'ali@testschool.example'),
+    ('00000000-0000-0000-0000-000000000004', 'vali@testschool.example'),
     ('00000000-0000-0000-0000-000000000005', 'sardor@other.uz');
 
 insert into public.tenants (id, name, website) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz'),
+    ('aaaaaaaa-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example'),
     ('bbbbbbbb-0000-0000-0000-000000000002', 'Other school', 'https://other.uz');
 
 insert into public.school_members (id, tenant_id, role_id, user_id, email, first_name, last_name) values
-    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@kodlab.uz', 'Aziza', 'Karimova'),
-    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz', 'Jasur', 'Aliyev'),
-    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000003', 'ali@kodlab.uz', 'Ali', 'Karimov'),
-    ('d0000000-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000004', 'vali@kodlab.uz', 'Vali', 'Toshev'),
+    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@testschool.example', 'Aziza', 'Karimova'),
+    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@testschool.example', 'Jasur', 'Aliyev'),
+    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000003', 'ali@testschool.example', 'Ali', 'Karimov'),
+    ('d0000000-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', 3, '00000000-0000-0000-0000-000000000004', 'vali@testschool.example', 'Vali', 'Toshev'),
     ('d0000000-0000-0000-0000-000000000005', 'bbbbbbbb-0000-0000-0000-000000000002', 3, '00000000-0000-0000-0000-000000000005', 'sardor@other.uz', 'Sardor', 'Rahimov');
 
 insert into public.courses (id, tenant_id, name, starts_on, ends_on) values
@@ -117,11 +117,11 @@ select is(
     'is_course_member still counts a removed link (grade history)'
 );
 
--- --- 16-18. Another school's member sees nothing of Kodlab ---
--- Schools never mix: has_permission finds no Kodlab membership for Sardor (step 2),
+-- --- 16-18. Another school's member sees nothing of Test School ---
+-- Schools never mix: has_permission finds no Test School membership for Sardor (step 2),
 -- and Sardor has no link to the course, so both paths of the courses policy say no.
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000005"}';
-select is((select count(*)::int from public.courses), 0, 'a member of another school sees no Kodlab course');
+select is((select count(*)::int from public.courses), 0, 'a member of another school sees no Test School course');
 select is(
     public.has_permission('view_sheet', 'c0000000-0000-0000-0000-000000000007'),
     false,

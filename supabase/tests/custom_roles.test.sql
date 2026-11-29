@@ -2,28 +2,28 @@ begin;
 
 select plan(10);
 
--- Kodlab: the head, a TA (platform role 2) and Malika with Kodlab's own "Senior TA" role (500),
+-- Test School: the head, a TA (platform role 2) and Malika with Test School's own "Senior TA" role (500),
 -- both staffed on Cohort 7. Bilim: another school, with its head.
 
 -- --- Setup (as owner) --------
 insert into auth.users (id, email) values
-    ('00000000-0000-0000-0000-000000000001', 'head@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000003', 'malika@kodlab.uz'),
+    ('00000000-0000-0000-0000-000000000001', 'head@testschool.example'),
+    ('00000000-0000-0000-0000-000000000002', 'ta@testschool.example'),
+    ('00000000-0000-0000-0000-000000000003', 'malika@testschool.example'),
     ('00000000-0000-0000-0000-000000000006', 'head@bilim.uz');
 
 insert into public.tenants (id, name, website) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz'),
+    ('aaaaaaaa-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example'),
     ('aaaaaaaa-0000-0000-0000-000000000002', 'Bilim', 'https://bilim.uz');
 
--- Kodlab's own staff role: the trigger gives it a copy of Kodlab's TA permissions
+-- Test School's own staff role: the trigger gives it a copy of Test School's TA permissions
 insert into public.roles (id, tenant_id, kind, name) values
     (500, 'aaaaaaaa-0000-0000-0000-000000000001', 'staff', 'Senior TA');
 
 insert into public.school_members (id, tenant_id, role_id, user_id, email, first_name, last_name) values
-    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1,   '00000000-0000-0000-0000-000000000001', 'head@kodlab.uz', 'Aziza', 'Karimova'),
-    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2,   '00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz', 'Jasur', 'Aliyev'),
-    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 500, '00000000-0000-0000-0000-000000000003', 'malika@kodlab.uz', 'Malika', 'Sobirova'),
+    ('d0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 1,   '00000000-0000-0000-0000-000000000001', 'head@testschool.example', 'Aziza', 'Karimova'),
+    ('d0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 2,   '00000000-0000-0000-0000-000000000002', 'ta@testschool.example', 'Jasur', 'Aliyev'),
+    ('d0000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 500, '00000000-0000-0000-0000-000000000003', 'malika@testschool.example', 'Malika', 'Sobirova'),
     ('d0000000-0000-0000-0000-000000000006', 'aaaaaaaa-0000-0000-0000-000000000002', 1,   '00000000-0000-0000-0000-000000000006', 'head@bilim.uz', 'Nodir', 'Saidov');
 
 insert into public.courses (id, tenant_id, name, starts_on, ends_on) values
@@ -58,14 +58,14 @@ set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000002"}'
 select is(
     (select name from public.roles where id = 500),
     'Senior TA',
-    'a Kodlab member reads Kodlab''s own roles'
+    'a Test School member reads Test School''s own roles'
 );
 
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000006"}';
 select is(
     (select count(*)::int from public.roles where tenant_id is not null),
     0,
-    'Bilim''s head can''t see Kodlab''s roles'
+    'Bilim''s head can''t see Test School''s roles'
 );
 
 -- --- 5-6. A school's role stays in that school ---
@@ -74,7 +74,7 @@ select throws_ok(
     $$ insert into public.school_members (tenant_id, role_id, email, first_name, last_name)
        values ('aaaaaaaa-0000-0000-0000-000000000002', 500, 'x@bilim.uz', 'Xurshid', 'Bek') $$,
     '23514', null,
-    'a Bilim member can''t be given Kodlab''s Senior TA role'
+    'a Bilim member can''t be given Test School''s Senior TA role'
 );
 select throws_ok(
     $$ insert into public.role_permissions (tenant_id, role_id, action, scope)

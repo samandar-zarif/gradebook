@@ -2,22 +2,22 @@ begin;
 
 select plan(14);
 
--- Kodlab: head (user1) and a TA (user2). Other school: a student (user3).
+-- Test School: head (user1) and a TA (user2). Other school: a student (user3).
 
 -- --- Setup (as owner) --------
 insert into auth.users (id, email) values
-    ('00000000-0000-0000-0000-000000000001', 'head@kodlab.uz'),
-    ('00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz'),
+    ('00000000-0000-0000-0000-000000000001', 'head@testschool.example'),
+    ('00000000-0000-0000-0000-000000000002', 'ta@testschool.example'),
     ('00000000-0000-0000-0000-000000000003', 'student@other.uz');
 
 -- Creating a tenant fires tenants_create_default_permissions (22 cells each)
 insert into public.tenants (id, name, website) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz'),
+    ('aaaaaaaa-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example'),
     ('bbbbbbbb-0000-0000-0000-000000000002', 'Other school', 'https://other.uz');
 
 insert into public.school_members (tenant_id, role_id, user_id, email, first_name, last_name) values
-    ('aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@kodlab.uz', 'Aziza', 'Karimova'),
-    ('aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@kodlab.uz', 'Jasur', 'Aliyev'),
+    ('aaaaaaaa-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-000000000001', 'head@testschool.example', 'Aziza', 'Karimova'),
+    ('aaaaaaaa-0000-0000-0000-000000000001', 2, '00000000-0000-0000-0000-000000000002', 'ta@testschool.example', 'Jasur', 'Aliyev'),
     ('bbbbbbbb-0000-0000-0000-000000000002', 3, '00000000-0000-0000-0000-000000000003', 'student@other.uz', 'Ali', 'Karimov');
 
 --- -- 0. A new school gets its default matrix --- 
@@ -51,7 +51,7 @@ set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000003"}'
 select is(
     (select count(*)::int from public.role_permissions where tenant_id = 'aaaaaaaa-0000-0000-0000-000000000001'),
     0,
-    'a member of another school cannot read Kodlab''s matrix'
+    'a member of another school cannot read Test School''s matrix'
 );
 
 -- -- --- 4. Only the head writes: a TA's update hits 0 rows, no error ---
@@ -117,7 +117,7 @@ select throws_ok(
 );
 
 -- --- 11. A lowered ceiling doesn't block re-saving an unchanged cell (step 0) ---
--- As owner: the platform lowers staff x close_month below Kodlab's stored assigned_courses
+-- As owner: the platform lowers staff x close_month below Test School's stored assigned_courses
 update public.permission_ceilings set max_scope = 'none'
 where role_kind = 'staff' and action = 'close_month';
 

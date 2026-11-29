@@ -12,7 +12,7 @@ insert into auth.users (id, email) values
 insert into public.platform_admins (id) values ('00000000-0000-0001-9999-999999999999');
 
 insert into public.school_applications (applicant_id, school_name, website, size, courses)
-values ('00000000-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz', '51-200', 'Frontend development courses');
+values ('00000000-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example', '51-200', 'Frontend development courses');
 
 -- --- 1. A non-admin cannot reject ---
 set local role authenticated;
@@ -56,7 +56,7 @@ select is(
 -- --- 6. Editing a rejected application resubmits it ---
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}';
-update public.school_applications set website = 'https://kodlab.dev'
+update public.school_applications set website = 'https://testschool.dev'
 where applicant_id = '00000000-0000-0000-0000-000000000001';
 
 select is(

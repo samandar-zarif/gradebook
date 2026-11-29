@@ -13,7 +13,7 @@ insert into auth.users (id, email) values
 insert into public.platform_admins (id) values ('00000000-0000-0001-9999-999999999999');
 
 insert into public.school_applications (applicant_id, school_name, website, size, courses)
-values ('00000000-0000-0000-0000-000000000001', 'Kodlab', 'https://kodlab.uz', '51-200', 'Frontend development courses');
+values ('00000000-0000-0000-0000-000000000001', 'Test School', 'https://testschool.example', '51-200', 'Frontend development courses');
 
 -- --- 1. A non-admin cannot approve ---
 set local role authenticated;
@@ -34,7 +34,7 @@ select throws_ok(
 
 reset role;
 select is(
-    (select count(*)::int from public.tenants where website = 'https://kodlab.uz'),
+    (select count(*)::int from public.tenants where website = 'https://testschool.example'),
     0,
     'a failed approval creates no school'
 );
@@ -61,7 +61,7 @@ select is(
     (select t.name from public.tenants t
      join public.school_applications a on a.tenant_id = t.id
      where a.applicant_id = '00000000-0000-0000-0000-000000000001'),
-    'Kodlab',
+    'Test School',
     'approve_application creates the school'
 );
 select is(
@@ -78,7 +78,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001"}';
 select is(
     (select name from public.tenants),
-    'Kodlab',
+    'Test School',
     'the new head can read their school'
 );
 
